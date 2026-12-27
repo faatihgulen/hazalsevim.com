@@ -11,7 +11,8 @@
 <meta property="og:title" content="Hazal Sevim — Social Media &amp; Marketing">
 <meta property="og:description" content="B2B social media and content for complex tech topics. Currently at zeroG – AI in Aviation (Lufthansa Group), Frankfurt. +60% organic audience growth, engagement up to 6%.">
 <meta property="og:url" content="https://hazalsevim.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://hazalsevim.com/assets/zerog/03-women-s-day-campaign.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hazal Sevim — Social Media &amp; Marketing">
 <meta name="twitter:description" content="B2B social media and content for complex tech topics. zeroG – AI in Aviation (Lufthansa Group), Frankfurt.">
 <meta name="theme-color" content="#F4F1EA">
@@ -99,6 +100,48 @@ section{padding:clamp(56px,8vw,104px) 0;border-bottom:1.5px solid var(--line)}
 .work-links{display:flex;gap:22px;flex-wrap:wrap}
 .work-links a{font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
 .work-links a:hover{color:var(--navy)}
+
+/* project cases + galleries */
+.case{border-bottom:1.5px solid var(--line);background:var(--paper-2);padding:clamp(24px,4vw,44px) 12px}
+.case.alt{background:var(--paper)}
+.case-head{display:grid;grid-template-columns:1fr;gap:22px;margin-bottom:26px}
+.case-head img.cover{width:100%;height:auto;display:block;border:1.5px solid var(--ink);object-fit:cover;aspect-ratio:4/3}
+.case-head h3{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-.025em;line-height:1;text-transform:uppercase}
+.case-head .kicker{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.case-head p{color:#2B333D;max-width:720px;margin-top:14px;font-size:1.02rem}
+.case-sub{margin-top:34px}
+.case-sub h4{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:8px}
+.case-sub h4::before{content:"/ ";color:var(--accent)}
+.case-sub>p{color:var(--muted);max-width:720px;margin-bottom:16px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gallery .g-item{border:1.5px solid var(--ink);background:#fff;overflow:hidden;cursor:zoom-in}
+.gallery img{width:100%;height:100%;display:block;object-fit:cover;aspect-ratio:4/3;transition:transform .4s ease}
+.gallery .g-item:hover img{transform:scale(1.04)}
+.gallery.tall img{aspect-ratio:4/5}
+.gallery.wide{grid-template-columns:1fr}
+.gallery.wide img{aspect-ratio:auto;object-fit:contain}
+.gallery.screens{grid-template-columns:repeat(3,1fr)}
+.gallery.screens img{aspect-ratio:9/16;object-fit:cover;object-position:top}
+.case details.more{margin-top:26px;border-top:1.5px dashed rgba(16,24,32,.4);padding-top:18px}
+.case details.more>summary{cursor:pointer;list-style:none;font-weight:800;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.case details.more>summary::-webkit-details-marker{display:none}
+.case details.more>summary::after{content:" +";color:var(--accent)}
+.case details.more[open]>summary::after{content:" –"}
+.ig-links{display:grid;grid-template-columns:1fr;gap:0;border-top:1.5px solid var(--line);margin-top:14px}
+.ig-links a{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 6px;border-bottom:1.5px solid var(--line);text-decoration:none;font-weight:700;transition:background .2s,padding-left .2s}
+.ig-links a:hover{background:#fff;padding-left:14px}
+.ig-links .m{color:var(--accent);font-weight:800;white-space:nowrap}
+.lightbox{position:fixed;inset:0;background:rgba(10,16,24,.92);z-index:90;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border:1.5px solid var(--paper)}
+@media(min-width:820px){
+  .case-head{grid-template-columns:1.1fr 1fr;align-items:start}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .gallery.wide{grid-template-columns:1fr 1fr}
+  .gallery.screens{grid-template-columns:repeat(6,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.gallery img{transition:none}}
+
 /* what i do */
 .do-grid{display:grid;grid-template-columns:1fr;border-top:1.5px solid var(--line);border-left:1.5px solid var(--line)}
 .do-cell{border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:28px;transition:background .25s}
@@ -291,11 +334,11 @@ nav.main a.on::after{width:100%}
     <div class="wrap">
       <div class="sec-head reveal">
         <h2><span class="idx">01</span>Selected<br>Works</h2>
-        <p>2022 — 2026. Campaigns, channels and design work. Every project links to the full visuals — no stock-photo theatre.</p>
+        <p>2022 — 2026. Campaigns, channels and design work. Real campaigns, real visuals, real numbers — open a project and scroll.</p>
       </div>
 
       <div class="work-list">
-        <a class="work-item featured reveal" href="https://hazalsevim.myportfolio.com/zerog" target="_blank" rel="noopener">
+        <a class="work-item featured reveal" href="#project-zerog" data-img="assets/zerog/03-women-s-day-campaign.jpg">
           <span class="no">/01</span>
           <span>
             <h3>zeroG — Lufthansa Group</h3>
@@ -303,26 +346,43 @@ nav.main a.on::after{width:100%}
           </span>
           <span class="year">2026<small>Frankfurt</small></span>
         </a>
-        <div class="work-detail reveal">
-          <div>
-            <p>I plan and produce zeroG's social content for a technical enterprise audience: editorial calendars, campaign briefs, messaging, and the visual, video and text production behind them. Recent work includes the <strong>Human Touch of AI</strong> campaign, the <strong>Behind the Data</strong> LinkedIn series, <strong>Employee Spotlight</strong> stories, a Flight Benefit campaign, event flyers, and a test format aimed at younger audiences on Instagram and TikTok.</p>
-            <p style="margin-top:16px"><span class="result"><b>+60%</b> organic audience growth · engagement up to <b>6%</b></span></p>
-          </div>
-          <div>
-            <ul class="chips">
-              <li>LinkedIn thought leadership</li>
-              <li>Campaign management</li>
-              <li>Content strategy</li>
-              <li>Creative direction</li>
-            </ul>
-            <div class="work-links" style="margin-top:20px">
-              <a href="https://hazalsevim.myportfolio.com/zerog" target="_blank" rel="noopener">View project →</a>
-              <a href="https://www.instagram.com/zerog.aero/" target="_blank" rel="noopener">Instagram @zerog.aero →</a>
+
+        <article class="case" id="project-zerog">
+          <div class="case-head">
+            <img class="cover" src="assets/zerog/03-women-s-day-campaign.jpg" alt="zeroG Women's Day campaign — Human Touch of AI" loading="lazy">
+            <div>
+              <p class="kicker">/01 — B2B Social · Campaigns · Creative Direction · Frankfurt</p>
+              <h3>zeroG — Lufthansa Group</h3>
+              <p>I manage the full content process at zeroG, Lufthansa Group's AI-in-aviation company — from idea generation to final output: concept development, copywriting, visual direction and campaign planning for a technical enterprise audience.</p>
+              <p style="margin-top:16px"><span class="result"><b>+60%</b> organic audience growth · engagement up to <b>6%</b></span></p>
+              <div class="work-links" style="margin-top:20px">
+                <a href="https://www.instagram.com/zerog.aero/" target="_blank" rel="noopener">Instagram @zerog.aero →</a>
+                <a href="https://www.linkedin.com/in/hazalsevimm" target="_blank" rel="noopener">LinkedIn →</a>
+              </div>
             </div>
           </div>
-        </div>
+          <figure class="g-item" style="border:1.5px solid var(--ink);margin-top:6px"><img src="assets/zerog/02-intro.png" alt="zeroG — Lufthansa Group banner" loading="lazy" style="width:100%;display:block"></figure>
+          <div class="case-sub"><h4>Women's Day Campaign — Human Touch of AI</h4><p>Real stereotypes, turned into empowering outcomes with inspiring messages. I led the campaign end to end — concept, film direction, script, copywriting and visuals.</p><div class="gallery "><figure class="g-item"><img src="assets/zerog/03-women-s-day-campaign.jpg" alt="Women&#x27;s Day Campaign — Human Touch of AI — women s day campaign" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>What Would You Tell Your Younger Self</h4><p>A series built on personal reflections from early careers, answering one simple question. I created and led the concept, conducted the interviews, directed filming and produced script, copy and visuals — a format aimed at younger audiences on Instagram and TikTok.</p><div class="gallery tall"><figure class="g-item"><img src="assets/zerog/04-what-would-you-tell-your-younger-self-seri.jpg" alt="What Would You Tell Your Younger Self — what would you tell your younger self seri" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/05-what-would-you-tell-your-younger-self-seri.jpg" alt="What Would You Tell Your Younger Self — what would you tell your younger self seri" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/06-what-would-you-tell-your-younger-self-seri.jpg" alt="What Would You Tell Your Younger Self — what would you tell your younger self seri" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Behind the Data</h4><p>A LinkedIn series breaking down complex data topics into simple, human stories people can understand and connect with.</p><div class="gallery "><figure class="g-item"><img src="assets/zerog/07-behind-the-data-series.jpg" alt="Behind the Data — behind the data series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/08-behind-the-data-series.jpg" alt="Behind the Data — behind the data series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/09-behind-the-data-series.jpg" alt="Behind the Data — behind the data series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/10-behind-the-data-series.jpg" alt="Behind the Data — behind the data series" loading="lazy" decoding="async"></figure></div></div>
+          <details class="more"><summary>More zeroG work — Employee Spotlight, Flight Benefit, flyers, channel highlights</summary>
+          <div class="case-sub"><h4>Employee Spotlight</h4><p>People stories that put a face on the team behind the technology.</p><div class="gallery "><figure class="g-item"><img src="assets/zerog/11-employee-spotlight-series.png" alt="Employee Spotlight — employee spotlight series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/12-employee-spotlight-series.jpg" alt="Employee Spotlight — employee spotlight series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/13-employee-spotlight-series.png" alt="Employee Spotlight — employee spotlight series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/14-employee-spotlight-series.png" alt="Employee Spotlight — employee spotlight series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/15-employee-spotlight-series.png" alt="Employee Spotlight — employee spotlight series" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Flight Benefit Series</h4><p>The Lufthansa Group flight benefit, told through the people who use it.</p><div class="gallery tall"><figure class="g-item"><img src="assets/zerog/16-flight-benefit-series.jpg" alt="Flight Benefit Series — flight benefit series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/17-flight-benefit-series.jpg" alt="Flight Benefit Series — flight benefit series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/18-flight-benefit-series.jpg" alt="Flight Benefit Series — flight benefit series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/19-flight-benefit-series.jpg" alt="Flight Benefit Series — flight benefit series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/20-flight-benefit-series.jpg" alt="Flight Benefit Series — flight benefit series" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/21-flight-benefit-series.jpg" alt="Flight Benefit Series — flight benefit series" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Flyer Designs</h4><p>Event and campaign flyers, designed in-house to match the channel voice.</p><div class="gallery tall"><figure class="g-item"><img src="assets/zerog/22-flyer-designs.png" alt="Flyer Designs — flyer designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/23-flyer-designs.jpg" alt="Flyer Designs — flyer designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/24-flyer-designs.png" alt="Flyer Designs — flyer designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/zerog/25-flyer-designs.jpg" alt="Flyer Designs — flyer designs" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Channel highlights — @zerog.aero</h4>
+            <p>Recent formats from the zeroG channels I work on: award coverage, people stories, culture reels and year-end recap — including collaborations amplified by Lufthansa Group Careers.</p>
+            <div class="ig-links">
+              <a href="https://www.instagram.com/p/Df2UcOZjMX9/" target="_blank" rel="noopener"><span>Innovator Awards 2026 — two wins for zeroG</span><span class="m">Carousel ↗</span></a>
+              <a href="https://www.instagram.com/reel/Dgz2_jviRdj/" target="_blank" rel="noopener"><span>Day in the life — Innovation Strategist (Lufthansa Group Careers)</span><span class="m">19,053 views ↗</span></a>
+              <a href="https://www.instagram.com/reel/DhF2CI1o55U/" target="_blank" rel="noopener"><span>2026 year in review — 145+ projects, 30+ events, 2 awards</span><span class="m">Reel ↗</span></a>
+              <a href="https://www.instagram.com/p/Dgcv0Fwl0ZZ/" target="_blank" rel="noopener"><span>Meet Franci, Managing Director at zeroG</span><span class="m">Carousel ↗</span></a>
+              <a href="https://www.instagram.com/reel/DgFwSv-MDYt/" target="_blank" rel="noopener"><span>New office walk-through</span><span class="m">935 views ↗</span></a>
+            </div>
+          </div>
+          </details>
+        </article>
 
-        <a class="work-item reveal" href="https://hazalsevim.myportfolio.com/kozde-doner" target="_blank" rel="noopener">
+        <a class="work-item reveal" href="#project-kozde-doner" data-img="assets/kozde-doner/01-cover.png">
           <span class="no">/02</span>
           <span>
             <h3>Közde Döner</h3>
@@ -330,7 +390,23 @@ nav.main a.on::after{width:100%}
           </span>
           <span class="year">2025<small>Social</small></span>
         </a>
-        <a class="work-item reveal" href="https://hazalsevim.myportfolio.com/resorsus" target="_blank" rel="noopener">
+
+        <article class="case alt" id="project-kozde-doner">
+          <div class="case-head">
+            <img class="cover" src="assets/kozde-doner/01-cover.png" alt="Közde Döner project cover" loading="lazy">
+            <div>
+              <p class="kicker">/02 — Social Content · Visual Direction · 2025</p>
+              <h3>Közde Döner</h3>
+              <p>Growing a local food brand through social media storytelling. I developed and executed the strategy and produced all visual content — photography, video shooting and editing, copywriting — with weekly Reels and Stories for Instagram and TikTok, plus interactive formats like polls and Q&amp;A sessions.</p>
+              <p style="margin-top:16px"><span class="result"><b>+45%</b> Instagram engagement</span></p>
+            </div>
+          </div>
+          <div class="gallery "><figure class="g-item"><img src="assets/kozde-doner/02-growing-a-local-food-brand-through-social.jpg" alt="Közde Döner brand content — growing a local food brand through social" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/03-growing-a-local-food-brand-through-social.png" alt="Közde Döner brand content — growing a local food brand through social" loading="lazy" decoding="async"></figure></div>
+          <div class="case-sub"><h4>Post Design</h4><p>A consistent feed system for the brand — food, offers and storytelling in one visual language.</p><div class="gallery "><figure class="g-item"><img src="assets/kozde-doner/04-kozde-doner-post-design.jpg" alt="Post Design — kozde doner post design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/05-kozde-doner-post-design.jpg" alt="Post Design — kozde doner post design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/06-kozde-doner-post-design.jpg" alt="Post Design — kozde doner post design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/07-kozde-doner-post-design.jpg" alt="Post Design — kozde doner post design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/08-kozde-doner-post-design.jpg" alt="Post Design — kozde doner post design" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Story Design</h4><p>Daily stories built for interaction: polls, Q&amp;A and behind-the-counter moments.</p><div class="gallery tall"><figure class="g-item"><img src="assets/kozde-doner/09-kozde-doner-story-design.jpg" alt="Story Design — kozde doner story design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/10-kozde-doner-story-design.jpg" alt="Story Design — kozde doner story design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/11-kozde-doner-story-design.jpg" alt="Story Design — kozde doner story design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/12-kozde-doner-story-design.jpg" alt="Story Design — kozde doner story design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/13-kozde-doner-story-design.jpg" alt="Story Design — kozde doner story design" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/kozde-doner/14-kozde-doner-story-design.jpg" alt="Story Design — kozde doner story design" loading="lazy" decoding="async"></figure></div></div>
+        </article>
+
+        <a class="work-item reveal" href="#project-resorsus" data-img="assets/resorsus/01-cover.png">
           <span class="no">/03</span>
           <span>
             <h3>Resorsus International</h3>
@@ -338,7 +414,21 @@ nav.main a.on::after{width:100%}
           </span>
           <span class="year">2024<small>Munich</small></span>
         </a>
-        <a class="work-item reveal" href="https://hazalsevim.myportfolio.com/grocerymate" target="_blank" rel="noopener">
+
+        <article class="case" id="project-resorsus">
+          <div class="case-head">
+            <img class="cover" src="assets/resorsus/01-cover.png" alt="Resorsus International project cover" loading="lazy">
+            <div>
+              <p class="kicker">/03 — Brand Identity · Visual Design · Munich</p>
+              <h3>Resorsus International</h3>
+              <p>Freelance brand identity project in Munich: logo, colour and type system for a green-commodities and carbon-offset company, carried through into website design.</p>
+            </div>
+          </div>
+          <div class="case-sub"><h4>Brand Identity</h4><p>The identity board: logo construction, colour palette and typography.</p><div class="gallery wide"><figure class="g-item"><img src="assets/resorsus/02-brand-identity.jpg" alt="Brand Identity — brand identity" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Website Design</h4><p>The identity applied to the company's web presence.</p><div class="gallery wide"><figure class="g-item"><img src="assets/resorsus/03-website-design.jpg" alt="Website Design — website design" loading="lazy" decoding="async"></figure></div></div>
+        </article>
+
+        <a class="work-item reveal" href="#project-grocerymate" data-img="assets/grocerymate/01-cover.png">
           <span class="no">/04</span>
           <span>
             <h3>GroceryMate</h3>
@@ -346,7 +436,23 @@ nav.main a.on::after{width:100%}
           </span>
           <span class="year">2024<small>Master project</small></span>
         </a>
-        <a class="work-item reveal" href="https://hazalsevim.myportfolio.com/hipicon" target="_blank" rel="noopener">
+
+        <article class="case alt" id="project-grocerymate">
+          <div class="case-head">
+            <img class="cover" src="assets/grocerymate/01-cover.png" alt="GroceryMate project cover" loading="lazy">
+            <div>
+              <p class="kicker">/04 — UX/UI · Research · Prototyping · Master Project</p>
+              <h3>GroceryMate</h3>
+              <p>A smart grocery-list app concept, developed from idea to implementation during my master's: full user research, personas, wireframes, branding and a high-fidelity prototype. AI features include barcode scanning, fridge-photo recognition, voice input, auto-sorted and shared family lists, meal planning and expiry tracking — with a sustainability angle on food waste.</p>
+            </div>
+          </div>
+          <div class="case-sub"><h4>App Screens</h4><p>The high-fidelity prototype, screen by screen.</p><div class="gallery screens"><figure class="g-item"><img src="assets/grocerymate/02-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/03-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/04-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/05-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/06-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/07-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/08-grocerymate-app-screen.jpg" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/09-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/10-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/11-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/12-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/13-grocerymate-app-screen.png" alt="App Screens — grocerymate app screen" loading="lazy" decoding="async"></figure></div></div>
+          <details class="more"><summary>Full case deck — research to implementation</summary>
+          <div class="gallery wide"><figure class="g-item"><img src="assets/grocerymate/14-grocerymate-square.jpg" alt="GroceryMate case slide — grocerymate square" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/15-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/16-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/17-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/18-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/19-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/20-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/21-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/22-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/23-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/24-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/25-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/26-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/27-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/28-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/29-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/30-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/31-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/32-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/33-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/grocerymate/34-grocerymate-slide.png" alt="GroceryMate case slide — grocerymate slide" loading="lazy" decoding="async"></figure></div>
+          </details>
+        </article>
+
+        <a class="work-item reveal" href="#project-hipicon" data-img="assets/hipicon/02-intro.jpg">
           <span class="no">/05</span>
           <span>
             <h3>Hipicon</h3>
@@ -354,6 +460,26 @@ nav.main a.on::after{width:100%}
           </span>
           <span class="year">2022<small>E-commerce</small></span>
         </a>
+
+        <article class="case" id="project-hipicon">
+          <div class="case-head">
+            <img class="cover" src="assets/hipicon/02-intro.jpg" alt="Hipicon project cover" loading="lazy">
+            <div>
+              <p class="kicker">/05 — E-commerce · Social Content · Product Storytelling</p>
+              <h3>Hipicon</h3>
+              <p>Building a scalable content system for a design marketplace. I planned and executed social content, campaign visuals and product storytelling across Instagram, web, email and blog — including shooting and editing product and behind-the-scenes content.</p>
+            </div>
+          </div>
+          <div class="case-sub"><h4>Campaign-Based Banner Design</h4><p>Seasonal banners highlighting promotions and collections, aligned with the brand's visual identity.</p><div class="gallery wide"><figure class="g-item"><img src="assets/hipicon/03-campaign-based-banner-design.jpg" alt="Campaign-Based Banner Design — campaign based banner design" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Instagram Post Designs</h4><p>Feed content for independent designers and their products.</p><div class="gallery "><figure class="g-item"><img src="assets/hipicon/04-instagram-post-designs.jpg" alt="Instagram Post Designs — instagram post designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/05-instagram-post-designs.jpg" alt="Instagram Post Designs — instagram post designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/06-instagram-post-designs.jpg" alt="Instagram Post Designs — instagram post designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/07-instagram-post-designs.jpg" alt="Instagram Post Designs — instagram post designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/08-instagram-post-designs.jpg" alt="Instagram Post Designs — instagram post designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/09-instagram-post-designs.jpg" alt="Instagram Post Designs — instagram post designs" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Instagram Story Designs</h4><p>Story formats for launches, collections and daily product stories.</p><div class="gallery tall"><figure class="g-item"><img src="assets/hipicon/10-instagram-story-designs.jpg" alt="Instagram Story Designs — instagram story designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/11-instagram-story-designs.jpg" alt="Instagram Story Designs — instagram story designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/12-instagram-story-designs.jpg" alt="Instagram Story Designs — instagram story designs" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/13-instagram-story-designs.jpg" alt="Instagram Story Designs — instagram story designs" loading="lazy" decoding="async"></figure></div></div>
+          <details class="more"><summary>More Hipicon work — mockups, mailing, blog</summary>
+          <div class="case-sub"><h4>Mobile Mockups & Mailing Templates</h4><p>High-fidelity mobile layouts with clear hierarchy, product visibility and intuitive navigation.</p><div class="gallery wide"><figure class="g-item"><img src="assets/hipicon/14-high-fidelity-mockups-mobile-mailing-templ.png" alt="Mobile Mockups &amp; Mailing Templates — high fidelity mockups mobile mailing templ" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/15-high-fidelity-mockups-mobile-mailing-templ.png" alt="Mobile Mockups &amp; Mailing Templates — high fidelity mockups mobile mailing templ" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Mailing Designs</h4><p>Email templates supporting campaigns and product launches — clarity, strong visual hierarchy, and layouts built to drive action.</p><div class="gallery wide"><figure class="g-item"><img src="assets/hipicon/16-mailing-designs-1.jpg" alt="Mailing Designs — mailing designs 1" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/17-mailing-designs-1.jpg" alt="Mailing Designs — mailing designs 1" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/18-mailing-designs-1.jpg" alt="Mailing Designs — mailing designs 1" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/19-mailing-design-2.jpg" alt="Mailing Designs — mailing design 2" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/20-mailing-design-2.jpg" alt="Mailing Designs — mailing design 2" loading="lazy" decoding="async"></figure><figure class="g-item"><img src="assets/hipicon/21-mailing-design-2.jpg" alt="Mailing Designs — mailing design 2" loading="lazy" decoding="async"></figure></div></div>
+          <div class="case-sub"><h4>Blog Design</h4><p>Editorial design for the marketplace blog.</p><div class="gallery wide"><figure class="g-item"><img src="assets/hipicon/22-blog-design.png" alt="Blog Design — blog design" loading="lazy" decoding="async"></figure></div></div>
+          </details>
+        </article>
+
       </div>
     </div>
   </section>
@@ -638,7 +764,7 @@ var FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
       overWork = true; cur.classList.remove('big');
       pn.textContent = (w.querySelector('.no').textContent || '').replace('/','');
       pt.textContent = w.querySelector('h3').textContent;
-      peek.style.background = palette[i % palette.length];
+      var di=w.getAttribute('data-img'); peek.style.background = di ? 'center/cover no-repeat url('+di+')' : palette[i % palette.length];
       peek.classList.add('show');
     });
     w.addEventListener('pointerleave', function(){ overWork = false; peek.classList.remove('show'); });
@@ -771,6 +897,17 @@ var FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ visible = es[0].isIntersecting; kick(); }).observe(path.ownerSVGElement);
   } else { visible = true; kick(); }
+})();
+
+/* gallery lightbox */
+(function(){
+  var lb=document.createElement('div'); lb.className='lightbox'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-label','Image preview');
+  var im=document.createElement('img'); im.alt=''; lb.appendChild(im); document.body.appendChild(lb);
+  document.querySelectorAll('.gallery img, .case-head img.cover').forEach(function(g){
+    g.addEventListener('click',function(){ im.src=g.src; im.alt=g.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click',function(){ lb.classList.remove('open'); im.removeAttribute('src'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ lb.classList.remove('open'); } });
 })();
 </script>
 </body>
