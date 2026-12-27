@@ -276,6 +276,24 @@ nav.main a.on::after{width:100%}
   .reveal{opacity:1;transform:none;transition:none}
   .btn,.work-item,.contact-row{transition:none}
 }
+
+/* Claude 3D models */
+model-viewer{--poster-color:transparent;background:transparent}
+.model-slot{position:relative;display:grid;place-items:center;overflow:hidden}
+.model-slot model-viewer{width:100%;height:100%;opacity:0;transition:opacity .6s}
+.model-slot.ready model-viewer{opacity:1}
+.model-slot .fallback{position:absolute;font-weight:800;color:var(--navy);opacity:.25;font-size:2rem}
+.hero-leaf model-viewer{transform:scale(2.4)}
+.hero-leaf{position:absolute;right:clamp(8px,4vw,64px);top:clamp(70px,10vw,130px);width:clamp(150px,22vw,300px);height:clamp(150px,22vw,300px);z-index:0;pointer-events:auto}
+.word-def{grid-column:1;margin-top:-8px;font-size:.95rem;color:var(--muted,#555);max-width:620px}
+.word-def b{color:var(--navy)} .word-def i{color:var(--accent)}
+.do-cell .model-slot{width:112px;height:112px;margin-bottom:10px}
+.contact-model{width:170px;height:170px;margin:18px 0}
+.leaf-strip{display:flex;gap:12px;margin-top:22px}
+.leaf-strip .model-slot{width:104px;height:104px;border:1.5px solid var(--line);border-radius:14px}
+.copy-btn{margin-left:12px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;background:transparent;cursor:pointer;font:inherit}
+@media(max-width:700px){.hero-leaf{opacity:.55;width:150px;height:150px;top:96px}.do-cell .model-slot{width:88px;height:88px}}
+@media(prefers-reduced-motion:reduce){.model-slot model-viewer{transition:none}}
 </style>
 </head>
 <body>
@@ -302,6 +320,7 @@ nav.main a.on::after{width:100%}
 
   <div class="hero">
     <canvas class="globe" id="globe" aria-hidden="true"></canvas>
+    <div class="model-slot hero-leaf" aria-hidden="true"><span class="fallback">🍂</span><model-viewer data-src="assets/models/leaf-4-hazal.glb" field-of-view="16deg" camera-orbit="20deg 72deg auto" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom camera-controls shadow-intensity="0.6" exposure="1.05"></model-viewer></div>
     <div class="wrap">
       <div class="hero-top">
         <p class="label">Portfolio <span class="dot">●</span> Social Media &amp; Marketing</p>
@@ -313,6 +332,7 @@ nav.main a.on::after{width:100%}
       </h1>
       <div class="hero-sub">
         <p class="lede">I run social media and marketing at <strong>zeroG – AI in Aviation</strong>, part of the Lufthansa Group. Complex AI and aviation topics in, clear content out — LinkedIn thought leadership, campaigns and creative direction for an enterprise audience that can smell filler.</p>
+        <p class="word-def"><b>hazal</b> <i>noun, Turkish</i> — a leaf that has dried and fallen. The leaf above is mine; the work below is the proof.</p>
         <div class="hero-cta">
           <a class="btn solid" href="#work">Selected work ↓</a>
           <a class="btn line" href="#contact">Get in touch</a>
@@ -491,12 +511,12 @@ nav.main a.on::after{width:100%}
         <p>The work behind the posts: strategy, production, and the numbers that decide what happens next.</p>
       </div>
       <div class="do-grid">
-        <div class="do-cell reveal"><p class="no">/01</p><h3>LinkedIn thought leadership</h3><p>Editorial planning and writing for expert audiences. Complex product and AI topics, translated into clear stories about outcomes — for readers from operations teams to senior decision makers.</p></div>
-        <div class="do-cell reveal"><p class="no">/02</p><h3>Content strategy &amp; campaigns</h3><p>Campaign briefs, editorial calendars and messaging frameworks, with several projects running in parallel and landing on time.</p></div>
-        <div class="do-cell reveal"><p class="no">/03</p><h3>Creative direction &amp; design</h3><p>From first idea and shoot direction to final visual, video and text — including brand and content design. Colleagues, photographers and videographers coordinated along the way.</p></div>
-        <div class="do-cell reveal"><p class="no">/04</p><h3>AI-assisted workflows</h3><p>Daily work with Claude and AI agents for research, drafting, performance analysis and content preparation. Repeatable workflows, human quality check before anything goes live.</p></div>
-        <div class="do-cell reveal"><p class="no">/05</p><h3>Performance &amp; A/B testing</h3><p>Results tracked by channel, format and message. Hooks, visuals and formats tested — evidence shapes the next round, not opinion.</p></div>
-        <div class="do-cell reveal"><p class="no">/06</p><h3>Brand &amp; community</h3><p>People stories, event and award coverage, culture content. One brand voice, consistent across LinkedIn, Instagram and beyond.</p></div>
+        <div class="do-cell reveal"><div class="model-slot " aria-hidden="true"><span class="fallback">📣</span><model-viewer data-src="assets/models/megaphone.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><p class="no">/01</p><h3>LinkedIn thought leadership</h3><p>Editorial planning and writing for expert audiences. Complex product and AI topics, translated into clear stories about outcomes — for readers from operations teams to senior decision makers.</p></div>
+        <div class="do-cell reveal"><div class="model-slot " aria-hidden="true"><span class="fallback">🗓</span><model-viewer data-src="assets/models/calendar.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><p class="no">/02</p><h3>Content strategy &amp; campaigns</h3><p>Campaign briefs, editorial calendars and messaging frameworks, with several projects running in parallel and landing on time.</p></div>
+        <div class="do-cell reveal"><div class="model-slot " aria-hidden="true"><span class="fallback">🎬</span><model-viewer data-src="assets/models/clapperboard.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><p class="no">/03</p><h3>Creative direction &amp; design</h3><p>From first idea and shoot direction to final visual, video and text — including brand and content design. Colleagues, photographers and videographers coordinated along the way.</p></div>
+        <div class="do-cell reveal"><div class="model-slot " aria-hidden="true"><span class="fallback">📱</span><model-viewer data-src="assets/models/phone.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><p class="no">/04</p><h3>AI-assisted workflows</h3><p>Daily work with Claude and AI agents for research, drafting, performance analysis and content preparation. Repeatable workflows, human quality check before anything goes live.</p></div>
+        <div class="do-cell reveal"><div class="model-slot " aria-hidden="true"><span class="fallback">♥</span><model-viewer data-src="assets/models/bars-heart.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><p class="no">/05</p><h3>Performance &amp; A/B testing</h3><p>Results tracked by channel, format and message. Hooks, visuals and formats tested — evidence shapes the next round, not opinion.</p></div>
+        <div class="do-cell reveal"><div class="model-slot " aria-hidden="true"><span class="fallback">💬</span><model-viewer data-src="assets/models/speech-bubble.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><p class="no">/06</p><h3>Brand &amp; community</h3><p>People stories, event and award coverage, culture content. One brand voice, consistent across LinkedIn, Instagram and beyond.</p></div>
       </div>
     </div>
   </section>
@@ -589,6 +609,7 @@ nav.main a.on::after{width:100%}
           <p class="big">I help technical teams explain what they build — <em>in language their audience understands and trusts.</em></p>
           <p class="body">I'm Hazal, a Social Media &amp; Marketing professional based in Frankfurt am Main. My background mixes marketing, content and design, so I can take a campaign from the first brief to the final visual myself — and then read the numbers honestly afterwards.</p>
           <p class="body">Interested in social media, content, communications, marketing, brand and design roles in the Frankfurt area or remote within Germany.</p>
+          <div class="leaf-strip" aria-label="Hazal leaf in four seasons"><div class="model-slot " aria-hidden="true"><span class="fallback">🍃</span><model-viewer data-src="assets/models/leaf-1-green.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><div class="model-slot " aria-hidden="true"><span class="fallback">🍂</span><model-viewer data-src="assets/models/leaf-2-gold.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><div class="model-slot " aria-hidden="true"><span class="fallback">🍁</span><model-viewer data-src="assets/models/leaf-3-red.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div></div>
         </div>
         <div class="faq reveal">
           <details>
@@ -620,9 +641,9 @@ nav.main a.on::after{width:100%}
     <div class="wrap">
       <p class="label">06 — Contact</p>
       <h2>Let's<br><span class="outline">Talk.</span></h2>
-      <p class="sub">Frankfurt am Main, or remote within Germany. Available from February 2027 or by agreement.</p>
+      <div class="model-slot contact-model" aria-hidden="true"><span class="fallback">◎</span><model-viewer data-src="assets/models/ring-light.glb" alt="" loading="lazy" reveal="manual" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom  shadow-intensity="0.6" exposure="1.05"></model-viewer></div><p class="sub">Frankfurt am Main, or remote within Germany. Available from February 2027 or by agreement.</p>
       <div class="contact-rows">
-        <a class="contact-row" href="mailto:hazalsevim1@gmail.com"><span class="k">Email</span><span class="v">hazalsevim1@gmail.com</span></a>
+        <a class="contact-row" href="mailto:hazalsevim1@gmail.com"><span class="k">Email</span><span class="v">hazalsevim1@gmail.com</span></a><button class="copy-btn" id="copyMail" type="button">Copy address</button>
         <a class="contact-row" href="https://www.linkedin.com/in/hazalsevimm" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/hazalsevimm</span></a>
         <div class="contact-row"><span class="k">Location</span><span class="v">Frankfurt · Remote Germany</span></div>
         <div class="contact-row"><span class="k">Languages</span><span class="v">English C1 · German B1 · Turkish</span></div>
@@ -636,7 +657,7 @@ nav.main a.on::after{width:100%}
 <footer class="site">
   <div class="wrap">
     <span>© <span id="year">2026</span> Hazal Sevim — Frankfurt am Main</span>
-    <span><a href="mailto:hazalsevim1@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/hazalsevimm" target="_blank" rel="noopener">LinkedIn</a> · <a href="#top">Back to top ↑</a></span>
+    <span><a href="mailto:hazalsevim1@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/hazalsevimm" target="_blank" rel="noopener">LinkedIn</a> · <a href="#top">Back to spring ↑</a></span>
   </div>
 </footer>
 
@@ -908,6 +929,23 @@ var FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   });
   lb.addEventListener('click',function(){ lb.classList.remove('open'); im.removeAttribute('src'); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ lb.classList.remove('open'); } });
+})();
+</script>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<script>
+(function(){
+ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var slots=[].slice.call(document.querySelectorAll('.model-slot'));
+ function load(slot){var mv=slot.querySelector('model-viewer');if(!mv||mv.src)return;
+   if(calm)mv.removeAttribute('auto-rotate');
+   mv.addEventListener('load',function(){slot.classList.add('ready');mv.dismissPoster&&mv.dismissPoster();});
+   mv.src=mv.dataset.src;}
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}})},{rootMargin:'300px'});slots.forEach(function(s){io.observe(s);});}
+ else slots.forEach(load);
+ var btn=document.getElementById('copyMail');
+ if(btn)btn.addEventListener('click',function(){var done=function(){btn.textContent='Address copied';setTimeout(function(){btn.textContent='Copy address';},2200);};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('hazalsevim1@gmail.com').then(done,done);else done();});
 })();
 </script>
 </body>
