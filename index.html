@@ -88,7 +88,7 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 .proj .fit,.meta{transition:color .25s}@media(hover:hover){.proj .fit span{transition:font-variation-settings .4s cubic-bezier(.2,.8,.2,1)}}li.on .fit,li.on .meta{color:var(--c)}
 .phone-col{position:relative}@media(min-width:901px){.zout .ring{position:absolute;top:auto;bottom:0}}.zin .phone-spot{position:relative;top:0}.phone-spot{position:sticky;top:max(84px,calc(50vh - 340px));display:block;width:100%;height:min(76vh,680px)}
 #work>.treat-spot{right:calc(var(--side) + 21vw);top:66px;width:clamp(120px,13vw,190px);aspect-ratio:1}
-@media(max-width:700px){#work{display:block}.phone-col{margin-top:44px;height:132vh}.phone-spot{top:6vh;height:78vh}#work>.treat-spot{right:14px;top:50px;width:100px}#projects li{padding:14px 0}.meta{flex-wrap:nowrap}}
+@media(max-width:700px){#work{display:block}.phone-col{margin-top:44px;height:400vh}.phone-spot{top:6vh;height:78vh}#work>.treat-spot{right:14px;top:50px;width:100px}#projects li{padding:14px 0}.meta{flex-wrap:nowrap}}
 </style>
 <section id="work" data-nav="pink bottle">
   <h2 class="over">Work</h2>
@@ -531,7 +531,7 @@ let hovered = -1; const items = [...$('projects').children];
 function setActive(i) { if (i === PAGE.active && items[i].classList.contains('on')) return; const before = PAGE.active; PAGE.active = i; items.forEach((li, k) => li.classList.toggle('on', k === i)); fitNames([before, i]); $('phone').setAttribute('aria-label', `Open ${CONTENT.projects[i].name}`); PAGE.onActive.forEach(f => f(i)); }
 function pickActive() { if (hovered >= 0) return setActive(hovered);
   const ph = $('phone').parentElement.getBoundingClientRect(), mid = innerHeight*.5, n = items.length;
-  if (innerWidth <= 700 && ph.top < innerHeight*.45) return setActive(clamp(Math.floor((innerHeight*.45 - ph.top)/(ph.height*.62)*n), 0, n - 1));
+  if (innerWidth <= 700 && ph.top < innerHeight*.45) return setActive(clamp(Math.floor((innerHeight*.45 - ph.top)/(ph.height*.95)*n), 0, n - 1));
   let best = 0, d = 1e9; items.forEach((li, i) => { const r = li.getBoundingClientRect(), q = Math.abs(r.top + r.height/2 - mid); if (q < d) d = q, best = i; }); setActive(best); }
 items.forEach((li, i) => { li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = i; setActive(i); } }); li.addEventListener('focusin', () => { if (!touch) setActive(i); }); li.querySelector('button').onclick = () => openCase(i); });
 $('projects').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setTimeout(() => hovered = -1, 0); });
@@ -851,6 +851,7 @@ const kindOf = i => camera3 && i >= 0 && i < LAST ? FLY[secs[i].id] || (i === SI
 const endOf = i => Math.max(tops[i], tops[i] + heights[i] - vh), zone = () => { let a = cur, b = cur; while (a > 0 && !kindOf(a - 1)) a--; while (b < LAST && !kindOf(b)) b++; return [a, b]; };
 if (camera3) { root.classList.add('cam'); PAGE.camera = true; PAGE.tops = tops; secs.forEach(s => new ResizeObserver(() => dirty = true).observe(s)); }
 const sideways = () => cur === SIDE && side > hold + .5;
+let snapArm = false; addEventListener('touchstart', () => snapArm = false, { passive:true }); addEventListener('touchend', () => snapArm = true, { passive:true }); addEventListener('wheel', () => snapArm = false, { passive:true });
 function measureStage() { if (flight || sideways()) return; dirty = false; const at = pos - (tops[cur] || 0), first = !vh, turned = vw !== root.clientWidth || Math.abs(vh - innerHeight) > 1; vw = root.clientWidth; vh = innerHeight; let y = 0;
   secs.forEach((s, i) => { tops[i] = y; heights[i] = s.getBoundingClientRect().height; y += heights[i]; }); hold = Math.max(0, strip.scrollWidth - strip.clientWidth);
   if (turned) for (const k of Object.values(FLY)) fits[k] = fitScreen(HOLES[k].points, vw/vh); if (first) { cur = Math.max(0, tops.findLastIndex(t => t <= pos + 2)); goal = pos; } else { pos = goal = Math.min(endOf(cur), Math.max(tops[cur], tops[cur] + at)); } }
@@ -869,12 +870,13 @@ function jump(i) { if (flight) land(); if (sideways()) { side = sideGoal = 0; pi
 function push(d) { if (flight) return; if (cur === SIDE) { sideGoal += d; return; } goal += d; }
 function travel(dt) {
   if (flight) { flight.t += dt/(flight.dir > 0 ? SECONDS : SECONDS*.8); if (flight.t >= 1) land(); return; }
-  if (vel) { push(vel*dt); vel *= Math.exp(-dt*2.1); if (Math.abs(vel) < 14) vel = 0; }
+  if (vel) { push(vel*dt); vel *= Math.exp(-dt*2.8); if (Math.abs(vel) < 14) vel = 0; }
   const k = direct || vel ? 1 : 1 - Math.exp(-dt*9), REACH = 34; over *= Math.exp(-dt*3);
   if (cur === SIDE) { const max = hold + vw; if (sideGoal < 0) { over += sideGoal; sideGoal = 0; if (over < -REACH && kindOf(cur - 1) && side < 4) return fly(cur - 1, -1); }
     const more = sideGoal - max; if (more >= 0) sideGoal = max; side += (sideGoal - side)*k; if (sideGoal === max && max - side < 1.5) { side = sideGoal = 0; pin(SIDE, ''); pin(SIDE + 1, ''); shot = null; cur = SIDE + 1; pos = goal = tops[cur]; if (more > 0) goal += more; } return; }
   const [a, b] = zone(), lo = tops[a], hi = endOf(b); if (goal > hi) { over += goal - hi; goal = hi; } if (goal < lo) { if (kindOf(a - 1) === 'side') { const d = goal - lo; if (pos - lo < 2) { cur = SIDE; pos = goal = tops[SIDE]; side = hold + vw - 2; sideGoal = side + d; return; } } else over += goal - lo; goal = lo; }
   if (Math.abs(over) > REACH) { if (over > 0 && b < LAST && hi - pos < 6) return fly(b, 1); if (over < 0 && a > 0 && pos - lo < 6) return fly(a - 1, -1); }
+  if (snapArm) { snapArm = false; if (touch && !vel && innerWidth <= 700) { const phEl = document.getElementById('phone')?.parentElement; if (phEl) { const phR = phEl.getBoundingClientRect(), span = phR.height*.95, nP = CONTENT.projects.length, docTop = phR.top + pos; let pk = -1, bd = 1e9; for (let q = 0; q < nP; q++) { const cand = docTop - vh*.45 + (q + .5)*span/nP, d = Math.abs(cand - goal); if (d < bd) bd = d, pk = cand; } if (pk >= 0 && bd < span/nP*.55 && Math.abs(pk - goal) > 2) { goal = pk; direct = false; } } } }
   pos += (goal - pos)*k; if (Math.abs(goal - pos) < .3) pos = goal; cur = a; while (cur < b && pos >= tops[cur+1] - .5) cur++; }
 function steer(dt) {
   if (!camera3) { view.i = Math.max(0, secs.findLastIndex(s => s.getBoundingClientRect().top <= innerHeight*.5)); return; }
@@ -897,8 +899,8 @@ if (camera3) {
   addEventListener('wheel', e => { if (busy() || e.ctrlKey) return; e.preventDefault(); direct = false; vel = 0; const u = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vh*.9 : 1, d = (cur === SIDE && Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY)*u; push(Math.max(-420, Math.min(420, d))); }, { passive:false });
   let grab = null; const down = (x, y) => { grab = { x, y, moved:false, log:[] }; vel = 0; if (!flight) { goal = pos; sideGoal = side; } };
   const drag = (x, y) => { const dx = grab.x - x, dy = grab.y - y; if (!grab.moved && Math.hypot(dx, dy) < 6) return false; const first = !grab.moved; grab.moved = true; grab.x = x; grab.y = y; if (first) return true; const d = cur === SIDE && Math.abs(dx) > Math.abs(dy) ? dx : dy, t = performance.now(); direct = true; push(d); grab.log.push([t, d]); while (grab.log.length && t - grab.log[0][0] > 90) grab.log.shift(); return true; };
-  const up = () => { if (!grab) return; const L = grab.log, t = performance.now(); if (L.length > 1 && t - L[L.length-1][0] < 60) { const v = L.reduce((s, q) => s + q[1], 0)/Math.max(16, t - L[0][0])*1000; if (Math.abs(v) > 60) vel = Math.max(-6500, Math.min(6500, v)); } grab = null; };
-  addEventListener('touchstart', e => { if (!busy() && e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY); else grab = null; }, { passive:true });
+  const up = () => { if (!grab) return; const L = grab.log, t = performance.now(); if (L.length > 1 && t - L[L.length-1][0] < 60) { const v = L.reduce((s, q) => s + q[1], 0)/Math.max(16, t - L[0][0])*1000; if (Math.abs(v) > 60) { const cap = grab.touch ? 2100 : 6500; vel = Math.max(-cap, Math.min(cap, v)); } } grab = null; };
+  addEventListener('touchstart', e => { if (!busy() && e.touches.length === 1) { down(e.touches[0].clientX, e.touches[0].clientY); if (grab) grab.touch = true; } else grab = null; }, { passive:true });
   addEventListener('touchmove', e => { if (!grab || busy() || e.touches.length !== 1) return; if (drag(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive:false });
   addEventListener('touchend', up); addEventListener('touchcancel', () => grab = null);
   strip.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') down(e.clientX, e.clientY); }); addEventListener('pointermove', e => { if (grab && e.pointerType === 'mouse') drag(e.clientX, grab.y); }); addEventListener('pointerup', e => { if (e.pointerType === 'mouse') up(); });
