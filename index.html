@@ -165,7 +165,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:cl
 
 <style>
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
-.case{padding:max(18px,env(safe-area-inset-top,0px)) var(--side) 60px;max-width:1500px;margin:auto}
+.case{padding:max(18px,env(safe-area-inset-top,0px)) var(--side) 26px;max-width:1500px;margin:auto}
 .bar{position:sticky;top:max(14px,env(safe-area-inset-top,0px));z-index:2;display:flex;justify-content:flex-end}
 .case h2{margin:26px 0 clamp(28px,4vw,56px)}
 .case .fit{text-transform:none}
@@ -179,7 +179,7 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-hei
 .shots figcaption{position:absolute;left:18px;bottom:16px;font-weight:700}.shots .empty::before{content:"";width:34%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 5px currentColor;opacity:.5}
 .csec{margin-top:clamp(48px,6vw,88px)}.csec h3{font:800 clamp(27px,3.2vw,42px)/1.08 var(--show);font-variation-settings:"wdth" 100,"wght" 800;margin:0 0 18px}.csec .ctext{font-size:clamp(18px,1.3vw,21px);line-height:1.58;max-width:40em;margin:0 0 14px}.csec .turn{margin-top:28px}.csec .shots{margin-top:18px}.pcount{font-weight:700;font-size:17px}
 .shots figure.logo{background:#fff;color:var(--ink)}.shots figure.logo img{object-fit:contain;padding:22px}
-.after{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.after{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
 @media(max-width:700px){.facts{grid-template-columns:1fr}.shots{--h:min(108vw,440px)}}
 /* large desktops: everything grows with the screen */
 @media(min-width:1600px) and (min-height:800px){body{font-size:clamp(18px,1.02vw,24px)}nav a{font-size:clamp(16px,.95vw,21px);min-height:clamp(50px,2.9vw,64px);padding:0 clamp(15px,1vw,22px)}.meta{font-size:clamp(17px,1.05vw,25px)}#bite2{font-size:clamp(19px,1.15vw,28px)}
@@ -304,7 +304,7 @@ const CONTENT = {
           media: ["assets/kozde-doner/21-kozde-doner-logo-ai.jpg", "assets/kozde-doner/22-kozde-doner-sandwich-ai.jpg"] },
         { heading: "Overview",
           text: ["A local food brand lives from the people nearby: guests who pass the shop, order again and bring friends along. The social channels had to work like an extension of the counter, showing what is fresh, what is on offer and who is behind it.", "So instead of occasional campaigns, the content ran in a steady weekly rhythm, keeping the brand present in the everyday feed of the neighbourhood it serves. The sections below show how that played out in the feed and in Stories."],
-          media: ["assets/kozde-doner/02-growing-a-local-food-brand-through-social.jpg", "assets/kozde-doner/03-growing-a-local-food-brand-through-social.png"] },
+          media: ["assets/kozde-doner/23-kozde-doner-counter-ai.jpg"] },
         { heading: "One visual language for the feed",
           text: ["The feed posts follow one visual language for dishes, offers and announcements, so the grid reads as one brand even when the subject changes from day to day."],
           media: ["assets/kozde-doner/04-kozde-doner-post-design.jpg", "assets/kozde-doner/05-kozde-doner-post-design.jpg", "assets/kozde-doner/06-kozde-doner-post-design.jpg", "assets/kozde-doner/07-kozde-doner-post-design.jpg", "assets/kozde-doner/08-kozde-doner-post-design.jpg"] },
@@ -318,8 +318,6 @@ const CONTENT = {
       numbers: [{ value: "+45%", label: "Instagram engagement"}],
       link: "", linkLabel: "",
       media: [
-        { src: "assets/kozde-doner/02-growing-a-local-food-brand-through-social.jpg", ratio: "1200/800", note: "Közde Döner brand identity" },
-        { src: "assets/kozde-doner/03-growing-a-local-food-brand-through-social.png", ratio: "1200/853", note: "Közde Döner brand identity" },
         { src: "assets/kozde-doner/04-kozde-doner-post-design.jpg", ratio: "1200/1200", note: "Közde Döner feed post" },
         { src: "assets/kozde-doner/05-kozde-doner-post-design.jpg", ratio: "1200/1200", note: "Közde Döner feed post" },
         { src: "assets/kozde-doner/06-kozde-doner-post-design.jpg", ratio: "1200/1200", note: "Közde Döner feed post" },
@@ -334,6 +332,7 @@ const CONTENT = {
         { src: "assets/kozde-doner/19-kozde-doner-fire-ai.jpg", ratio: "1728/2304", note: "Döner over open coal fire" },
         { src: "assets/kozde-doner/21-kozde-doner-logo-ai.jpg", ratio: "2048/2048", note: "Közde Döner logo" },
         { src: "assets/kozde-doner/22-kozde-doner-sandwich-ai.jpg", ratio: "2304/1728", note: "Döner sandwich" },
+        { src: "assets/kozde-doner/23-kozde-doner-counter-ai.jpg", ratio: "1728/2304", note: "Behind the counter" },
       ]
     },
     {
