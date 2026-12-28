@@ -64,7 +64,7 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 .foot{display:flex;justify-content:space-between;align-items:end;gap:32px}
 .foot .lead{font-size:clamp(20px,1.9vw,29px);line-height:1.22;font-weight:600;max-width:21em;letter-spacing:-.01em;text-wrap:balance}
 
-#intro{--col:clamp(180px,27vw,440px)}#intro h1{width:calc(100% - var(--col) - 1vw)}.bite{position:absolute;right:var(--side);top:70px;bottom:20px;width:var(--col);z-index:2;touch-action:manipulation}.bite .treat-spot{left:54%;top:50%;width:min(66vh,calc(var(--col)*1.5));aspect-ratio:1;translate:-50% -50%}#intro .foot{width:calc(100% - var(--col) - 3vw)}.acts{display:flex;gap:22px;flex:none}#motion{font-weight:600;font-size:16px;min-height:44px;text-decoration:underline;text-underline-offset:.18em}#motion[hidden]{display:none}#bite2{flex:none;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:.18em;min-height:44px}
+#intro{--col:clamp(180px,27vw,440px)}#intro h1{width:calc(100% - var(--col) - 1vw)}.bite{position:absolute;right:var(--side);top:70px;bottom:20px;width:var(--col);z-index:2;touch-action:manipulation}.bite .treat-spot{left:54%;top:50%;width:min(66vh,calc(var(--col)*1.5));aspect-ratio:1;translate:-50% -50%}#intro .foot{width:calc(100% - var(--col) - 3vw)}.acts{display:flex;gap:22px;flex:none}#motion{order:2;font-size:15px;min-height:44px;opacity:.8;text-decoration:underline;text-underline-offset:.18em}#motion[hidden]{display:none}#bite2{flex:none;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:.18em;min-height:44px}
 @media(max-width:700px){#intro{padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:86px}.foot{flex-direction:column;align-items:start;gap:14px}.foot .lead{font-size:23px;max-width:15em}
   #intro h1,#intro .foot{width:100%}.bite{position:relative;inset:auto;width:100%;flex:1 1 58vw;min-height:54vw}.bite .treat-spot{left:48%;top:52%;width:min(74vw,38vh)}}
 @media(max-width:700px) and (max-height:760px){.bite{min-height:40vw;flex-basis:40vw}.bite .treat-spot{width:55vw;top:55%}#intro{gap:14px}.foot .lead{font-size:20px;max-width:18em}.foot{gap:8px}}
@@ -81,16 +81,20 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 #projects li{border-top:2px solid color-mix(in srgb,var(--ink) 34%,transparent);padding:16px 0 18px}#projects li:last-child{border-bottom:2px solid color-mix(in srgb,var(--ink) 34%,transparent)}
 .proj{display:block;width:100%;text-align:left}.proj .fit{text-transform:none;align-items:end}
 .meta{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:16px;margin-top:12px;color:color-mix(in srgb,var(--ink) 84%,transparent)}
+#projects li,#steps h3,.copy,.lists{position:relative}
+/* places where the lolly rests: it glides to the one nearest the middle of the screen */
+.row-spot{right:0;bottom:4px;width:106px;aspect-ratio:1}.meta{min-height:66px;align-items:center;padding-right:124px}.step-spot{right:0;top:50%;translate:0 -50%;width:clamp(78px,7.4vw,130px);aspect-ratio:1}.at-phone{display:none;left:-4px;bottom:3%;width:104px;aspect-ratio:1}#abouttext{position:relative}.at-text{right:0;bottom:-64px;width:84px;aspect-ratio:1}.copy .at-title{right:0;top:-6px;width:clamp(84px,9vw,150px);aspect-ratio:1}.copy .at-lists{right:2%;bottom:0;width:clamp(84px,8vw,130px);aspect-ratio:1}
+@media(max-width:700px){.row-spot{right:-4px;bottom:6px;width:64px}.meta{min-height:54px;padding-right:74px}.step-spot{width:68px}.at-phone{display:block}.at-text{width:76px;bottom:-66px}.lists{margin-top:72px}.copy .at-title{width:86px;top:4px}#abouttitle{padding-right:92px}.copy .at-lists{right:7%;bottom:6px;width:118px}}
 .proj .fit,.meta{transition:color .25s}@media(hover:hover){.proj .fit span{transition:font-variation-settings .4s cubic-bezier(.2,.8,.2,1)}}li.on .fit,li.on .meta{color:var(--c)}
 .phone-col{position:relative}@media(min-width:901px){.zout .ring{position:absolute;top:auto;bottom:0}}.zin .phone-spot{position:relative;top:0}.phone-spot{position:sticky;top:max(84px,calc(50vh - 340px));display:block;width:100%;height:min(76vh,680px)}
-#work .treat-spot{right:calc(var(--side) + 21vw);top:66px;width:clamp(120px,13vw,190px);aspect-ratio:1}
-@media(max-width:700px){#work{display:block}.phone-col{margin-top:44px;height:132vh}.phone-spot{top:6vh;height:78vh}#work .treat-spot{right:14px;top:50px;width:100px}#projects li{padding:14px 0}.meta{flex-wrap:nowrap}}
+#work>.treat-spot{right:calc(var(--side) + 21vw);top:66px;width:clamp(120px,13vw,190px);aspect-ratio:1}
+@media(max-width:700px){#work{display:block}.phone-col{margin-top:44px;height:132vh}.phone-spot{top:6vh;height:78vh}#work>.treat-spot{right:14px;top:50px;width:100px}#projects li{padding:14px 0}.meta{flex-wrap:nowrap}}
 </style>
 <section id="work" data-nav="pink bottle">
   <h2 class="over">Work</h2>
   <div class="treat-spot" data-eaten="1" data-turn="4 -24 34"></div>
   <ol id="projects" class="over"></ol>
-  <div class="phone-col"><button class="phone-spot over" id="phone" data-model="phone" aria-label="Open project"></button></div>
+  <div class="phone-col"><button class="phone-spot over" id="phone" data-model="phone" aria-label="Open project"><i class="treat-spot at-phone" data-eaten="3" data-turn="4 24 26"></i></button></div>
 </section>
 
 <style>
@@ -99,13 +103,13 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 #abouttext p{font-size:clamp(19px,1.7vw,25px);line-height:1.42;margin-top:clamp(20px,2.4vw,34px);max-width:33em}
 .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(36px,4.4vw,68px)}
 .lists h3{font:800 19px/1.2 var(--show);font-variation-settings:"wdth" 100,"wght" 800;padding-bottom:10px;border-bottom:2px solid;margin-bottom:12px}.lists li{padding:4px 0}
-#about .treat-spot{right:-2%;bottom:2%;width:clamp(120px,13vw,210px);aspect-ratio:1}
-@media(max-width:900px){#about{display:flex;flex-direction:column;gap:40px}.copy{order:-1}.ring{position:relative;top:0;height:min(128vw,640px)}#about .treat-spot{right:0;bottom:4%;width:32vw}}
+#about .ring .treat-spot{right:-2%;bottom:2%;width:clamp(120px,13vw,210px);aspect-ratio:1}
+@media(max-width:900px){#about{display:flex;flex-direction:column;gap:40px}.copy{order:-1}.ring{position:relative;top:0;height:min(128vw,640px)}#about .ring .treat-spot{right:0;bottom:4%;width:32vw}}
 @media(max-width:560px){.lists{grid-template-columns:1fr 1fr}}
 </style>
 <section id="about" data-nav="bark frost">
   <div class="ring-col"><div class="ring" data-model="ring"><div class="treat-spot" data-eaten="3" data-turn="4 28 -24"></div></div></div>
-  <div class="copy over"><h2 id="abouttitle"></h2><div id="abouttext"></div><div class="lists" id="lists"></div></div>
+  <div class="copy over"><div class="treat-spot at-title" data-eaten="3" data-turn="4 -22 20"></div><h2 id="abouttitle"></h2><div id="abouttext"></div><div class="lists" id="lists"></div></div>
 </section>
 
 <style>
@@ -117,13 +121,11 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 .obj{height:clamp(250px,29vw,450px);margin-bottom:22px}
 #steps h3{font:900 clamp(30px,3.4vw,54px)/1 var(--show);font-variation-settings:"wdth" 96,"wght" 900;display:flex;gap:.4em}#steps h3 span{font-variation-settings:"wdth" 60,"wght" 300}
 #steps p{margin-top:14px;font-size:18px;max-width:27em}
-#process .treat-spot{right:calc(var(--side) + 170px);top:64px;width:clamp(96px,12vw,180px);aspect-ratio:1}
 .cam #process{height:100vh;height:100svh;min-height:560px;padding-block:78px 0;display:flex;flex-direction:column}.cam .phead{margin-bottom:clamp(14px,2.4vh,30px)}.cam #steps{flex:1;overflow:hidden;scroll-snap-type:none;cursor:grab;border-bottom:0}.cam #steps li{display:flex;flex-direction:column;padding-block:14px clamp(20px,4vh,44px)}.cam .obj{flex:1;height:auto;min-height:0;margin-bottom:14px}.cam #steps p{min-height:6em}
-@media(max-width:700px){.cam #process{padding-block:34px 76px}#steps li{flex-basis:80vw}#process .arrows{display:none}#process .treat-spot{right:10px;top:48px;width:104px}.phead h2{padding-right:76px}}
+@media(max-width:700px){.cam #process{padding-block:34px 76px}#steps li{flex-basis:80vw}#process .arrows{display:none}.phead h2{padding-right:76px}}
 </style>
 <section id="process" data-nav="bark yellow">
   <div class="phead over"><h2 id="processtitle"></h2><div class="arrows"><button id="prev" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
-  <div class="treat-spot" data-eaten="5" data-turn="4 -22 48"></div>
   <ol id="steps" class="over" tabindex="0" aria-label="Steps"></ol>
 </section>
 
@@ -445,10 +447,11 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const txt = s => { const m = /^\s*\{\{([\s\S]*)\}\}\s*$/.exec(s ?? ''); return m ? `<span class="slot">${esc(m[1])}</span>` : esc(s); };   // {{…}} = still to fill
 const plain = s => String(s ?? '').replace(/\{\{|\}\}/g, '');
-/* visitors whose device asks for less motion get a calm page and a switch to turn it on */
-const asksCalm = matchMedia('(prefers-reduced-motion:reduce)').matches; let wantsMotion = false; try { wantsMotion = localStorage.getItem('motion') === 'on'; } catch {}
-const calm = asksCalm && !wantsMotion; document.documentElement.classList.toggle('motion', wantsMotion);
-if (asksCalm) { const b = $('motion'); b.hidden = false; b.textContent = calm ? 'Turn motion on' : 'Turn motion off'; b.onclick = () => { try { localStorage.setItem('motion', calm ? 'on' : 'off'); } catch {} location.reload(); }; }
+/* Everybody starts with the full animation. Visitors whose device asks for less motion also get a small
+   switch on the first screen: it swaps the camera flights for soft fades, and is remembered. */
+const asksCalm = matchMedia('(prefers-reduced-motion:reduce)').matches; let turnedOff = false; try { turnedOff = localStorage.getItem('motion') === 'off'; } catch {}
+const calm = asksCalm && turnedOff; document.documentElement.classList.toggle('motion', !calm);
+if (asksCalm) { const b = $('motion'); b.hidden = false; b.textContent = calm ? 'Play full animation' : 'Reduce animation'; b.onclick = () => { try { localStorage.setItem('motion', calm ? 'on' : 'off'); } catch {} location.reload(); }; }
 const touch = matchMedia('(hover:none)').matches;
 const PAGE = { active:0, wind:{ x:-9999, y:-9999, v:0 }, onActive:[] };
 
@@ -456,12 +459,12 @@ const PAGE = { active:0, wind:{ x:-9999, y:-9999, v:0 }, onActive:[] };
 document.title = `${CONTENT.name.join(' ')} portfolio`;
 $('headline').innerHTML = txt(CONTENT.headline);
 $('bite2').textContent = CONTENT.treat.button;
-$('projects').innerHTML = CONTENT.projects.map((p, i) => `<li data-i="${i}" style="--c:${esc(p.colour)}"><button class="proj" aria-haspopup="dialog" aria-label="${esc(p.name)}, open project"><span class="fit" data-line="${esc(p.name)}"></span><span class="meta"><span>${txt(p.year)}</span><span>${txt(p.role)}</span></span></button></li>`).join('');
+$('projects').innerHTML = CONTENT.projects.map((p, i) => `<li data-i="${i}" style="--c:${esc(p.colour)}"><button class="proj" aria-haspopup="dialog" aria-label="${esc(p.name)}, open project"><span class="fit" data-line="${esc(p.name)}"></span><span class="meta"><span>${txt(p.year)}</span><span>${txt(p.role)}</span></span></button><i class="treat-spot row-spot" data-eaten="${1 + Math.round(i*2/Math.max(1, CONTENT.projects.length))}" data-turn="4 -18 ${i%2 ? 56 : 66}"></i></li>`).join('');
 $('abouttitle').innerHTML = txt(CONTENT.about.title);
-$('abouttext').innerHTML = CONTENT.about.text.map(t => `<p>${txt(t)}</p>`).join('');
-$('lists').innerHTML = CONTENT.about.lists.map(l => `<div><h3>${txt(l.title)}</h3><ul>${l.items.map(i => `<li>${txt(i)}</li>`).join('')}</ul></div>`).join('');
+$('abouttext').innerHTML = CONTENT.about.text.map(t => `<p>${txt(t)}</p>`).join('') + '<i class="treat-spot at-text" data-eaten="3" data-turn="4 -20 68"></i>';
+$('lists').innerHTML = CONTENT.about.lists.map(l => `<div><h3>${txt(l.title)}</h3><ul>${l.items.map(i => `<li>${txt(i)}</li>`).join('')}</ul></div>`).join('') + '<i class="treat-spot at-lists" data-eaten="4" data-turn="4 20 -24"></i>';
 $('processtitle').innerHTML = txt(CONTENT.process.title);
-$('steps').innerHTML = CONTENT.process.steps.map((s, i) => `<li><div class="obj" data-model="${esc(s.model)}"></div><h3><span>${i + 1}</span>${txt(s.title)}</h3><p>${txt(s.text)}</p></li>`).join('');
+$('steps').innerHTML = CONTENT.process.steps.map((s, i) => `<li><div class="obj" data-model="${esc(s.model)}"></div><h3><span>${i + 1}</span>${txt(s.title)}<i class="treat-spot step-spot" data-eaten="${4 + Math.round(i*2/Math.max(1, CONTENT.process.steps.length - 1))}" data-turn="4 -18 ${i%2 ? -38 : 34}"></i></h3><p>${txt(s.text)}</p></li>`).join('');
 $('faqtitle').innerHTML = txt(CONTENT.faq.title);
 $('questions').innerHTML = CONTENT.faq.items.map((f, i) => `<details${i ? '' : ' open'}><summary>${txt(f.q)}</summary><p>${txt(f.a)}</p></details>`).join('');
 $('contacttext').innerHTML = txt(CONTENT.contact.text);
@@ -809,8 +812,8 @@ const posts = CONTENT.projects.map((p, i) => { const c = document.createElement(
     if (!im) { x.fillStyle = x.strokeStyle = p.ink; ICONS.forEach((q, k) => { x.save(); x.translate(SW - 82, 690 + k*84); x.scale(2, 2); x.lineWidth = 2; x.lineJoin = 'round'; k ? x.stroke(q) : x.fill(q); x.restore(); }); } };
   paint(); picture(p.cover, im => { paint(im); feedAt = -1; }); return { c, paint }; });
 let feedPos = 0, feedAt = -1;
-function drawFeed(dt) { const goal = PAGE.active; feedPos += (goal - feedPos)*(calm ? 1 : 1 - Math.exp(-dt*7)); if (Math.abs(goal - feedPos) < .002) feedPos = goal; if (feedPos === feedAt) return; feedAt = feedPos;
-  const i = Math.floor(feedPos), f = feedPos - i; feedX.drawImage(posts[i].c, 0, -f*SH); if (f && posts[i+1]) feedX.drawImage(posts[i+1].c, 0, (1 - f)*SH); feedMap.needsUpdate = true; }
+function drawFeed(dt) { const goal = PAGE.active; feedPos += (goal - feedPos)*(1 - Math.exp(-dt*7)); if (Math.abs(goal - feedPos) < .002) feedPos = goal; if (feedPos === feedAt) return; feedAt = feedPos;
+  const i = Math.max(0, Math.min(posts.length - 1, Math.floor(feedPos))), f = Math.max(0, feedPos - i); feedX.drawImage(posts[i].c, 0, -f*SH); if (f && posts[i+1]) feedX.drawImage(posts[i+1].c, 0, (1 - f)*SH); feedMap.needsUpdate = true; }
 
 /* ---- portrait inside the ring light ---- */
 const face2d = document.createElement('canvas'); face2d.width = face2d.height = 720; const fx = face2d.getContext('2d'), faceMap = new THREE.CanvasTexture(face2d); faceMap.colorSpace = THREE.SRGBColorSpace; faceMap.anisotropy = 8;
@@ -839,8 +842,9 @@ function drawModels(t, dt) { for (const m of models) { const r = m.el.getBoundin
    Most sections simply scroll. Three hand-overs are different:
    intro > work      the camera flies into the lolly, work is waiting inside     (plays by itself)
    about > process   the camera flies through the ring light                     (plays by itself)
-   process > faq     the steps move sideways and the next page follows them      (follows the finger)   */
-const FLY = { intro:'lolly', about:'ring' }, SECONDS = 1.35, root = document.documentElement, camera3 = !calm, SIDE = secs.findIndex(s => s.id === 'process'), LAST = secs.length - 1;
+   process > faq     the steps move sideways and the next page follows them      (follows the finger)
+   Visitors whose device asks for less motion (calm) get a soft cross-fade instead of the two flights.   */
+const FLY = { intro:'lolly', about:'ring' }, SECONDS = calm ? .75 : 1.35, root = document.documentElement, camera3 = true, SIDE = secs.findIndex(s => s.id === 'process'), LAST = secs.length - 1;
 const view = { i:0, p:0, Z:1, f:0, open:0 }, ghosts = secs.map(s => { const g = document.createElement('div'); s.before(g); return g; }), state = secs.map(() => ''), tops = [], heights = [], fits = {};
 let shot = null, vw = 0, vh = 0, dirty = true, speed = 0, cur = 0, pos = scrollY, goal = pos, vel = 0, over = 0, hold = 0, side = 0, sideGoal = 0, flight = null, direct = false, ours = scrollY, seenPos = 0;
 const kindOf = i => camera3 && i >= 0 && i < LAST ? FLY[secs[i].id] || (i === SIDE ? 'side' : undefined) : undefined;
@@ -858,8 +862,8 @@ function fitScreen(points, aspect) { const P = points.length > 60 ? points.filte
 function takeAim(i) { const kind = kindOf(i), B = secs[i+1], model = kind === 'lolly' ? null : models.find(m => m.sec === i && m.kind === kind), r = (model ? model.el : spots[i]).getBoundingClientRect(), H0 = HOLES[kind], s = model ? Math.min(r.width/BOX[kind][0], r.height/BOX[kind][1]) : r.width*.94, fit = fits[kind];
   const F = [r.left + r.width/2 + H0.x*s, r.top + r.height/2 - (H0.y + fit.y)*s], Zm = Math.max(1.05, vw/(fit.w*s)), O = [(vw/2 - F[0]*Zm)/(1 - Zm), (vh/2 - F[1]*Zm)/(1 - Zm)], k = vw/fit.w; shot = { i, kind, model, F, Zm, O, fit };
   B.style.clipPath = `polygon(${H0.points.filter((_, n) => n%2 === 0).map(([x, y]) => `${(vw/2 + x*k*1.07).toFixed(0)}px ${(vh/2 - (y - fit.y)*k*1.07).toFixed(0)}px`).join(',')})`; secs[i].style.transformOrigin = `${O[0]}px ${O[1] - Math.min(0, vh - heights[i])}px`; B.style.transformOrigin = '0 0'; }
-function fly(i, dir) { if (dirty) measureStage(); pos = goal = dir > 0 ? endOf(i) : tops[i+1]; vel = over = 0; side = sideGoal = 0; strip.scrollLeft = 0; pin(i, 'out'); pin(i + 1, 'in'); flight = { i, dir, t:0 }; takeAim(i); }
-function land() { const { i, dir } = flight; flight = shot = null; pin(i, ''); pin(i + 1, ''); cur = dir > 0 ? i + 1 : i; pos = goal = dir > 0 ? tops[i+1] : endOf(i); vel = over = 0; side = sideGoal = 0; }
+function fly(i, dir) { if (dirty) measureStage(); pos = goal = dir > 0 ? endOf(i) : tops[i+1]; vel = over = 0; side = sideGoal = 0; strip.scrollLeft = 0; pin(i, 'out'); pin(i + 1, 'in'); flight = { i, dir, t:0 }; if (calm) { secs[i+1].style.opacity = dir > 0 ? 0 : 1; } else takeAim(i); }
+function land() { const { i, dir } = flight; flight = shot = null; if (calm) { secs[i+1].style.opacity = canvas.style.opacity = ''; } pin(i, ''); pin(i + 1, ''); cur = dir > 0 ? i + 1 : i; pos = goal = dir > 0 ? tops[i+1] : endOf(i); vel = over = 0; side = sideGoal = 0; }
 function jump(i) { if (flight) land(); if (sideways()) { side = sideGoal = 0; pin(SIDE, ''); pin(SIDE + 1, ''); shot = null; } if (dirty) measureStage(); cur = i; pos = goal = tops[i]; vel = over = side = sideGoal = 0; }
 /* every wheel turn, swipe or key ends up here, in pixels */
 function push(d) { if (flight) return; if (cur === SIDE) { sideGoal += d; return; } goal += d; }
@@ -882,7 +886,8 @@ function steer(dt) {
   view.i = flight ? flight.i : cur; const p = view.p = flight ? (flight.dir > 0 ? flight.t : 1 - flight.t) : slide ? (side - hold)/vw : 0; view.f = view.open = 0; view.Z = 1; PAGE.zoom = p; PAGE.moving = !!flight || slide || Math.abs(speed) > 1;
   const at = secs[p > (slide ? .5 : .7) ? view.i + 1 : view.i]; PAGE.at = p > 0 ? at : null; if (flight || slide || pos !== steer.last || at !== steer.at) { steer.last = pos; steer.at = at; PAGE.nav(); }
   if (slide) { secs[SIDE].style.transform = `translate3d(${-p*vw}px,0,0)`; secs[SIDE+1].style.transform = `translate3d(${(1 - p)*vw}px,0,0)`; return; }
-  if (!flight) return; const q = p < .5 ? 4*p*p*p*.35 + p*p*2*.65 : 1 - (Math.pow(2 - 2*p, 3)/2*.35 + Math.pow(2 - 2*p, 2)/2*.65); view.f = ease(clamp01(p/.32)); view.open = ease(clamp01((p - .04)/.26)); view.Z = Math.exp(Math.log(shot.Zm)*q); secs[shot.i].style.transform = `scale(${view.Z})`; }
+  if (!flight) return; if (calm) { const e = ease(p); secs[flight.i+1].style.opacity = e; canvas.style.opacity = Math.min(1, Math.abs(1 - 2*e)*1.15); if (p >= .5) view.i = flight.i + 1; view.p = 0; return; }
+  const q = p < .5 ? 4*p*p*p*.35 + p*p*2*.65 : 1 - (Math.pow(2 - 2*p, 3)/2*.35 + Math.pow(2 - 2*p, 2)/2*.65); view.f = ease(clamp01(p/.32)); view.open = ease(clamp01((p - .04)/.26)); view.Z = Math.exp(Math.log(shot.Zm)*q); secs[shot.i].style.transform = `scale(${view.Z})`; }
 const P = new THREE.Vector3();
 function openHole() { if (!flight || !shot) return; const hole = shot.model ? shot.model.hole : lollyHole; if (!hole) return; hole.updateWorldMatrix(true, false); P.set(0, shot.fit.y, 0).applyMatrix4(hole.matrixWorld).project(camera);      // where the hole really is on screen
   const w = ease(clamp01((view.p - .25)/.35)), Z = view.Z, cx = mix((P.x + 1)/2*W, shot.O[0] + (shot.F[0] - shot.O[0])*Z, w), cy = mix((1 - P.y)/2*H, shot.O[1] + (shot.F[1] - shot.O[1])*Z, w), s = Z/shot.Zm; secs[shot.i+1].style.transform = `translate3d(${cx - vw/2*s}px,${cy - vh/2*s}px,0) scale(${s})`; }
@@ -905,26 +910,34 @@ if (camera3) {
   if (secs.some(s => '#' + s.id === location.hash)) requestAnimationFrame(() => jump(secs.findIndex(s => '#' + s.id === location.hash)));
 }
 
-/* ---- the lolly: one per section, a few bites further each time ---- */
-const lolly = makeLolly(CONTENT.treat.stick), spots = secs.map(s => s.querySelector('.treat-spot')), lollyHole = makeHole(HOLES.lolly.points, HOLES.lolly.x, HOLES.lolly.y, HOLES.lolly.z), glide = { k:0, x:0, y:0, s:1, r:0, X:0, Y:0, S:1, R:0 }; lolly.add(lollyHole); scene.add(lolly);
-let drop = calm ? 0 : 1, tiltX = 0, tiltY = 0, eaten = 0, extra = 0, chomp = 0, refill = 0, lollyAt = 0; PAGE.again = () => { drop = calm ? 0 : 1; eaten = 0; };
-function bite() { if (extra >= BITES.length) return; extra = Math.floor(Math.max(extra, eaten) + .001) + 1; if (extra >= BITES.length) refill = 2.6; if (calm) requestAnimationFrame(frame); }
+/* ---- the lolly: floats along with the visitor from one resting place to the next, a few bites smaller each time ---- */
+const lolly = makeLolly(CONTENT.treat.stick), docks = [...document.querySelectorAll('.treat-spot')].map(el => ({ el, sec:secs.indexOf(el.closest('section')), row:el.closest('#projects li'), eaten:+el.dataset.eaten, turn:v3(el.dataset.turn), phone:el.dataset.turnPhone && v3(el.dataset.turnPhone) })), spots = secs.map((_, i) => docks.find(d => d.sec === i)?.el);
+function v3(t) { return t.split(' ').map(v => v*Math.PI/180); }
+const lollyHole = makeHole(HOLES.lolly.points, HOLES.lolly.x, HOLES.lolly.y, HOLES.lolly.z); lolly.add(lollyHole); scene.add(lolly);
+const air = { x:0, y:0, vx:0, vy:0, s:0, r:0, X:0, Y:0, S:1, R:0 };                                            // how far the lolly still is from its resting place
+let dock = docks[0], drop = calm ? 0 : 1, tiltX = 0, tiltY = 0, eaten = 0, extra = 0, chomp = 0, refill = 0, lastPos = 0; PAGE.again = () => { drop = calm ? 0 : 1; eaten = 0; };
+function chooseDock() { if (flight && calm) return dock.sec === view.i ? dock : docks.find(d => d.sec === view.i) || dock; if (flight) { if (dock.sec === flight.i) return dock; return docks.findLast(d => d.sec === flight.i) || dock; }
+  const slide = shot?.kind === 'side', own = slide ? (view.p < .5 ? SIDE : SIDE + 1) : view.i, near = d => d.sec === own || (!slide && ((d.sec === view.i + 1 && !kindOf(view.i)) || (d.sec === view.i - 1 && !kindOf(view.i - 1)))); let best = null, bd = 1e9;
+  for (const d of docks) { if (!near(d)) continue; const r = d.el.getBoundingClientRect(); if (!r.width) continue; let q = Math.abs(r.top + r.height/2 - innerHeight*.46) + Math.abs(r.left + r.width/2 - innerWidth*.5)*(d.sec === SIDE ? 1 : .12); if (d === dock) q -= 38; if (d.row?.classList.contains('on')) q -= innerHeight*.2; if (q < bd) bd = q, best = d; } return best || dock; }
+function bite() { if (extra >= BITES.length) return; extra = Math.floor(Math.max(extra, eaten) + .001) + 1; if (extra >= BITES.length) refill = 2.6; }
 ['bite', 'bite2'].forEach(id => document.getElementById(id)?.addEventListener('click', bite));
-function drawLolly(t, dt) { const next = camera3 && view.i < secs.length - 1 && (shot?.kind === 'side' ? view.p > .55 : !kindOf(view.i) && tops[view.i+1] - pos < vh*.3), i = view.i + (next ? 1 : 0), el = spots[i], r = el.getBoundingClientRect(), d = el.dataset, turn = (innerWidth <= 700 && d.turnPhone || d.turn).split(' ').map(v => v*Math.PI/180), f = shot?.kind === 'lolly' ? view.f : 0;
-  if (i !== lollyAt) { const from = lollyAt; lollyAt = i; extra = 0; if (flight || calm) glide.k = 0; else { const X = r.left + r.width/2, Y = r.top + r.height/2; glide.k = 1; glide.x = from === 0 && i === 1 ? W*.22 : glide.X - X; glide.y = from === 0 && i === 1 ? -H*.7 : Math.max(-H*1.6, Math.min(H*1.6, glide.Y - Y)); glide.s = Math.max(.5, Math.min(1.8, glide.S/(r.width*.94))); glide.r = glide.R - turn[2]; } }
-  if (flight) glide.k = 0; glide.k *= Math.exp(-dt*4.6); if (glide.k < .002) glide.k = 0;
+function drawLolly(t, dt) { const next = chooseDock(), changed = next !== dock, from = dock; dock = next; const r = dock.el.getBoundingClientRect(), turn = innerWidth <= 700 && dock.phone || dock.turn, f = shot?.kind === 'lolly' ? view.f : 0, size0 = r.width*.94, TX = r.left + r.width/2, TY = r.top + r.height/2;
+  if (changed) { extra = 0; if (flight || (calm && from.sec !== dock.sec && kindOf(Math.min(from.sec, dock.sec)))) air.x = air.y = air.vx = air.vy = air.s = air.r = 0; else { const born = from.sec !== dock.sec && kindOf(Math.min(from.sec, dock.sec)) && kindOf(Math.min(from.sec, dock.sec)) !== 'side'; air.x = born ? W*.3 : air.X - TX; air.y = born ? -H*.75 : Math.max(-H*1.2, Math.min(H*1.2, air.Y - TY)); air.s = born ? .4 : Math.log(Math.max(.3, Math.min(3, air.S/size0))); air.r = born ? 1.2 : air.R - turn[2]; if (born) air.vx = air.vy = 0; } }
+  /* a soft spring carries it over, and scrolling leaves it a little behind */
+  const moved = pos - lastPos; lastPos = pos; if (flight) { air.x = air.y = air.vx = air.vy = air.s = air.r = 0; } else { if (camera3 && Math.abs(moved) < H*.5) air.y += moved*.42; const w0 = 5.2, n = 2, h = dt/n; for (let i = 0; i < n; i++) { air.vx += (-w0*w0*air.x - 1.75*w0*air.vx)*h; air.vy += (-w0*w0*air.y - 1.75*w0*air.vy)*h; air.x += air.vx*h; air.y += air.vy*h; } air.s *= Math.exp(-dt*3.6); air.r *= Math.exp(-dt*3.4); }
   if (refill > 0 && (refill -= dt) <= 0) { extra = 0; drop = calm ? 0 : 1; eaten = 0; }
-  const goal = Math.max(+d.eaten, extra), was = eaten; if (goal > eaten) { eaten = calm ? goal : Math.min(goal, eaten + dt*(glide.k < .35 ? 6 : 0)); if (Math.floor(eaten + .98) > Math.floor(was + .98) || (was === Math.floor(was) && eaten > was)) chomp = 1; } else if (goal < eaten) eaten = goal;
+  const goal = Math.max(dock.eaten, extra), was = eaten; if (goal > eaten) { eaten = Math.min(goal, eaten + dt*(Math.hypot(air.x, air.y) < size0*1.6 ? 6 : 0)); if (Math.floor(eaten + .98) > Math.floor(was + .98) || (was === Math.floor(was) && eaten > was)) chomp = 1; } else if (goal < eaten) eaten = goal;
   lolly.userData.set(eaten); chomp *= Math.exp(-dt*9); drop = Math.max(0, drop - dt/1.3); const fall = Math.pow(drop, 2.4), w = PAGE.wind, near = touch ? 0 : w.v, sway = (calm ? 0 : 1)*(1 - f);
   tiltX += (((w.y/H || 0) - .5)*.25*near - tiltX)*.05; tiltY += (((w.x/W || 0) - .5)*.5*near - tiltY)*.05;
-  lolly.rotation.set((turn[0] + tiltX + sway*Math.sin(t*.8)*.04 + chomp*.12)*(1 - f), (turn[1] + tiltY + sway*Math.sin(t*.55)*.13 + speed*.02 + fall*3 + glide.k*2.2)*(1 - f), turn[2] + glide.r*glide.k + sway*(Math.sin(t*.7)*.025 + speed*.003) + fall*.5 - chomp*.07);
-  const s = r.width*.94*mix(1, glide.s, glide.k), Z = view.Z, X = r.left + r.width/2 + glide.x*glide.k, Y = r.top + r.height/2 + glide.y*glide.k; glide.X = X; glide.Y = Y; glide.S = s; glide.R = turn[2] + glide.r*glide.k; lolly.scale.set(s*(1 - chomp*.05), s*(1 - chomp*.05), s/Z); place(lolly, X, Y - fall*H*1.2 + chomp*s*.03, 120*(1 - f)); lolly.visible = Y > -s && Y < H + s && X > -s && X < W + s;
+  lolly.rotation.set((turn[0] + tiltX + sway*Math.sin(t*.8)*.04 + chomp*.12)*(1 - f), (turn[1] + tiltY + sway*Math.sin(t*.55)*.13 + fall*3 + (calm ? .2 : 1)*Math.max(-1.3, Math.min(1.3, air.vx*.0022 + air.vy*.0009)))*(1 - f), turn[2] + air.r + sway*Math.sin(t*1.1)*.06 + Math.max(-.5, Math.min(.5, air.vx*.0011)) + fall*.5 - chomp*.07);
+  const s = size0*Math.exp(air.s), Z = view.Z, X = TX + air.x + sway*Math.sin(t*.9)*size0*.03, Y = TY + air.y + sway*Math.sin(t*1.35)*size0*.045; air.X = X; air.Y = Y; air.S = s; air.R = turn[2] + air.r;
+  lolly.scale.set(s*(1 - chomp*.05), s*(1 - chomp*.05), s/Z); place(lolly, X, Y - fall*H*1.2 + chomp*s*.03, 120*(1 - f)); lolly.visible = Y > -s && Y < H + s && X > -s && X < W + s;
   /* the camera looks at the hole, and the hole turns with the lolly */
-  lollyHole.visible = f > 0; if (f > 0) { lolly.rotation.z = turn[2]*(1 - f) + glide.r*glide.k; lollyHole.material.opacity = 1; lollyHole.scale.setScalar(Math.max(.001, view.open)); } }
+  lollyHole.visible = f > 0; if (f > 0) { lolly.rotation.z = turn[2]*(1 - f); lollyHole.material.opacity = 1; lollyHole.scale.setScalar(Math.max(.001, view.open)); } }
 
 /* ---- sprinkles in the last section ---- */
 const ground = document.getElementById('contact'), N = innerWidth < 700 ? 70 : 150, crowd = makeSprinkles(N), dummy = new THREE.Object3D(); scene.add(crowd);
-const R = Math.random, bits = Array.from({ length:N }, (_, i) => ({ x:R(), y:R()*.9, rest:i%6 < 5 ? 1 + R()*24 : 0, v:.09 + R()*.09, a:R()*6.3, b:R()*6.3, c:R()*6.3, z:R(), g:R()*R(), push:0 }));
+const R = Math.random, bits = Array.from({ length:N }, (_, i) => ({ x:R(), y:R()*.9, rest:calm || i%6 < 5 ? 1 + R()*24 : 0, v:.09 + R()*.09, a:R()*6.3, b:R()*6.3, c:R()*6.3, z:R(), g:R()*R(), push:0 }));
 function drawCrowd(t, dt) { const r = ground.getBoundingClientRect(); if (!(crowd.visible = r.top < H && r.bottom > 0 && !shot)) return; const base = W < 700 ? 27 : 38, w = PAGE.wind;
   bits.forEach((q, i) => { const floor = r.height - 7 - q.g*Math.min(58, H*.065); let y;
     if (q.rest > 0) { y = floor; if (!calm) q.rest -= dt; if (q.rest <= 0) { q.y = 0; q.x = R(); q.push = 0; } }
@@ -935,9 +948,8 @@ function drawCrowd(t, dt) { const r = ground.getBoundingClientRect(); if (!(crow
 
 /* ---- draw ---- */
 let last = performance.now(), T = 0, queued = false;
-function frame(now) { pace(now - last); const dt = Math.min(.05, (now - last)/1000); last = now; T += dt; size(); steer(dt); drawFeed(dt); drawModels(T, dt); drawLolly(T, dt); drawCrowd(T, dt); openHole(); renderer.clear(); renderer.render(scene, camera); if (shot && shot.kind !== 'side') { renderer.clearDepth(); renderer.render(inner, camera); } }
-if (calm) { const ask = () => { if (!queued) { queued = true; requestAnimationFrame(n => { queued = false; frame(n); }); } }; addEventListener('scroll', ask, { passive:true }); addEventListener('resize', ask); strip.addEventListener('scroll', ask, { passive:true }); PAGE.onActive.push(ask); fontReady.then(ask); ask(); }
-else renderer.setAnimationLoop(n => { if (!document.hidden && !caseBox.open) frame(n); else last = n; });
+function frame(now) { pace(now - last); const dt = Math.min(.05, Math.max(0, (now - last)/1000)); last = now; T += dt; size(); steer(dt); drawFeed(dt); drawModels(T, dt); drawLolly(T, dt); drawCrowd(T, dt); openHole(); renderer.clear(); renderer.render(scene, camera); if (shot && shot.kind !== 'side') { renderer.clearDepth(); renderer.render(inner, camera); } }
+renderer.setAnimationLoop(n => { if (!document.hidden && !caseBox.open) frame(n); else last = n; });
 fontReady.then(() => { posts.forEach((p, i) => CONTENT.projects[i].cover || p.paint()); CONTENT.about.portrait || paintFace(); feedAt = -1; });
 /* prepare every model and its shaders while the visitor is still looking at the first screen */
 let ready = false; fontReady.then(() => { const queue = [...models], next = () => { const m = queue.shift(); if (m) { build(m); renderer.compile(scene, camera); setTimeout(next, 24); return; } [feedMap, faceMap].forEach(t => renderer.initTexture(t)); if (camera3 && dirty) measureStage(); ready = true; PAGE.ready = true; }; setTimeout(next, 250); });
