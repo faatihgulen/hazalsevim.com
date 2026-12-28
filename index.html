@@ -39,11 +39,10 @@ h2{font:800 clamp(34px,5.4vw,84px)/.98 var(--show);font-variation-settings:"wdth
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 .btn:hover{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 /* camera: while it flies, the old section (.zout) and the next one (.zin) are pinned and scaled by the script */
-html.cam{overflow-anchor:none}.cam section{min-height:100vh}.cam #intro{min-height:100svh}
-section.zin,section.zout{position:fixed;left:0;width:100%;will-change:transform;pointer-events:none}section.zout.held{pointer-events:auto}
+html.cam{overflow-anchor:none;scroll-behavior:auto;scrollbar-width:none;overscroll-behavior:none}html.cam::-webkit-scrollbar{display:none}.cam body{touch-action:pinch-zoom}.cam dialog{touch-action:auto}.cam section{min-height:100vh}.cam #intro{min-height:100svh}
+section.zin,section.zout{position:fixed;left:0;width:100%;will-change:transform;backface-visibility:hidden;pointer-events:none}
 section.zin::before,section.zout::before{content:"";position:absolute;inset:-130vh -130vw;background:var(--bg);z-index:-1}
-#projects .fit,h2{transform:skewX(calc(var(--v,0)*1deg))}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html:not(.motion){scroll-behavior:auto}html:not(.motion) *,html:not(.motion) *::before,html:not(.motion) *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -65,7 +64,7 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 .foot{display:flex;justify-content:space-between;align-items:end;gap:32px}
 .foot .lead{font-size:clamp(20px,1.9vw,29px);line-height:1.22;font-weight:600;max-width:21em;letter-spacing:-.01em;text-wrap:balance}
 
-#intro{--col:clamp(180px,27vw,440px)}#intro h1{width:calc(100% - var(--col) - 1vw)}.bite{position:absolute;right:var(--side);top:70px;bottom:20px;width:var(--col);z-index:2;touch-action:manipulation}.bite .treat-spot{left:54%;top:50%;width:min(66vh,calc(var(--col)*1.5));aspect-ratio:1;translate:-50% -50%}#intro .foot{width:calc(100% - var(--col) - 3vw)}#bite2{flex:none;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:.18em;min-height:44px}
+#intro{--col:clamp(180px,27vw,440px)}#intro h1{width:calc(100% - var(--col) - 1vw)}.bite{position:absolute;right:var(--side);top:70px;bottom:20px;width:var(--col);z-index:2;touch-action:manipulation}.bite .treat-spot{left:54%;top:50%;width:min(66vh,calc(var(--col)*1.5));aspect-ratio:1;translate:-50% -50%}#intro .foot{width:calc(100% - var(--col) - 3vw)}.acts{display:flex;gap:22px;flex:none}#motion{font-weight:600;font-size:16px;min-height:44px;text-decoration:underline;text-underline-offset:.18em}#motion[hidden]{display:none}#bite2{flex:none;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:.18em;min-height:44px}
 @media(max-width:700px){#intro{padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:86px}.foot{flex-direction:column;align-items:start;gap:14px}.foot .lead{font-size:23px;max-width:15em}
   #intro h1,#intro .foot{width:100%}.bite{position:relative;inset:auto;width:100%;flex:1 1 58vw;min-height:54vw}.bite .treat-spot{left:48%;top:52%;width:min(74vw,38vh)}}
 @media(max-width:700px) and (max-height:760px){.bite{min-height:40vw;flex-basis:40vw}.bite .treat-spot{width:55vw;top:55%}#intro{gap:14px}.foot .lead{font-size:20px;max-width:18em}.foot{gap:8px}}
@@ -73,7 +72,7 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 <section id="intro" data-nav="bottle pink">
   <h1 class="under" id="bigname"></h1>
   <button class="bite" id="bite" aria-label="Take a bite"><span class="treat-spot" data-eaten="0" data-turn="4 -26 -9" data-turn-phone="6 -16 -66"></span></button>
-  <div class="foot over"><p class="lead" id="headline"></p><button id="bite2"></button></div>
+  <div class="foot over"><p class="lead" id="headline"></p><div class="acts"><button id="motion" hidden></button><button id="bite2"></button></div></div>
 </section>
 
 <style>
@@ -82,7 +81,7 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 #projects li{border-top:2px solid color-mix(in srgb,var(--ink) 34%,transparent);padding:16px 0 18px}#projects li:last-child{border-bottom:2px solid color-mix(in srgb,var(--ink) 34%,transparent)}
 .proj{display:block;width:100%;text-align:left}.proj .fit{text-transform:none;align-items:end}
 .meta{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:16px;margin-top:12px;color:color-mix(in srgb,var(--ink) 84%,transparent)}
-.proj .fit,.meta{transition:color .25s}.proj .fit span{transition:font-variation-settings .4s cubic-bezier(.2,.8,.2,1)}li.on .fit,li.on .meta{color:var(--c)}
+.proj .fit,.meta{transition:color .25s}@media(hover:hover){.proj .fit span{transition:font-variation-settings .4s cubic-bezier(.2,.8,.2,1)}}li.on .fit,li.on .meta{color:var(--c)}
 .phone-col{position:relative}@media(min-width:901px){.zout .ring{position:absolute;top:auto;bottom:0}}.zin .phone-spot{position:relative;top:0}.phone-spot{position:sticky;top:max(84px,calc(50vh - 340px));display:block;width:100%;height:min(76vh,680px)}
 #work .treat-spot{right:calc(var(--side) + 21vw);top:66px;width:clamp(120px,13vw,190px);aspect-ratio:1}
 @media(max-width:700px){#work{display:block}.phone-col{margin-top:44px;height:132vh}.phone-spot{top:6vh;height:78vh}#work .treat-spot{right:14px;top:50px;width:100px}#projects li{padding:14px 0}.meta{flex-wrap:nowrap}}
@@ -119,7 +118,7 @@ nav a[aria-current]{font-variation-settings:"wdth" 132,"wght" 900}
 #steps h3{font:900 clamp(30px,3.4vw,54px)/1 var(--show);font-variation-settings:"wdth" 96,"wght" 900;display:flex;gap:.4em}#steps h3 span{font-variation-settings:"wdth" 60,"wght" 300}
 #steps p{margin-top:14px;font-size:18px;max-width:27em}
 #process .treat-spot{right:calc(var(--side) + 170px);top:64px;width:clamp(96px,12vw,180px);aspect-ratio:1}
-.cam #process{height:100vh;height:100svh;min-height:560px;padding-block:78px 0;display:flex;flex-direction:column}.cam .phead{margin-bottom:clamp(14px,2.4vh,30px)}.cam #steps{flex:1;overflow:hidden;scroll-snap-type:none;touch-action:pan-y;cursor:grab;border-bottom:0}.cam #steps li{display:flex;flex-direction:column;padding-block:14px clamp(20px,4vh,44px)}.cam .obj{flex:1;height:auto;min-height:0;margin-bottom:14px}.cam #steps p{min-height:6em}
+.cam #process{height:100vh;height:100svh;min-height:560px;padding-block:78px 0;display:flex;flex-direction:column}.cam .phead{margin-bottom:clamp(14px,2.4vh,30px)}.cam #steps{flex:1;overflow:hidden;scroll-snap-type:none;cursor:grab;border-bottom:0}.cam #steps li{display:flex;flex-direction:column;padding-block:14px clamp(20px,4vh,44px)}.cam .obj{flex:1;height:auto;min-height:0;margin-bottom:14px}.cam #steps p{min-height:6em}
 @media(max-width:700px){.cam #process{padding-block:34px 76px}#steps li{flex-basis:80vw}#process .arrows{display:none}#process .treat-spot{right:10px;top:48px;width:104px}.phead h2{padding-right:76px}}
 </style>
 <section id="process" data-nav="bark yellow">
@@ -446,7 +445,11 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const txt = s => { const m = /^\s*\{\{([\s\S]*)\}\}\s*$/.exec(s ?? ''); return m ? `<span class="slot">${esc(m[1])}</span>` : esc(s); };   // {{…}} = still to fill
 const plain = s => String(s ?? '').replace(/\{\{|\}\}/g, '');
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, touch = matchMedia('(hover:none)').matches;
+/* visitors whose device asks for less motion get a calm page and a switch to turn it on */
+const asksCalm = matchMedia('(prefers-reduced-motion:reduce)').matches; let wantsMotion = false; try { wantsMotion = localStorage.getItem('motion') === 'on'; } catch {}
+const calm = asksCalm && !wantsMotion; document.documentElement.classList.toggle('motion', wantsMotion);
+if (asksCalm) { const b = $('motion'); b.hidden = false; b.textContent = calm ? 'Turn motion on' : 'Turn motion off'; b.onclick = () => { try { localStorage.setItem('motion', calm ? 'on' : 'off'); } catch {} location.reload(); }; }
+const touch = matchMedia('(hover:none)').matches;
 const PAGE = { active:0, wind:{ x:-9999, y:-9999, v:0 }, onActive:[] };
 
 /* ---- draw the sections ---- */
@@ -464,7 +467,7 @@ $('questions').innerHTML = CONTENT.faq.items.map((f, i) => `<details${i ? '' : '
 $('contacttext').innerHTML = txt(CONTENT.contact.text);
 $('mail').textContent = plain(CONTENT.email); $('mail').href = 'mailto:' + plain(CONTENT.email);
 $('footer').innerHTML = `<span>${new Date().getFullYear()} ${esc(CONTENT.name.join(' '))}</span>` + [...CONTENT.links, ...(CONTENT.imprintUrl ? [{ label:'Imprint', url:CONTENT.imprintUrl }] : [])].map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${txt(l.label)}</a>`).join('') + '<button id="top">Back to the first bite</button>';
-$('top').onclick = () => { scrollTo({ top:0, behavior:'instant' }); PAGE.again?.(); };
+$('top').onclick = () => { PAGE.jump ? PAGE.jump(0) : scrollTo({ top:0, behavior:'instant' }); PAGE.again?.(); };
 $('copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(plain(CONTENT.email)); } catch { ok = false; const r = document.createRange(); r.selectNodeContents($('mail')); getSelection().removeAllRanges(); getSelection().addRange(r); } $('copy').textContent = ok ? 'Address copied' : 'Address selected'; setTimeout(() => $('copy').textContent = 'Copy address', 2200); };
 
 /* ---- letters that stretch: every line always fills its width exactly ---- */
@@ -488,7 +491,7 @@ class Letters {                                            // big words whose le
       v.forEach((w, i) => r.spans[i].style.fontVariationSettings = `"wdth" ${w.toFixed(1)},"wght" 900`); } }
   step(wind) { const box = this.host.getBoundingClientRect(); if (box.bottom < 0 || box.top > innerHeight) return;
     for (const r of this.rows) { const b = r.el.getBoundingClientRect(), dy = Math.max(0, Math.abs(wind.y - (b.top + b.height/2)) - b.height*.5)/b.height;
-      r.spans.forEach((s, i) => { const q = s.getBoundingClientRect(), d = Math.abs(wind.x - (q.left + q.width/2))/(this.W*.2), goal = Math.exp(-d*d - dy*dy*4)*wind.v + Math.min(.8, Math.abs(PAGE.speed || 0)*.02)*(.5 + .5*Math.sin(i*2.1 + performance.now()*.006)); r.k[i] += (goal - r.k[i])*.12; }); }
+      r.spans.forEach((s, i) => { const q = s.getBoundingClientRect(), d = Math.abs(wind.x - (q.left + q.width/2))/(this.W*.2), goal = Math.exp(-d*d - dy*dy*4)*wind.v; r.k[i] += (goal - r.k[i])*.12; }); }
     this.draw(); }
 }
 function fitLine(el, maxF = 170, minF = 0, wght = 900) {   // one word or name, set as wide as its column
@@ -497,7 +500,7 @@ function fitLine(el, maxF = 170, minF = 0, wght = 900) {   // one word or name, 
   el.style.fontSize = F + 'px'; el.style.height = F*.9 + 'px'; el.firstChild.style.fontVariationSettings = `"wdth" ${w},"wght" ${wght}`; el.firstChild.style.transform = 'none';
 }
 const nameLines = [...document.querySelectorAll('#projects .fit')];
-const fitNames = () => nameLines.forEach((el, i) => fitLine(el, innerWidth < 700 ? 96 : 176, innerWidth < 700 ? 60 : 84, i === PAGE.active ? 900 : 260));
+const fitNames = only => nameLines.forEach((el, i) => (!only || only.includes(i)) && fitLine(el, innerWidth < 700 ? 96 : 176, innerWidth < 700 ? 60 : 84, i === PAGE.active ? 900 : 260));
 
 let big, shout;
 function fitAll() {
@@ -512,17 +515,17 @@ fitAll(); fontReady.then(() => { fitAll(); gust(); }); document.fonts.ready.then
 let lastW = innerWidth, lastH = innerHeight; addEventListener('resize', () => { if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 130) { lastW = innerWidth; lastH = innerHeight; fitAll(); } });
 
 /* wind = the pointer; one gust crosses the name when the page opens */
-let gusting = 0; const wind = PAGE.wind;
+let gusting = 0, settle = 0; const wind = PAGE.wind;
 function gust() { if (!calm) gusting = performance.now(); }
-addEventListener('pointermove', e => { wind.x = e.clientX; wind.y = e.clientY; wind.v = 1; gusting = 0; clearTimeout(wind.t); if (e.pointerType !== 'mouse') wind.t = setTimeout(() => wind.v = 0, 500); }, { passive:true });
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; wind.x = e.clientX; wind.y = e.clientY; wind.v = 1; gusting = 0; clearTimeout(wind.t); }, { passive:true });
 document.documentElement.addEventListener('pointerleave', () => wind.v = 0);
-!calm && (function breeze(t) { requestAnimationFrame(breeze);
+!calm && (function breeze(t) { requestAnimationFrame(breeze); if (touch && !gusting && !settle) return; settle = gusting ? 40 : Math.max(0, settle - 1);
   if (gusting) { const p = (t - gusting)/1900; if (p > 1) { gusting = 0; wind.v = 0; } else if (p > 0) { const b = $('bigname').getBoundingClientRect(); wind.x = b.left + b.width*(-.25 + 1.5*p); wind.y = b.top + b.height*(.2 + .6*p); wind.v = Math.sin(Math.PI*p)*1.1; } }
-  if (!$('case').open && !(PAGE.zoom > .04)) { big?.step(wind); shout?.step(wind); } })(performance.now());
+  if (!$('case').open && !PAGE.moving) { big?.step(wind); shout?.step(wind); } })(performance.now());
 
 /* ---- which project is active: hovered, or the one nearest the middle of the screen ---- */
 let hovered = -1; const items = [...$('projects').children];
-function setActive(i) { if (i === PAGE.active && items[i].classList.contains('on')) return; PAGE.active = i; items.forEach((li, k) => li.classList.toggle('on', k === i)); fitNames(); $('phone').setAttribute('aria-label', `Open ${CONTENT.projects[i].name}`); PAGE.onActive.forEach(f => f(i)); }
+function setActive(i) { if (i === PAGE.active && items[i].classList.contains('on')) return; const before = PAGE.active; PAGE.active = i; items.forEach((li, k) => li.classList.toggle('on', k === i)); fitNames([before, i]); $('phone').setAttribute('aria-label', `Open ${CONTENT.projects[i].name}`); PAGE.onActive.forEach(f => f(i)); }
 function pickActive() { if (hovered >= 0) return setActive(hovered);
   const ph = $('phone').parentElement.getBoundingClientRect(), mid = innerHeight*.5, n = items.length;
   if (innerWidth <= 700 && ph.top < innerHeight*.45) return setActive(clamp(Math.floor((innerHeight*.45 - ph.top)/(ph.height*.62)*n), 0, n - 1));
@@ -536,10 +539,10 @@ const secs = [...document.querySelectorAll('main section')], links = [...$('nav'
 function onScroll() { const line = innerWidth <= 700 ? innerHeight - 40 : 38, at = y => secs.findLast(s => s.getBoundingClientRect().top <= y) || secs[0], bar = PAGE.at || at(line), here = PAGE.at || at(innerHeight*.45), key = bar.id + here.id;
   if (key !== current) { current = key; const [bg, ink] = bar.dataset.nav.split(' '); $('nav').style.cssText = `--nav:var(--${bg});--navink:var(--${ink})`; links.forEach(a => a.hash === '#' + here.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
   if (!(PAGE.zoom > 0)) pickActive(); }
-PAGE.nav = onScroll; addEventListener('scroll', onScroll, { passive:true }); onScroll();
+PAGE.nav = onScroll; addEventListener('scroll', () => PAGE.camera || onScroll(), { passive:true }); onScroll();
 
 /* ---- process strip ---- */
-const strip = $('steps'), go = d => PAGE.camera ? scrollBy({ top:d*strip.children[0].offsetWidth, behavior:'smooth' }) : strip.scrollBy({ left:d*strip.children[0].offsetWidth, behavior:calm ? 'auto' : 'smooth' });
+const strip = $('steps'), go = d => PAGE.camera ? PAGE.push(d*strip.children[0].offsetWidth) : strip.scrollBy({ left:d*strip.children[0].offsetWidth, behavior:calm ? 'auto' : 'smooth' });
 $('prev').onclick = () => go(-1); $('next').onclick = () => go(1); strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
 const ends = () => { $('prev').disabled = strip.scrollLeft < 8; $('next').disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8; }; strip.addEventListener('scroll', ends, { passive:true }); addEventListener('resize', ends); ends();
 
@@ -616,7 +619,7 @@ function rimAt(x, eaten) { let y = archTop(x), cut = false;                     
   BITES.forEach(([bx, by, br], i) => { const k = Math.min(1, Math.max(0, eaten - i)); if (!k) return; const R = br*k, dx = x - bx; if (Math.abs(dx) >= R) return;
     const a = Math.acos(dx/R), tooth = 1 - .075*Math.abs(Math.cos(a*4.5)), yy = by - Math.sin(a)*R*tooth; if (yy < y) { y = yy; cut = true; } });
   return [Math.max(archLow(x), y), cut]; }
-const NX = 130, NY = 44, NW = 10;
+const NX = innerWidth < 700 ? 96 : 130, NY = innerWidth < 700 ? 30 : 44, NW = 10;
 function iceGeometry() { const cols = NX + 1, rows = NY + 1, n = cols*rows*2 + cols*(NW + 1), g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n*3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n*3), 3)); g.setAttribute('aCut', new THREE.BufferAttribute(new Float32Array(n), 1));
   const idx = [], quad = (a, b, c, d) => idx.push(a, b, c, b, d, c);
@@ -814,75 +817,110 @@ const face2d = document.createElement('canvas'); face2d.width = face2d.height = 
 function paintFace(im) { fx.fillStyle = '#c81a33'; fx.fillRect(0, 0, 720, 720); if (im) cover(fx, im, 720, 720); else { const w = CONTENT.name.map(n => n[0]).join(''); fx.fillStyle = '#ffb3d1'; fx.textAlign = 'center'; fx.textBaseline = 'middle'; let f = 380; do fx.font = `900 ${f -= 4}px Anybody, "Arial Black", sans-serif`; while (fx.measureText(w).width > 500 && f > 40); fx.fillText(w, 360, 384); } faceMap.needsUpdate = true; }
 paintFace(); picture(CONTENT.about.portrait, paintFace);
 
-/* ---- models, built when they come close to the screen ---- */
+const caseBox = document.getElementById('case');
+
+/* ---- models, built one after the other right after loading, so nothing has to wait later ---- */
 const BUILD = { phone:() => makePhone(feedMap), ring:() => makeRingLight(faceMap), bubble:makeBubble, calendar:makeCalendar, clapper:() => makeClapper(CONTENT.name[0]), megaphone:makeMegaphone, bars:makeBars };
 const BOX = { phone:[.6, 1.06], ring:[.8, 1.06], bubble:[1.1, 1], calendar:[1.08, 1.02], clapper:[1.12, 1.2], megaphone:[1.12, 1.04], bars:[1.2, 1.22] };   // width, height each model needs
 const models = [...document.querySelectorAll('[data-model]')].filter(el => BUILD[el.dataset.model]).map(el => { const m = { el, kind:el.dataset.model, sec:secs.indexOf(el.closest('section')), e:0, k:0, v:0, hot:false }, host = el.closest('li') || el; host.addEventListener('pointerenter', () => m.hot = true); host.addEventListener('pointerleave', () => m.hot = false); return m; });
 const spring = (o, goal, dt) => { o.v += ((goal - o.k)*170 - o.v*15)*dt; o.k += o.v*dt; return Math.max(.001, o.k); };                        // a little overshoot when something pops up
-function drawModels(t, dt) { for (const m of models) { const r = m.el.getBoundingClientRect(), ahead = !!shot && shot.kind !== 'side' && m.sec === view.i + 1 && view.p > .4, here = m.sec === view.i || ahead || !camera3 || (m.sec === view.i + 1 && !kindOf(view.i)) || (m.sec === view.i - 1 && !kindOf(view.i - 1)), near = r.bottom > -H*.8 && r.top < H*1.8 && r.right > -W*.5 && r.left < W*1.6;
-    if (!m.o) { if (!near) continue; m.o = new THREE.Group(); m.in = BUILD[m.kind](); m.o.add(m.in); scene.add(m.o); const h = HOLES[m.kind]; if (h) m.in.add(m.hole = makeHole(h.points, h.x, h.y, h.z)); }
+function build(m) { if (m.o) return; m.o = new THREE.Group(); m.in = BUILD[m.kind](); m.o.add(m.in); scene.add(m.o); m.o.visible = false; const h = HOLES[m.kind]; if (h && Object.values(FLY).includes(m.kind)) m.in.add(m.hole = makeHole(h.points, h.x, h.y, h.z)); }
+function drawModels(t, dt) { for (const m of models) { const r = m.el.getBoundingClientRect(), ahead = !!flight && m.sec === view.i + 1 && view.p > .34, here = m.sec === view.i || ahead || !camera3 || (m.sec === view.i + 1 && !kindOf(view.i)) || (m.sec === view.i - 1 && !kindOf(view.i - 1)), near = r.bottom > -H*.8 && r.top < H*1.8 && r.right > -W*.5 && r.left < W*1.6;
+    if (!m.o) { if (!near) continue; build(m); }
     const focus = shot?.model === m, seen = here && r.bottom > -60 && r.top < H + 60 && r.right > -60 && r.left < W + 60;
     if (!here) { m.k = m.v = 0; m.o.visible = false; continue; } putIn(m, ahead); if (calm || (view.p > 0 && !ahead)) { m.k = 1; m.v = 0; } else if (r.left < W*.93 && r.top < H*.96) spring(m, 1, Math.min(dt, .03)); if (!(m.o.visible = seen || focus)) continue;
     m.e += ((m.hot ? 1 : 0) - m.e)*(1 - Math.exp(-dt*6)); const f = focus ? view.f : 0; m.in.userData.tick?.(calm ? .9 : t, m.e, f);
-    m.in.rotation.y += speed*.012 + (1 - Math.min(1, m.k))*2.4; m.in.rotation.x *= 1 - f; m.in.rotation.y *= 1 - f; m.in.rotation.z *= 1 - f;
+    m.in.rotation.y += speed*.009 + (1 - Math.min(1, m.k))*2.4; m.in.rotation.x *= 1 - f; m.in.rotation.y *= 1 - f; m.in.rotation.z *= 1 - f;
     const [bw, bh] = BOX[m.kind], s = Math.min(r.width/bw, r.height/bh)*Math.max(.001, m.k), Z = m.sec === view.i ? view.Z : 1; m.o.scale.set(s, s, s/Z); place(m.o, r.left + r.width/2, r.top + r.height/2);
     if (m.hole) { m.hole.visible = focus; m.hole.material.opacity = view.open; } } }
 
-/* ---- from one section to the next ----
+/* ---- scrolling and the camera ----
+   The page is moved by this script, so text and 3D always move in the same frame.
    Most sections simply scroll. Three hand-overs are different:
-   intro > work      the camera flies into the lolly, work is waiting inside
-   about > process   the camera flies through the ring light
-   process > faq     the strip keeps moving sideways and the next page follows it
-   While that happens the old section stays pinned and the next one is pinned with it.   */
-const FLY = { intro:'lolly', about:'ring', process:'side' }, root = document.documentElement, camera3 = !calm;
-const view = { i:0, p:0, Z:1, f:0, open:0 }, ghosts = secs.map(s => { const g = document.createElement('div'); s.before(g); return g; }), state = secs.map(() => ''), tops = [], heights = [], hold = []; let shot = null, vw = 0, vh = 0, dirty = true, speed = 0, lastY = scrollY;
-if (camera3) { root.classList.add('cam'); PAGE.camera = true; PAGE.tops = tops; new ResizeObserver(() => dirty = true).observe(document.querySelector('main')); secs.forEach(s => new ResizeObserver(() => dirty = true).observe(s)); }
-const kindOf = i => camera3 && i < secs.length - 1 ? FLY[secs[i].id] : undefined, span = i => { const k = kindOf(i); return k === 'side' ? Math.max(vw, vh) : k ? vh*1.45 : vh; };          // how far to scroll for a hand-over: more = slower
-function measureStage() { dirty = false; vw = root.clientWidth; vh = innerHeight; shot = null;
-  secs.forEach((s, i) => { heights[i] = s.offsetHeight; hold[i] = s.id === 'process' ? Math.max(0, strip.scrollWidth - strip.clientWidth) : 0; tops[i] = i ? tops[i-1] + heights[i-1] + hold[i-1] + span(i-1) - vh : 0; }); secs.forEach((_, i) => ghost(i)); }
-function ghost(i) { ghosts[i].style.height = (i ? hold[i-1] + span(i-1) - vh : 0) + (state[i] ? heights[i] : 0) + 'px'; }
-function pin(i, want) { if (state[i] === want) return; state[i] = want; const s = secs[i]; s.classList.toggle('zout', want === 'out'); s.classList.toggle('zin', want === 'in'); if (!want) s.classList.remove('held'); s.style.transform = s.style.transformOrigin = s.style.clipPath = s.style.zIndex = ''; s.style.top = want === 'out' ? Math.min(0, vh - heights[i]) + 'px' : want ? '0' : ''; ghost(i); }
+   intro > work      the camera flies into the lolly, work is waiting inside     (plays by itself)
+   about > process   the camera flies through the ring light                     (plays by itself)
+   process > faq     the steps move sideways and the next page follows them      (follows the finger)   */
+const FLY = { intro:'lolly', about:'ring' }, SECONDS = 1.35, root = document.documentElement, camera3 = !calm, SIDE = secs.findIndex(s => s.id === 'process'), LAST = secs.length - 1;
+const view = { i:0, p:0, Z:1, f:0, open:0 }, ghosts = secs.map(s => { const g = document.createElement('div'); s.before(g); return g; }), state = secs.map(() => ''), tops = [], heights = [], fits = {};
+let shot = null, vw = 0, vh = 0, dirty = true, speed = 0, cur = 0, pos = scrollY, goal = pos, vel = 0, over = 0, hold = 0, side = 0, sideGoal = 0, flight = null, direct = false, ours = scrollY, seenPos = 0;
+const kindOf = i => camera3 && i >= 0 && i < LAST ? FLY[secs[i].id] || (i === SIDE ? 'side' : undefined) : undefined;
+const endOf = i => Math.max(tops[i], tops[i] + heights[i] - vh), zone = () => { let a = cur, b = cur; while (a > 0 && !kindOf(a - 1)) a--; while (b < LAST && !kindOf(b)) b++; return [a, b]; };
+if (camera3) { root.classList.add('cam'); PAGE.camera = true; PAGE.tops = tops; secs.forEach(s => new ResizeObserver(() => dirty = true).observe(s)); }
+const sideways = () => cur === SIDE && side > hold + .5;
+function measureStage() { if (flight || sideways()) return; dirty = false; const at = pos - (tops[cur] || 0), first = !vh, turned = vw !== root.clientWidth || Math.abs(vh - innerHeight) > 1; vw = root.clientWidth; vh = innerHeight; let y = 0;
+  secs.forEach((s, i) => { tops[i] = y; heights[i] = s.getBoundingClientRect().height; y += heights[i]; }); hold = Math.max(0, strip.scrollWidth - strip.clientWidth);
+  if (turned) for (const k of Object.values(FLY)) fits[k] = fitScreen(HOLES[k].points, vw/vh); if (first) { cur = Math.max(0, tops.findLastIndex(t => t <= pos + 2)); goal = pos; } else { pos = goal = Math.min(endOf(cur), Math.max(tops[cur], tops[cur] + at)); } }
+function ghost(i) { ghosts[i].style.height = (state[i] ? heights[i] : 0) + 'px'; }
+function pin(i, want) { if (state[i] === want) return; state[i] = want; const s = secs[i]; s.classList.toggle('zout', want === 'out'); s.classList.toggle('zin', want === 'in'); s.style.transform = s.style.transformOrigin = s.style.clipPath = ''; s.style.top = want === 'out' ? Math.min(0, vh - heights[i]) + 'px' : want ? '0' : ''; ghost(i); }
 /* the largest piece of the screen's proportions that fits into a hole */
-function fitScreen(points, aspect) { const inside2 = (x, y) => { let c = false; for (let i = 0, j = points.length - 1; i < points.length; j = i++) { const [a, b] = points[i], [d, e] = points[j]; if ((b > y) !== (e > y) && x < (d - a)*(y - b)/(e - b) + a) c = !c; } return c; };
-  let best = { w:0, y:0 }; for (let y = -.06; y <= .0601; y += .01) { let lo = 0, hi = 1.2; for (let k = 0; k < 18; k++) { const w = (lo + hi)/2, h = w/aspect; let ok = true; for (let q = -1; q <= 1 && ok; q += .1) ok = inside2(q*w/2, y + h/2) && inside2(q*w/2, y - h/2) && inside2(w/2, y + q*h/2) && inside2(-w/2, y + q*h/2); ok ? lo = w : hi = w; } if (lo > best.w) best = { w:lo, y }; } return best; }
-function takeAim(i) { const kind = FLY[secs[i].id], B = secs[i+1]; if (kind === 'side') { shot = { i, kind }; return; }
-  const model = kind === 'lolly' ? null : models.find(m => m.sec === i && m.kind === kind), r = (model ? model.el : spots[i]).getBoundingClientRect(), H0 = HOLES[kind], s = model ? Math.min(r.width/BOX[kind][0], r.height/BOX[kind][1]) : r.width*.94, fit = fitScreen(H0.points, vw/vh);
-  const F = [r.left + r.width/2 + H0.x*s, r.top + r.height/2 - (H0.y + fit.y)*s], Zm = Math.max(1.05, vw/(fit.w*s)), O = [(vw/2 - F[0]*Zm)/(1 - Zm), (vh/2 - F[1]*Zm)/(1 - Zm)], k = vw/fit.w;
-  shot = { i, kind, model, F, Zm, O, fit }; B.style.clipPath = `polygon(${H0.points.map(([x, y]) => `${(vw/2 + x*k*1.05).toFixed(1)}px ${(vh/2 - (y - fit.y)*k*1.05).toFixed(1)}px`).join(',')})`; }
-function steer(dt) { const y = Math.max(0, scrollY); speed += ((y - lastY)/Math.max(dt, .008)/60 - speed)*Math.min(1, dt*9); if (Math.abs(speed) < .02) speed = 0; lastY = y; PAGE.speed = speed; root.style.setProperty('--v', (Math.max(-9, Math.min(9, -speed*.16))).toFixed(2));
+function fitScreen(points, aspect) { const P = points.length > 60 ? points.filter((_, i) => i%3 === 0) : points, inside2 = (x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [d, e] = P[j]; if ((b > y) !== (e > y) && x < (d - a)*(y - b)/(e - b) + a) c = !c; } return c; };
+  let best = { w:0, y:0 }; for (let y = -.04; y <= .0401; y += .02) { let lo = 0, hi = 1.2; for (let k = 0; k < 12; k++) { const w = (lo + hi)/2, h = w/aspect; let ok = true; for (let q = -1; q <= 1 && ok; q += .25) ok = inside2(q*w/2, y + h/2) && inside2(q*w/2, y - h/2) && inside2(w/2, y + q*h/2) && inside2(-w/2, y + q*h/2); ok ? lo = w : hi = w; } if (lo > best.w) best = { w:lo*.985, y }; } return best; }
+function takeAim(i) { const kind = kindOf(i), B = secs[i+1], model = kind === 'lolly' ? null : models.find(m => m.sec === i && m.kind === kind), r = (model ? model.el : spots[i]).getBoundingClientRect(), H0 = HOLES[kind], s = model ? Math.min(r.width/BOX[kind][0], r.height/BOX[kind][1]) : r.width*.94, fit = fits[kind];
+  const F = [r.left + r.width/2 + H0.x*s, r.top + r.height/2 - (H0.y + fit.y)*s], Zm = Math.max(1.05, vw/(fit.w*s)), O = [(vw/2 - F[0]*Zm)/(1 - Zm), (vh/2 - F[1]*Zm)/(1 - Zm)], k = vw/fit.w; shot = { i, kind, model, F, Zm, O, fit };
+  B.style.clipPath = `polygon(${H0.points.filter((_, n) => n%2 === 0).map(([x, y]) => `${(vw/2 + x*k*1.07).toFixed(0)}px ${(vh/2 - (y - fit.y)*k*1.07).toFixed(0)}px`).join(',')})`; secs[i].style.transformOrigin = `${O[0]}px ${O[1] - Math.min(0, vh - heights[i])}px`; B.style.transformOrigin = '0 0'; }
+function fly(i, dir) { if (dirty) measureStage(); pos = goal = dir > 0 ? endOf(i) : tops[i+1]; vel = over = 0; side = sideGoal = 0; strip.scrollLeft = 0; pin(i, 'out'); pin(i + 1, 'in'); flight = { i, dir, t:0 }; takeAim(i); }
+function land() { const { i, dir } = flight; flight = shot = null; pin(i, ''); pin(i + 1, ''); cur = dir > 0 ? i + 1 : i; pos = goal = dir > 0 ? tops[i+1] : endOf(i); vel = over = 0; side = sideGoal = 0; }
+function jump(i) { if (flight) land(); if (sideways()) { side = sideGoal = 0; pin(SIDE, ''); pin(SIDE + 1, ''); shot = null; } if (dirty) measureStage(); cur = i; pos = goal = tops[i]; vel = over = side = sideGoal = 0; }
+/* every wheel turn, swipe or key ends up here, in pixels */
+function push(d) { if (flight) return; if (cur === SIDE) { sideGoal += d; return; } goal += d; }
+function travel(dt) {
+  if (flight) { flight.t += dt/(flight.dir > 0 ? SECONDS : SECONDS*.8); if (flight.t >= 1) land(); return; }
+  if (vel) { push(vel*dt); vel *= Math.exp(-dt*2.1); if (Math.abs(vel) < 14) vel = 0; }
+  const k = direct || vel ? 1 : 1 - Math.exp(-dt*9), REACH = 34; over *= Math.exp(-dt*3);
+  if (cur === SIDE) { const max = hold + vw; if (sideGoal < 0) { over += sideGoal; sideGoal = 0; if (over < -REACH && kindOf(cur - 1) && side < 4) return fly(cur - 1, -1); }
+    const more = sideGoal - max; if (more >= 0) sideGoal = max; side += (sideGoal - side)*k; if (sideGoal === max && max - side < 1.5) { side = sideGoal = 0; pin(SIDE, ''); pin(SIDE + 1, ''); shot = null; cur = SIDE + 1; pos = goal = tops[cur]; if (more > 0) goal += more; } return; }
+  const [a, b] = zone(), lo = tops[a], hi = endOf(b); if (goal > hi) { over += goal - hi; goal = hi; } if (goal < lo) { if (kindOf(a - 1) === 'side') { const d = goal - lo; if (pos - lo < 2) { cur = SIDE; pos = goal = tops[SIDE]; side = hold + vw - 2; sideGoal = side + d; return; } } else over += goal - lo; goal = lo; }
+  if (Math.abs(over) > REACH) { if (over > 0 && b < LAST && hi - pos < 6) return fly(b, 1); if (over < 0 && a > 0 && pos - lo < 6) return fly(a - 1, -1); }
+  pos += (goal - pos)*k; if (Math.abs(goal - pos) < .3) pos = goal; cur = a; while (cur < b && pos >= tops[cur+1] - .5) cur++; }
+function steer(dt) {
   if (!camera3) { view.i = Math.max(0, secs.findLastIndex(s => s.getBoundingClientRect().top <= innerHeight*.5)); return; }
-  if (dirty || innerHeight !== vh || root.clientWidth !== vw) measureStage();
-  let i = 0; while (i < secs.length - 1 && y >= tops[i+1] - .5) i++; const end = tops[i] + heights[i] - vh, last = i === secs.length - 1, fly = kindOf(i), pinned = !!fly && y > end, p = fly ? clamp01((y - end - hold[i])/span(i)) : 0;
-  secs.forEach((_, k) => pin(k, k === i && pinned ? 'out' : k === i + 1 && p > 0 ? 'in' : '')); secs[i].classList.toggle('held', pinned && p === 0);
-  if (hold[i]) strip.scrollLeft = Math.min(hold[i], Math.max(0, y - end)); else if (secs[i+1]?.id === 'process') strip.scrollLeft = 0;
-  if (p > 0 && shot?.i !== i) { secs[i].style.transform = secs[i+1].style.transform = ''; takeAim(i); } if (p === 0) { if (shot) { secs[i].style.transform = ''; secs[i].style.clipPath = ''; secs[i].style.zIndex = ''; } shot = null; }
-  const q = mix(p, ease(p), .65); view.i = i; view.p = p; view.f = ease(clamp01(p/.3)); view.open = ease(clamp01((p - .06)/.22)); view.Z = 1; PAGE.zoom = p; const at = p > 0 ? secs[p > (fly === 'side' ? .5 : .72) ? i + 1 : i] : null; if (at !== PAGE.at) { PAGE.at = at; PAGE.nav(); }
-  if (!shot) return; const A = secs[i], B = secs[i+1], topA = Math.min(0, vh - heights[i]);
-  if (shot.kind === 'side') { A.style.transform = `translateX(${-p*vw}px)`; B.style.clipPath = 'inset(0 0 -60vh 0)'; B.style.transform = `translateX(${(1 - p)*vw}px)`; return; }
-  view.Z = Math.exp(Math.log(shot.Zm)*q); A.style.transformOrigin = `${shot.O[0]}px ${shot.O[1] - topA}px`; A.style.transform = `scale(${view.Z})`; }
+  if (dirty || (innerHeight !== vh && !flight) || root.clientWidth !== vw) measureStage(); travel(dt);
+  const now = pos + side; speed += (Math.max(-60, Math.min(60, (now - seenPos)/Math.max(dt, .008)/60)) - speed)*Math.min(1, dt*8); if (Math.abs(speed) < .05) speed = 0; seenPos = now;
+  const slide = sideways(); if (slide) { pin(SIDE, 'out'); pin(SIDE + 1, 'in'); secs[SIDE+1].style.clipPath ||= 'inset(0 0 -60vh 0)'; shot ||= { i:SIDE, kind:'side' }; } else if (cur === SIDE && shot?.kind === 'side') { pin(SIDE, ''); pin(SIDE + 1, ''); shot = null; }
+  if (cur === SIDE) { const x = Math.min(hold, side); if (Math.abs(strip.scrollLeft - x) > .4) strip.scrollLeft = x; }
+  if (!flight && !slide) { if (Math.abs(scrollY - pos) > .4) scrollTo(0, pos); ours = scrollY; }
+  view.i = flight ? flight.i : cur; const p = view.p = flight ? (flight.dir > 0 ? flight.t : 1 - flight.t) : slide ? (side - hold)/vw : 0; view.f = view.open = 0; view.Z = 1; PAGE.zoom = p; PAGE.moving = !!flight || slide || Math.abs(speed) > 1;
+  const at = secs[p > (slide ? .5 : .7) ? view.i + 1 : view.i]; PAGE.at = p > 0 ? at : null; if (flight || slide || pos !== steer.last || at !== steer.at) { steer.last = pos; steer.at = at; PAGE.nav(); }
+  if (slide) { secs[SIDE].style.transform = `translate3d(${-p*vw}px,0,0)`; secs[SIDE+1].style.transform = `translate3d(${(1 - p)*vw}px,0,0)`; return; }
+  if (!flight) return; const q = p < .5 ? 4*p*p*p*.35 + p*p*2*.65 : 1 - (Math.pow(2 - 2*p, 3)/2*.35 + Math.pow(2 - 2*p, 2)/2*.65); view.f = ease(clamp01(p/.32)); view.open = ease(clamp01((p - .04)/.26)); view.Z = Math.exp(Math.log(shot.Zm)*q); secs[shot.i].style.transform = `scale(${view.Z})`; }
 const P = new THREE.Vector3();
-function openHole() { if (!shot || shot.kind === 'side') return; const hole = shot.model ? shot.model.hole : lollyHole; if (!hole) return; hole.updateWorldMatrix(true, false); P.set(0, shot.fit.y, 0).applyMatrix4(hole.matrixWorld).project(camera);      // where the hole really is on screen
-  const w = ease(clamp01((view.p - .3)/.35)), Z = view.Z, cx = mix((P.x + 1)/2*W, shot.O[0] + (shot.F[0] - shot.O[0])*Z, w), cy = mix((1 - P.y)/2*H, shot.O[1] + (shot.F[1] - shot.O[1])*Z, w), s = Z/shot.Zm, B = secs[shot.i+1]; B.style.transformOrigin = '0 0'; B.style.transform = `translate(${cx - vw/2*s}px,${cy - vh/2*s}px) scale(${s})`; }
-/* menu: next door by flight, further away straight there */
-[...document.querySelectorAll('#nav a')].forEach((a, i) => a.addEventListener('click', e => { if (!camera3) return; e.preventDefault(); if (dirty) measureStage(); scrollTo({ top:tops[i], behavior:Math.abs(i - view.i) < 2 ? 'smooth' : 'instant' }); }));
-/* pulling the process strip sideways moves the page */
-let grab = null; if (camera3) { strip.addEventListener('pointerdown', e => grab = e.clientX); addEventListener('pointermove', e => { if (grab === null) return; scrollBy({ top:grab - e.clientX, behavior:'instant' }); grab = e.clientX; }); ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => grab = null)); }
+function openHole() { if (!flight || !shot) return; const hole = shot.model ? shot.model.hole : lollyHole; if (!hole) return; hole.updateWorldMatrix(true, false); P.set(0, shot.fit.y, 0).applyMatrix4(hole.matrixWorld).project(camera);      // where the hole really is on screen
+  const w = ease(clamp01((view.p - .25)/.35)), Z = view.Z, cx = mix((P.x + 1)/2*W, shot.O[0] + (shot.F[0] - shot.O[0])*Z, w), cy = mix((1 - P.y)/2*H, shot.O[1] + (shot.F[1] - shot.O[1])*Z, w), s = Z/shot.Zm; secs[shot.i+1].style.transform = `translate3d(${cx - vw/2*s}px,${cy - vh/2*s}px,0) scale(${s})`; }
+
+if (camera3) {
+  PAGE.push = d => { direct = false; push(d); }; PAGE.jump = jump; const busy = () => caseBox.open;
+  addEventListener('wheel', e => { if (busy() || e.ctrlKey) return; e.preventDefault(); direct = false; vel = 0; const u = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vh*.9 : 1, d = (cur === SIDE && Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY)*u; push(Math.max(-420, Math.min(420, d))); }, { passive:false });
+  let grab = null; const down = (x, y) => { grab = { x, y, moved:false, log:[] }; vel = 0; if (!flight) { goal = pos; sideGoal = side; } };
+  const drag = (x, y) => { const dx = grab.x - x, dy = grab.y - y; if (!grab.moved && Math.hypot(dx, dy) < 6) return false; const first = !grab.moved; grab.moved = true; grab.x = x; grab.y = y; if (first) return true; const d = cur === SIDE && Math.abs(dx) > Math.abs(dy) ? dx : dy, t = performance.now(); direct = true; push(d); grab.log.push([t, d]); while (grab.log.length && t - grab.log[0][0] > 90) grab.log.shift(); return true; };
+  const up = () => { if (!grab) return; const L = grab.log, t = performance.now(); if (L.length > 1 && t - L[L.length-1][0] < 60) { const v = L.reduce((s, q) => s + q[1], 0)/Math.max(16, t - L[0][0])*1000; if (Math.abs(v) > 60) vel = Math.max(-6500, Math.min(6500, v)); } grab = null; };
+  addEventListener('touchstart', e => { if (!busy() && e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY); else grab = null; }, { passive:true });
+  addEventListener('touchmove', e => { if (!grab || busy() || e.touches.length !== 1) return; if (drag(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive:false });
+  addEventListener('touchend', up); addEventListener('touchcancel', () => grab = null);
+  strip.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') down(e.clientX, e.clientY); }); addEventListener('pointermove', e => { if (grab && e.pointerType === 'mouse') drag(e.clientX, grab.y); }); addEventListener('pointerup', e => { if (e.pointerType === 'mouse') up(); });
+  addEventListener('keydown', e => { if (busy() || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; const onButton = /^(BUTTON|SUMMARY|A)$/.test(e.target.tagName), step = { ArrowDown:110, ArrowUp:-110, PageDown:vh*.85, PageUp:-vh*.85, ' ':onButton ? 0 : (e.shiftKey ? -1 : 1)*vh*.85 }[e.key]; if (step) { e.preventDefault(); direct = false; push(step); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); jump(e.key === 'Home' ? 0 : LAST); } });
+  /* tabbing to a link or searching the page still scrolls by itself: follow it */
+  addEventListener('scroll', () => { if (flight || sideways() || dirty || Math.abs(scrollY - ours) < 4) return; ours = scrollY; pos = goal = scrollY; vel = 0; cur = Math.max(0, tops.findLastIndex(t => t <= pos + 2)); if (cur !== SIDE) side = sideGoal = 0; }, { passive:true });
+  [...document.querySelectorAll('#nav a')].forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); if (flight) return; if (dirty) measureStage(); const [za, zb] = zone(); direct = false; vel = 0;
+    if (cur !== SIDE && i >= za && i <= zb) goal = tops[i]; else if (i === zb + 1 && FLY[secs[zb].id]) fly(zb, 1); else if (cur === SIDE && i === SIDE + 1) sideGoal = hold + vw; else if (cur === SIDE && i === SIDE) sideGoal = 0; else if (i === za - 1 && FLY[secs[i].id]) fly(i, -1); else jump(i); }));
+  if (secs.some(s => '#' + s.id === location.hash)) requestAnimationFrame(() => jump(secs.findIndex(s => '#' + s.id === location.hash)));
+}
 
 /* ---- the lolly: one per section, a few bites further each time ---- */
-const lolly = makeLolly(CONTENT.treat.stick), spots = secs.map(s => s.querySelector('.treat-spot')), lollyHole = makeHole(HOLES.lolly.points, HOLES.lolly.x, HOLES.lolly.y, HOLES.lolly.z), pop = { k:1, v:0 }; lolly.add(lollyHole); scene.add(lolly);
+const lolly = makeLolly(CONTENT.treat.stick), spots = secs.map(s => s.querySelector('.treat-spot')), lollyHole = makeHole(HOLES.lolly.points, HOLES.lolly.x, HOLES.lolly.y, HOLES.lolly.z), glide = { k:0, x:0, y:0, s:1, r:0, X:0, Y:0, S:1, R:0 }; lolly.add(lollyHole); scene.add(lolly);
 let drop = calm ? 0 : 1, tiltX = 0, tiltY = 0, eaten = 0, extra = 0, chomp = 0, refill = 0, lollyAt = 0; PAGE.again = () => { drop = calm ? 0 : 1; eaten = 0; };
 function bite() { if (extra >= BITES.length) return; extra = Math.floor(Math.max(extra, eaten) + .001) + 1; if (extra >= BITES.length) refill = 2.6; if (calm) requestAnimationFrame(frame); }
 ['bite', 'bite2'].forEach(id => document.getElementById(id)?.addEventListener('click', bite));
-function drawLolly(t, dt) { const next = camera3 && view.i < secs.length - 1 && (shot?.kind === 'side' ? view.p > .55 : !kindOf(view.i) && tops[view.i+1] - scrollY < vh*.22), i = view.i + (next ? 1 : 0), el = spots[i], r = el.getBoundingClientRect(), d = el.dataset, turn = (innerWidth <= 700 && d.turnPhone || d.turn).split(' ').map(v => v*Math.PI/180), f = shot?.kind === 'lolly' ? view.f : 0;
-  if (i !== lollyAt) { lollyAt = i; extra = 0; if (view.p > .5 && !next) { pop.k = 1; pop.v = 0; } else { pop.k = 0; pop.v = 0; } } if (calm) pop.k = 1; else spring(pop, 1, Math.min(dt, .03));
+function drawLolly(t, dt) { const next = camera3 && view.i < secs.length - 1 && (shot?.kind === 'side' ? view.p > .55 : !kindOf(view.i) && tops[view.i+1] - pos < vh*.3), i = view.i + (next ? 1 : 0), el = spots[i], r = el.getBoundingClientRect(), d = el.dataset, turn = (innerWidth <= 700 && d.turnPhone || d.turn).split(' ').map(v => v*Math.PI/180), f = shot?.kind === 'lolly' ? view.f : 0;
+  if (i !== lollyAt) { const from = lollyAt; lollyAt = i; extra = 0; if (flight || calm) glide.k = 0; else { const X = r.left + r.width/2, Y = r.top + r.height/2; glide.k = 1; glide.x = from === 0 && i === 1 ? W*.22 : glide.X - X; glide.y = from === 0 && i === 1 ? -H*.7 : Math.max(-H*1.6, Math.min(H*1.6, glide.Y - Y)); glide.s = Math.max(.5, Math.min(1.8, glide.S/(r.width*.94))); glide.r = glide.R - turn[2]; } }
+  if (flight) glide.k = 0; glide.k *= Math.exp(-dt*4.6); if (glide.k < .002) glide.k = 0;
   if (refill > 0 && (refill -= dt) <= 0) { extra = 0; drop = calm ? 0 : 1; eaten = 0; }
-  const goal = Math.max(+d.eaten, extra), was = eaten; if (goal > eaten) { eaten = calm ? goal : Math.min(goal, eaten + dt*(pop.k > .6 ? 6 : 0)); if (Math.floor(eaten + .98) > Math.floor(was + .98) || (was === Math.floor(was) && eaten > was)) chomp = 1; } else if (goal < eaten) eaten = goal;
+  const goal = Math.max(+d.eaten, extra), was = eaten; if (goal > eaten) { eaten = calm ? goal : Math.min(goal, eaten + dt*(glide.k < .35 ? 6 : 0)); if (Math.floor(eaten + .98) > Math.floor(was + .98) || (was === Math.floor(was) && eaten > was)) chomp = 1; } else if (goal < eaten) eaten = goal;
   lolly.userData.set(eaten); chomp *= Math.exp(-dt*9); drop = Math.max(0, drop - dt/1.3); const fall = Math.pow(drop, 2.4), w = PAGE.wind, near = touch ? 0 : w.v, sway = (calm ? 0 : 1)*(1 - f);
   tiltX += (((w.y/H || 0) - .5)*.25*near - tiltX)*.05; tiltY += (((w.x/W || 0) - .5)*.5*near - tiltY)*.05;
-  lolly.rotation.set((turn[0] + tiltX + sway*Math.sin(t*.8)*.04 + chomp*.12)*(1 - f), (turn[1] + tiltY + sway*Math.sin(t*.55)*.13 + speed*.03 + fall*3 + (1 - Math.min(1, pop.k))*3)*(1 - f), turn[2] + sway*(Math.sin(t*.7)*.025 + speed*.004) + fall*.5 - chomp*.07);
-  const s = r.width*.94*Math.max(.001, pop.k), Z = view.Z; lolly.scale.set(s*(1 - chomp*.05), s*(1 - chomp*.05), s/Z); place(lolly, r.left + r.width/2, r.top + r.height/2 - fall*H*1.2 + chomp*s*.03, 120*(1 - f)); lolly.visible = r.bottom > -r.height && r.top < H + r.height;
+  lolly.rotation.set((turn[0] + tiltX + sway*Math.sin(t*.8)*.04 + chomp*.12)*(1 - f), (turn[1] + tiltY + sway*Math.sin(t*.55)*.13 + speed*.02 + fall*3 + glide.k*2.2)*(1 - f), turn[2] + glide.r*glide.k + sway*(Math.sin(t*.7)*.025 + speed*.003) + fall*.5 - chomp*.07);
+  const s = r.width*.94*mix(1, glide.s, glide.k), Z = view.Z, X = r.left + r.width/2 + glide.x*glide.k, Y = r.top + r.height/2 + glide.y*glide.k; glide.X = X; glide.Y = Y; glide.S = s; glide.R = turn[2] + glide.r*glide.k; lolly.scale.set(s*(1 - chomp*.05), s*(1 - chomp*.05), s/Z); place(lolly, X, Y - fall*H*1.2 + chomp*s*.03, 120*(1 - f)); lolly.visible = Y > -s && Y < H + s && X > -s && X < W + s;
   /* the camera looks at the hole, and the hole turns with the lolly */
-  lollyHole.visible = f > 0; if (f > 0) { lolly.rotation.z = turn[2]*(1 - f); lollyHole.material.opacity = 1; lollyHole.scale.setScalar(Math.max(.001, view.open)); } }
+  lollyHole.visible = f > 0; if (f > 0) { lolly.rotation.z = turn[2]*(1 - f) + glide.r*glide.k; lollyHole.material.opacity = 1; lollyHole.scale.setScalar(Math.max(.001, view.open)); } }
 
 /* ---- sprinkles in the last section ---- */
 const ground = document.getElementById('contact'), N = innerWidth < 700 ? 70 : 150, crowd = makeSprinkles(N), dummy = new THREE.Object3D(); scene.add(crowd);
@@ -896,12 +934,16 @@ function drawCrowd(t, dt) { const r = ground.getBoundingClientRect(); if (!(crow
   crowd.instanceMatrix.needsUpdate = true; }
 
 /* ---- draw ---- */
-const caseBox = document.getElementById('case'); let last = performance.now(), T = 0, queued = false;
-function frame(now) { const dt = Math.min(.05, (now - last)/1000); last = now; T += dt; size(); steer(dt); drawFeed(dt); drawModels(T, dt); drawLolly(T, dt); drawCrowd(T, dt); openHole(); renderer.clear(); renderer.render(scene, camera); if (shot && shot.kind !== 'side') { renderer.clearDepth(); renderer.render(inner, camera); } }
+let last = performance.now(), T = 0, queued = false;
+function frame(now) { pace(now - last); const dt = Math.min(.05, (now - last)/1000); last = now; T += dt; size(); steer(dt); drawFeed(dt); drawModels(T, dt); drawLolly(T, dt); drawCrowd(T, dt); openHole(); renderer.clear(); renderer.render(scene, camera); if (shot && shot.kind !== 'side') { renderer.clearDepth(); renderer.render(inner, camera); } }
 if (calm) { const ask = () => { if (!queued) { queued = true; requestAnimationFrame(n => { queued = false; frame(n); }); } }; addEventListener('scroll', ask, { passive:true }); addEventListener('resize', ask); strip.addEventListener('scroll', ask, { passive:true }); PAGE.onActive.push(ask); fontReady.then(ask); ask(); }
 else renderer.setAnimationLoop(n => { if (!document.hidden && !caseBox.open) frame(n); else last = n; });
 fontReady.then(() => { posts.forEach((p, i) => CONTENT.projects[i].cover || p.paint()); CONTENT.about.portrait || paintFace(); feedAt = -1; });
-PAGE.stage = { THREE, renderer, scene, camera, frame, lolly, view, tops };                                           // handy in the browser console
+/* prepare every model and its shaders while the visitor is still looking at the first screen */
+let ready = false; fontReady.then(() => { const queue = [...models], next = () => { const m = queue.shift(); if (m) { build(m); renderer.compile(scene, camera); setTimeout(next, 24); return; } [feedMap, faceMap].forEach(t => renderer.initTexture(t)); if (camera3 && dirty) measureStage(); ready = true; PAGE.ready = true; }; setTimeout(next, 250); });
+/* if the device cannot keep up, draw a little less sharp rather than stutter */
+let slow = 0, ratio2 = 0; function pace(ms) { if (!ready || ms > 120) return; slow = slow*.94 + ms*.06; const now = renderer.getPixelRatio(); if (slow > 21 && now > 1.05 && ++ratio2 > 45) { ratio2 = 0; slow = 16; renderer.setPixelRatio(Math.max(1, now - .35)); renderer.setSize(W, H, false); } }
+PAGE.stage = { THREE, renderer, scene, camera, frame, lolly, view, tops, push, fly, jump, get flight() { return flight; }, get pos() { return pos; } };                                           // handy in the browser console
 </script>
 </body>
 </html>
