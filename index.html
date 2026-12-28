@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://hazalsevim.com/">
 <meta property="og:title" content="Hazal Sevim — Social Media & Marketing">
 <meta property="og:description" content="Social Media & Marketing at zeroG – AI in Aviation, Lufthansa Group. +60% organic growth, engagement up to 6%. Frankfurt / remote Germany.">
-<meta property="og:image" content="https://hazalsevim.com/assets/zerog/03-women-s-day-campaign.jpg">
+<meta property="og:image" content="https://hazalsevim.com/assets/hazal-photo.jpg">
 <meta property="og:url" content="https://hazalsevim.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Hazal Sevim — Social Media & Marketing in Frankfurt am Main. B2B LinkedIn thought leadership, campaigns and creative direction at zeroG – AI in Aviation, Lufthansa Group.">
@@ -153,22 +153,63 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:cl
 
 <style>
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
-.case{padding:max(18px,env(safe-area-inset-top,0px)) var(--side) 60px;max-width:1500px;margin:auto}
-.bar{position:sticky;top:max(14px,env(safe-area-inset-top,0px));z-index:2;display:flex;justify-content:flex-end}
-.case h2{margin:26px 0 clamp(28px,4vw,56px)}
+dialog::backdrop{background:rgba(24,8,12,.5);backdrop-filter:blur(4px)}
+.case{padding:max(18px,env(safe-area-inset-top,0px)) var(--side) 70px;max-width:1500px;margin:auto;animation:caseIn .5s cubic-bezier(.22,.8,.24,1)}
+@keyframes caseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.bar{position:sticky;top:max(12px,env(safe-area-inset-top,0px));z-index:3;display:flex;justify-content:space-between;align-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:8px 10px 8px 20px;margin:0 -10px}
+.crumb{font:700 14px/1 var(--show);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.case h2{margin:22px 0 clamp(20px,3vw,38px)}
 .case .fit{text-transform:none}
+.hero{border-radius:22px;overflow:hidden;margin:0 0 clamp(22px,3vw,36px);background:var(--ink)}
+.hero img{display:block;width:100%;height:clamp(280px,54vh,580px);object-fit:cover;object-position:center}
+.brand{display:flex;align-items:center;gap:clamp(18px,3vw,34px);background:#fff;color:#101418;border-radius:18px;padding:clamp(18px,2.6vw,30px) clamp(20px,3vw,38px);margin:0 0 clamp(26px,3.4vw,44px);box-shadow:0 10px 34px rgba(20,10,10,.14)}
+.brand img{display:block;width:min(430px,58vw);max-width:100%;height:auto;max-height:96px;object-fit:contain;object-position:left center}
+.brand figcaption{font-size:clamp(16px,1.5vw,20px);font-weight:600;line-height:1.4}
 .facts{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px clamp(28px,5vw,90px)}
 .facts dl{display:grid;gap:14px;align-content:start}.facts dt{font-size:15px;opacity:.8}.facts dd{font-weight:700;font-size:18px}
 .facts .sum{font-size:clamp(21px,2.2vw,33px);line-height:1.32;font-weight:500;max-width:27em}
-.facts h3{font:800 20px/1.2 var(--show);font-variation-settings:"wdth" 100,"wght" 800;margin:36px 0 10px}.facts .did li{padding:11px 0;border-top:2px solid;font-size:18px}
-.nums{display:flex;flex-wrap:wrap;gap:26px clamp(32px,6vw,110px);margin:clamp(40px,5vw,76px) 0}.nums b{display:block;font:900 clamp(56px,9vw,140px)/.95 var(--show);font-variation-settings:"wdth" 66,"wght" 900}.nums b{margin-bottom:14px}
-.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(36px,4vw,60px) calc(var(--side)*-1) 0;padding-inline:var(--side);scroll-padding-inline:var(--side)}
-.shots figure{flex:none;height:clamp(320px,46vw,560px);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--ink);color:var(--bg);display:grid;place-items:center;position:relative}.shots img{width:100%;height:100%;object-fit:cover;object-position:top}
-.shots figcaption{position:absolute;left:18px;bottom:16px;font-weight:700}.shots .empty::before{content:"";width:34%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 5px currentColor;opacity:.5}
-.after{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
-@media(max-width:700px){.facts{grid-template-columns:1fr}.shots figure{height:108vw;max-height:440px}}
+.facts h3,.sec h3{font:800 clamp(22px,2.4vw,32px)/1.15 var(--show);font-variation-settings:"wdth" 100,"wght" 800;margin:36px 0 10px}
+.facts .did li{padding:11px 0;border-top:2px solid;font-size:18px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.chip{display:inline-flex;align-items:baseline;gap:12px;border:2px solid;border-radius:999px;padding:10px 20px 12px}
+.chip b{font:900 clamp(26px,3vw,40px)/1 var(--show);font-variation-settings:"wdth" 80,"wght" 900}
+.chip span{font-size:15px;font-weight:600;max-width:16em;line-height:1.3}
+.sec{margin-top:clamp(44px,5vw,72px)}
+.sec .sectext{font-size:18px;line-height:1.5;max-width:44em;margin:0 0 20px;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.grid figure{grid-column:span 2;margin:0}
+.grid figure.wide{grid-column:span 3}
+.grid figure.full{grid-column:span 6}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--ink);border-radius:16px;overflow:hidden;cursor:zoom-in;position:relative}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+.shot:hover img,.shot:focus-visible img{transform:scale(1.035)}
+.shot:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.grid figcaption{font-size:14px;font-weight:600;padding:9px 2px 0;line-height:1.35;opacity:.85}
+.after{display:flex;flex-wrap:wrap;gap:14px;margin-top:52px}
+#lightbox{background:#14100f;color:#fff7fb;width:100%;max-width:none;height:100%;max-height:none}
+#lightbox::backdrop{background:rgba(10,5,6,.82);backdrop-filter:blur(5px)}
+.lb{display:flex;flex-direction:column;height:100%;padding:max(16px,env(safe-area-inset-top,0px)) clamp(16px,3vw,44px) max(18px,env(safe-area-inset-bottom,0px))}
+.lb .bar{position:static;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 0;margin:0}
+.lb .crumb{color:#fff7fb}
+.lb figure{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin:10px 0;min-height:0}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;animation:caseIn .35s cubic-bezier(.22,.8,.24,1)}
+.lb figcaption{font-size:16px;font-weight:600;text-align:center}
+.lbnav{display:flex;justify-content:space-between;gap:14px}
+.lb .btn{background:#fff7fb;color:#14100f}
+@media(max-width:700px){
+ .facts{grid-template-columns:1fr}
+ .brand{flex-direction:column;align-items:flex-start;gap:12px}
+ .brand img{width:min(340px,80vw)}
+ .hero img{height:52vw;min-height:230px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .grid figure,.grid figure.wide{grid-column:span 1}
+ .grid figure.wide2,.grid figure.full{grid-column:span 2}
+ .chip b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.case,.lb img{animation:none}.shot img{transition:none}}
 </style>
 <dialog id="case" aria-labelledby="casetitle"></dialog>
+<dialog id="lightbox" aria-label="Image viewer"></dialog>
 
 <script>
 /* CONTENT */
@@ -180,8 +221,8 @@ const CONTENT = {
   "headline": "Social Media & Marketing in Frankfurt am Main. I run social media at zeroG – AI in Aviation, part of the Lufthansa Group: complex AI and aviation topics in, clear content out.",
   "word": {
     "term": "hazal",
-    "kind": "noun, Turkish",
-    "meaning": "a leaf that has dried and fallen. The leaf above is mine; the work below is the proof."
+    "kind": "from “haz almak”, Turkish",
+    "meaning": "taking delight in things. I bring that delight to brands' stories — the work below is the proof."
   },
   "email": "hazalsevim1@gmail.com",
   "links": [
@@ -198,167 +239,321 @@ const CONTENT = {
   "projects": [
     {
       "name": "zeroG",
-      "client": "zeroG – AI in Aviation, Lufthansa Group",
-      "year": "2026",
-      "role": "Social Media & Marketing, Frankfurt",
+      "client": "zeroG – AI in Aviation (Lufthansa Group), Frankfurt",
+      "year": "Sep 2025 – present",
+      "role": "Social Media & Marketing",
       "colour": "#bfd9ff",
       "ink": "#3b1216",
       "cover": "assets/zerog/04-what-would-you-tell-your-younger-self-seri.jpg",
-      "summary": "I manage the full content process at zeroG, Lufthansa Group's AI-in-aviation company — from idea generation to final output: concept development, copywriting, visual direction and campaign planning for a technical enterprise audience. LinkedIn thought leadership first, with Instagram and TikTok formats built for younger audiences.",
+      "summary": "zeroG builds data and AI products for aviation and is part of the Lufthansa Group. I run its social media end to end: ideas, copy, visual direction, filming, publishing and reporting. LinkedIn comes first, because that is where the B2B audience is, with Instagram and TikTok formats made for younger audiences.",
       "did": [
-        "Led the Women's Day “Human Touch of AI” campaign end to end — concept, film direction, script, copywriting and visuals",
-        "Created “What Would You Tell Your Younger Self”: concept, interviews, filming direction, script, copy and visuals for Instagram and TikTok",
-        "Built “Behind the Data”, a LinkedIn series breaking complex data topics into simple, human stories",
-        "Produced Employee Spotlight people stories, the Flight Benefit series and in-house event and campaign flyers",
-        "Ran channel highlights on @zerog.aero: Innovator Awards 2026 coverage, culture reels, year-in-review and Lufthansa Group Careers collaborations (day-in-the-life reel, 19,053 views)"
+        "Women's Day campaign “Human Touch of AI”: real stereotypes, turned into strong outcomes and an encouraging closing message. I led it end to end — concept, film direction, script, copy and visuals.",
+        "“What Would You Tell Your Younger Self?”: colleagues answer one question about their early careers. I built the concept, ran the interviews and directed the filming and content for Instagram and TikTok.",
+        "“Behind the Data”: a LinkedIn series that turns complex data topics into short, human stories.",
+        "Employee Spotlight: people stories introducing the team behind the products.",
+        "Flight Benefit series, plus flyers for internal events and campaigns.",
+        "Channel work on @zerog.aero: event and award coverage, culture reels and the year-in-review. People stories also ran with Lufthansa Group Careers — its day-in-the-life reel reached 19,053 views."
       ],
       "numbers": [
         {
           "value": "+60%",
-          "label": "organic audience growth at zeroG"
+          "label": "organic audience growth"
         },
         {
-          "value": "6%",
-          "label": "engagement rate, up to, on B2B content"
+          "value": "up to 6%",
+          "label": "engagement rate on B2B content"
         }
       ],
       "media": [
         {
-          "src": "assets/zerog/02-intro.png",
-          "ratio": "1200/206",
-          "note": "Intro"
-        },
-        {
           "src": "assets/zerog/03-women-s-day-campaign.jpg",
           "ratio": "1200/953",
-          "note": "Women S Day Campaign"
+          "note": "Women's Day campaign — Human Touch of AI"
         },
         {
           "src": "assets/zerog/04-what-would-you-tell-your-younger-self-seri.jpg",
           "ratio": "1080/1920",
-          "note": "What Would You Tell Your Younger Self Seri"
+          "note": "Younger Self — episode still"
         },
         {
           "src": "assets/zerog/05-what-would-you-tell-your-younger-self-seri.jpg",
           "ratio": "1080/1920",
-          "note": "What Would You Tell Your Younger Self Seri"
+          "note": "Younger Self — episode still"
         },
         {
           "src": "assets/zerog/06-what-would-you-tell-your-younger-self-seri.jpg",
           "ratio": "1080/1920",
-          "note": "What Would You Tell Your Younger Self Seri"
+          "note": "Younger Self — episode still"
         },
         {
           "src": "assets/zerog/07-behind-the-data-series.jpg",
           "ratio": "1200/675",
-          "note": "Behind The Data Series"
+          "note": "Behind the Data — series key visual"
         },
         {
           "src": "assets/zerog/08-behind-the-data-series.jpg",
           "ratio": "810/1440",
-          "note": "Behind The Data Series"
+          "note": "Behind the Data — episode still"
         },
         {
           "src": "assets/zerog/09-behind-the-data-series.jpg",
           "ratio": "1080/1920",
-          "note": "Behind The Data Series"
+          "note": "Behind the Data — episode still"
         },
         {
           "src": "assets/zerog/10-behind-the-data-series.jpg",
           "ratio": "1080/1920",
-          "note": "Behind The Data Series"
+          "note": "Behind the Data — episode still"
         },
         {
           "src": "assets/zerog/11-employee-spotlight-series.png",
           "ratio": "1200/627",
-          "note": "Employee Spotlight Series"
+          "note": "Employee Spotlight — Meet Philipp, Data Scientist"
         },
         {
           "src": "assets/zerog/12-employee-spotlight-series.jpg",
           "ratio": "1200/1200",
-          "note": "Employee Spotlight Series"
+          "note": "Employee Spotlight — portrait"
         },
         {
           "src": "assets/zerog/13-employee-spotlight-series.png",
           "ratio": "1200/1200",
-          "note": "Employee Spotlight Series"
+          "note": "Employee Spotlight — portrait"
         },
         {
           "src": "assets/zerog/14-employee-spotlight-series.png",
           "ratio": "1200/1200",
-          "note": "Employee Spotlight Series"
+          "note": "Employee Spotlight — portrait"
         },
         {
           "src": "assets/zerog/15-employee-spotlight-series.png",
           "ratio": "1200/1200",
-          "note": "Employee Spotlight Series"
+          "note": "Employee Spotlight — portrait"
         },
         {
           "src": "assets/zerog/16-flight-benefit-series.jpg",
           "ratio": "1200/1500",
-          "note": "Flight Benefit Series"
+          "note": "Flight Benefit — post design"
         },
         {
           "src": "assets/zerog/17-flight-benefit-series.jpg",
           "ratio": "1080/1350",
-          "note": "Flight Benefit Series"
+          "note": "Flight Benefit — post design"
         },
         {
           "src": "assets/zerog/18-flight-benefit-series.jpg",
           "ratio": "1080/1350",
-          "note": "Flight Benefit Series"
+          "note": "Flight Benefit — post design"
         },
         {
           "src": "assets/zerog/19-flight-benefit-series.jpg",
           "ratio": "1080/1350",
-          "note": "Flight Benefit Series"
+          "note": "Flight Benefit — post design"
         },
         {
           "src": "assets/zerog/20-flight-benefit-series.jpg",
           "ratio": "1080/1350",
-          "note": "Flight Benefit Series"
+          "note": "Flight Benefit — post design"
         },
         {
           "src": "assets/zerog/21-flight-benefit-series.jpg",
           "ratio": "1080/1350",
-          "note": "Flight Benefit Series"
+          "note": "Flight Benefit — post design"
         },
         {
           "src": "assets/zerog/22-flyer-designs.png",
           "ratio": "1200/1560",
-          "note": "Flyer Designs"
+          "note": "Flyer design"
         },
         {
           "src": "assets/zerog/23-flyer-designs.jpg",
           "ratio": "1200/1428",
-          "note": "Flyer Designs"
+          "note": "Flyer design"
         },
         {
           "src": "assets/zerog/24-flyer-designs.png",
           "ratio": "1200/1560",
-          "note": "Flyer Designs"
+          "note": "Flyer design"
         },
         {
           "src": "assets/zerog/25-flyer-designs.jpg",
           "ratio": "1200/1560",
-          "note": "Flyer Designs"
+          "note": "Flyer design"
         }
       ],
-      "link": "https://www.instagram.com/zerog.aero/"
+      "link": "https://www.instagram.com/zerog.aero/",
+      "hero": "assets/zerog/07-behind-the-data-series.jpg",
+      "brand": {
+        "src": "assets/zerog/02-intro.png",
+        "ratio": "1200/206",
+        "caption": "zeroG is part of the Lufthansa Group."
+      },
+      "sections": [
+        {
+          "title": "Women's Day — Human Touch of AI",
+          "items": [
+            {
+              "src": "assets/zerog/03-women-s-day-campaign.jpg",
+              "ratio": "1200/953",
+              "note": "Women's Day campaign — Human Touch of AI"
+            }
+          ],
+          "text": "Built on real stereotypes, turned into empowering outcomes, and closed with an encouraging message."
+        },
+        {
+          "title": "What Would You Tell Your Younger Self?",
+          "items": [
+            {
+              "src": "assets/zerog/04-what-would-you-tell-your-younger-self-seri.jpg",
+              "ratio": "1080/1920",
+              "note": "Younger Self — episode still"
+            },
+            {
+              "src": "assets/zerog/05-what-would-you-tell-your-younger-self-seri.jpg",
+              "ratio": "1080/1920",
+              "note": "Younger Self — episode still"
+            },
+            {
+              "src": "assets/zerog/06-what-would-you-tell-your-younger-self-seri.jpg",
+              "ratio": "1080/1920",
+              "note": "Younger Self — episode still"
+            }
+          ],
+          "text": "One simple question about the early years of a career, answered on camera."
+        },
+        {
+          "title": "Behind the Data",
+          "items": [
+            {
+              "src": "assets/zerog/07-behind-the-data-series.jpg",
+              "ratio": "1200/675",
+              "note": "Behind the Data — series key visual"
+            },
+            {
+              "src": "assets/zerog/08-behind-the-data-series.jpg",
+              "ratio": "810/1440",
+              "note": "Behind the Data — episode still"
+            },
+            {
+              "src": "assets/zerog/09-behind-the-data-series.jpg",
+              "ratio": "1080/1920",
+              "note": "Behind the Data — episode still"
+            },
+            {
+              "src": "assets/zerog/10-behind-the-data-series.jpg",
+              "ratio": "1080/1920",
+              "note": "Behind the Data — episode still"
+            }
+          ],
+          "text": "Complex data topics, broken down into simple, human stories for LinkedIn."
+        },
+        {
+          "title": "Employee Spotlight",
+          "items": [
+            {
+              "src": "assets/zerog/11-employee-spotlight-series.png",
+              "ratio": "1200/627",
+              "note": "Employee Spotlight — Meet Philipp, Data Scientist"
+            },
+            {
+              "src": "assets/zerog/12-employee-spotlight-series.jpg",
+              "ratio": "1200/1200",
+              "note": "Employee Spotlight — portrait"
+            },
+            {
+              "src": "assets/zerog/13-employee-spotlight-series.png",
+              "ratio": "1200/1200",
+              "note": "Employee Spotlight — portrait"
+            },
+            {
+              "src": "assets/zerog/14-employee-spotlight-series.png",
+              "ratio": "1200/1200",
+              "note": "Employee Spotlight — portrait"
+            },
+            {
+              "src": "assets/zerog/15-employee-spotlight-series.png",
+              "ratio": "1200/1200",
+              "note": "Employee Spotlight — portrait"
+            }
+          ]
+        },
+        {
+          "title": "Flight Benefit",
+          "items": [
+            {
+              "src": "assets/zerog/16-flight-benefit-series.jpg",
+              "ratio": "1200/1500",
+              "note": "Flight Benefit — post design"
+            },
+            {
+              "src": "assets/zerog/17-flight-benefit-series.jpg",
+              "ratio": "1080/1350",
+              "note": "Flight Benefit — post design"
+            },
+            {
+              "src": "assets/zerog/18-flight-benefit-series.jpg",
+              "ratio": "1080/1350",
+              "note": "Flight Benefit — post design"
+            },
+            {
+              "src": "assets/zerog/19-flight-benefit-series.jpg",
+              "ratio": "1080/1350",
+              "note": "Flight Benefit — post design"
+            },
+            {
+              "src": "assets/zerog/20-flight-benefit-series.jpg",
+              "ratio": "1080/1350",
+              "note": "Flight Benefit — post design"
+            },
+            {
+              "src": "assets/zerog/21-flight-benefit-series.jpg",
+              "ratio": "1080/1350",
+              "note": "Flight Benefit — post design"
+            }
+          ]
+        },
+        {
+          "title": "Flyer designs",
+          "items": [
+            {
+              "src": "assets/zerog/22-flyer-designs.png",
+              "ratio": "1200/1560",
+              "note": "Flyer design"
+            },
+            {
+              "src": "assets/zerog/23-flyer-designs.jpg",
+              "ratio": "1200/1428",
+              "note": "Flyer design"
+            },
+            {
+              "src": "assets/zerog/24-flyer-designs.png",
+              "ratio": "1200/1560",
+              "note": "Flyer design"
+            },
+            {
+              "src": "assets/zerog/25-flyer-designs.jpg",
+              "ratio": "1200/1560",
+              "note": "Flyer design"
+            }
+          ],
+          "text": "Flyers for internal events and campaigns."
+        }
+      ]
     },
     {
       "name": "Közde Döner",
-      "client": "Közde Döner",
+      "client": "Közde Döner — local restaurant brand",
       "year": "2025",
-      "role": "Social media management and content creation",
+      "role": "Social Media Management & Content Creation",
       "colour": "#ff8a4a",
       "ink": "#3b1216",
       "cover": "assets/kozde-doner/09-kozde-doner-story-design.jpg",
-      "summary": "Growing a local food brand through social media storytelling. I developed and executed the strategy and produced all visual content — photography, video shooting and editing, copywriting — with weekly Reels and Stories for Instagram and TikTok.",
+      "summary": "A local döner restaurant that needed a steady, recognisable presence on Instagram and TikTok. I built the content system and produced everything myself: photography, video, editing and copy.",
       "did": [
-        "Built a consistent feed system: food, offers and storytelling in one visual language",
-        "Produced daily stories built for interaction: polls, Q&A and behind-the-counter moments",
-        "Shot and edited photo and video content, wrote all copy"
+        "Set the goal first: a consistent presence that grows brand awareness and customer engagement for a local restaurant.",
+        "Shot and edited all photo and video content, and wrote the copy.",
+        "Published weekly Reels and Stories for Instagram and TikTok, with polls and Q&A that get people answering back.",
+        "Kept one visual language across food shots, offers and moments from behind the counter."
       ],
       "numbers": [
         {
@@ -370,89 +565,177 @@ const CONTENT = {
         {
           "src": "assets/kozde-doner/01-cover.png",
           "ratio": "1280/960",
-          "note": "Cover"
+          "note": "Közde Döner — logo"
         },
         {
           "src": "assets/kozde-doner/02-growing-a-local-food-brand-through-social.jpg",
           "ratio": "1200/800",
-          "note": "Growing A Local Food Brand Through Social"
+          "note": "Growing a local food brand through social media storytelling"
         },
         {
           "src": "assets/kozde-doner/03-growing-a-local-food-brand-through-social.png",
           "ratio": "1200/853",
-          "note": "Growing A Local Food Brand Through Social"
+          "note": "Growing a local food brand through social media storytelling"
         },
         {
           "src": "assets/kozde-doner/04-kozde-doner-post-design.jpg",
           "ratio": "1200/1200",
-          "note": "Kozde Doner Post Design"
+          "note": "Post design"
         },
         {
           "src": "assets/kozde-doner/05-kozde-doner-post-design.jpg",
           "ratio": "1200/1200",
-          "note": "Kozde Doner Post Design"
+          "note": "Post design"
         },
         {
           "src": "assets/kozde-doner/06-kozde-doner-post-design.jpg",
           "ratio": "1200/1200",
-          "note": "Kozde Doner Post Design"
+          "note": "Post design"
         },
         {
           "src": "assets/kozde-doner/07-kozde-doner-post-design.jpg",
           "ratio": "1200/1200",
-          "note": "Kozde Doner Post Design"
+          "note": "Post design"
         },
         {
           "src": "assets/kozde-doner/08-kozde-doner-post-design.jpg",
           "ratio": "1200/1200",
-          "note": "Kozde Doner Post Design"
+          "note": "Post design"
         },
         {
           "src": "assets/kozde-doner/09-kozde-doner-story-design.jpg",
           "ratio": "1080/1920",
-          "note": "Kozde Doner Story Design"
+          "note": "Story design"
         },
         {
           "src": "assets/kozde-doner/10-kozde-doner-story-design.jpg",
           "ratio": "1080/1920",
-          "note": "Kozde Doner Story Design"
+          "note": "Story design"
         },
         {
           "src": "assets/kozde-doner/11-kozde-doner-story-design.jpg",
           "ratio": "1080/1920",
-          "note": "Kozde Doner Story Design"
+          "note": "Story design"
         },
         {
           "src": "assets/kozde-doner/12-kozde-doner-story-design.jpg",
           "ratio": "1080/1920",
-          "note": "Kozde Doner Story Design"
+          "note": "Story design"
         },
         {
           "src": "assets/kozde-doner/13-kozde-doner-story-design.jpg",
           "ratio": "1080/1920",
-          "note": "Kozde Doner Story Design"
+          "note": "Story design"
         },
         {
           "src": "assets/kozde-doner/14-kozde-doner-story-design.jpg",
           "ratio": "1080/1920",
-          "note": "Kozde Doner Story Design"
+          "note": "Story design"
         }
       ],
-      "link": ""
+      "link": "",
+      "hero": "assets/kozde-doner/02-growing-a-local-food-brand-through-social.jpg",
+      "sections": [
+        {
+          "title": "The brand",
+          "items": [
+            {
+              "src": "assets/kozde-doner/01-cover.png",
+              "ratio": "1280/960",
+              "note": "Közde Döner — logo"
+            },
+            {
+              "src": "assets/kozde-doner/02-growing-a-local-food-brand-through-social.jpg",
+              "ratio": "1200/800",
+              "note": "Growing a local food brand through social media storytelling"
+            },
+            {
+              "src": "assets/kozde-doner/03-growing-a-local-food-brand-through-social.png",
+              "ratio": "1200/853",
+              "note": "Growing a local food brand through social media storytelling"
+            }
+          ]
+        },
+        {
+          "title": "Post design",
+          "items": [
+            {
+              "src": "assets/kozde-doner/04-kozde-doner-post-design.jpg",
+              "ratio": "1200/1200",
+              "note": "Post design"
+            },
+            {
+              "src": "assets/kozde-doner/05-kozde-doner-post-design.jpg",
+              "ratio": "1200/1200",
+              "note": "Post design"
+            },
+            {
+              "src": "assets/kozde-doner/06-kozde-doner-post-design.jpg",
+              "ratio": "1200/1200",
+              "note": "Post design"
+            },
+            {
+              "src": "assets/kozde-doner/07-kozde-doner-post-design.jpg",
+              "ratio": "1200/1200",
+              "note": "Post design"
+            },
+            {
+              "src": "assets/kozde-doner/08-kozde-doner-post-design.jpg",
+              "ratio": "1200/1200",
+              "note": "Post design"
+            }
+          ]
+        },
+        {
+          "title": "Story design",
+          "items": [
+            {
+              "src": "assets/kozde-doner/09-kozde-doner-story-design.jpg",
+              "ratio": "1080/1920",
+              "note": "Story design"
+            },
+            {
+              "src": "assets/kozde-doner/10-kozde-doner-story-design.jpg",
+              "ratio": "1080/1920",
+              "note": "Story design"
+            },
+            {
+              "src": "assets/kozde-doner/11-kozde-doner-story-design.jpg",
+              "ratio": "1080/1920",
+              "note": "Story design"
+            },
+            {
+              "src": "assets/kozde-doner/12-kozde-doner-story-design.jpg",
+              "ratio": "1080/1920",
+              "note": "Story design"
+            },
+            {
+              "src": "assets/kozde-doner/13-kozde-doner-story-design.jpg",
+              "ratio": "1080/1920",
+              "note": "Story design"
+            },
+            {
+              "src": "assets/kozde-doner/14-kozde-doner-story-design.jpg",
+              "ratio": "1080/1920",
+              "note": "Story design"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "GroceryMate",
-      "client": "Master's study project",
+      "client": "Master's project — University of Europe for Applied Sciences, Berlin",
       "year": "2024",
-      "role": "UX/UI research, branding and prototyping",
+      "role": "UX/UI design — research, branding and prototype",
       "colour": "#9bd66f",
       "ink": "#0c2b1e",
       "cover": "assets/grocerymate/03-grocerymate-app-screen.png",
-      "summary": "A smart grocery-list app concept, developed from idea to implementation during my master's: full user research, personas, wireframes, branding and a high-fidelity prototype. AI features include barcode scanning, fridge-photo recognition, voice input, auto-sorted and shared family lists, meal planning and expiry tracking — with a sustainability angle on food waste.",
+      "summary": "GroceryMate is a grocery-list app I took from first idea to finished case during my master's in Innovation Design Management: user research, personas, wireframes, branding and a high-fidelity prototype. The concept uses simple AI features — barcode scanning, fridge-photo recognition and voice input — alongside shared family lists, meal planning and expiry tracking, with the aim of cutting food waste.",
       "did": [
-        "Led user research and personas",
-        "Designed wireframes, branding and the high-fidelity prototype, screen by screen",
-        "Presented the full case from research to implementation"
+        "Ran the user research and built the personas the design decisions rest on.",
+        "Designed the wireframes, the branding and the high-fidelity prototype, screen by screen.",
+        "Presented the full case, from research to implementation."
       ],
       "numbers": [
         {
@@ -466,339 +749,691 @@ const CONTENT = {
       ],
       "media": [
         {
-          "src": "assets/grocerymate/01-cover.png",
-          "ratio": "1280/960",
-          "note": "Cover"
-        },
-        {
           "src": "assets/grocerymate/02-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "600/1298",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/03-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/04-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/05-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/06-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "600/1298",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/07-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "600/1298",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/08-grocerymate-app-screen.jpg",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/09-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/10-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/11-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/12-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
         },
         {
           "src": "assets/grocerymate/13-grocerymate-app-screen.png",
-          "ratio": "9/16",
-          "note": "Grocerymate App Screen"
+          "ratio": "1200/2597",
+          "note": "App screen"
+        },
+        {
+          "src": "assets/grocerymate/01-cover.png",
+          "ratio": "1280/960",
+          "note": "GroceryMate — cover"
         },
         {
           "src": "assets/grocerymate/14-grocerymate-square.jpg",
           "ratio": "800/800",
-          "note": "Grocerymate Square"
+          "note": "GroceryMate — brand visual"
         },
         {
           "src": "assets/grocerymate/15-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/16-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/17-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/18-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/19-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/20-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/21-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/22-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/23-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/24-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/25-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/26-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/27-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/28-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/29-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/30-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/31-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/32-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/33-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         },
         {
           "src": "assets/grocerymate/34-grocerymate-slide.png",
           "ratio": "1200/853",
-          "note": "Grocerymate Slide"
+          "note": "Case deck slide"
         }
       ],
-      "link": ""
+      "link": "",
+      "hero": "assets/grocerymate/01-cover.png",
+      "sections": [
+        {
+          "title": "App screens",
+          "items": [
+            {
+              "src": "assets/grocerymate/02-grocerymate-app-screen.png",
+              "ratio": "600/1298",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/03-grocerymate-app-screen.png",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/04-grocerymate-app-screen.png",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/05-grocerymate-app-screen.png",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/06-grocerymate-app-screen.png",
+              "ratio": "600/1298",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/07-grocerymate-app-screen.png",
+              "ratio": "600/1298",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/08-grocerymate-app-screen.jpg",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/09-grocerymate-app-screen.png",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/10-grocerymate-app-screen.png",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/11-grocerymate-app-screen.png",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/12-grocerymate-app-screen.png",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            },
+            {
+              "src": "assets/grocerymate/13-grocerymate-app-screen.png",
+              "ratio": "1200/2597",
+              "note": "App screen"
+            }
+          ]
+        },
+        {
+          "title": "Brand",
+          "items": [
+            {
+              "src": "assets/grocerymate/01-cover.png",
+              "ratio": "1280/960",
+              "note": "GroceryMate — cover"
+            },
+            {
+              "src": "assets/grocerymate/14-grocerymate-square.jpg",
+              "ratio": "800/800",
+              "note": "GroceryMate — brand visual"
+            }
+          ]
+        },
+        {
+          "title": "Case deck — research to implementation",
+          "items": [
+            {
+              "src": "assets/grocerymate/15-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/16-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/17-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/18-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/19-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/20-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/21-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/22-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/23-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/24-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/25-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/26-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/27-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/28-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/29-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/30-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/31-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/32-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/33-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            },
+            {
+              "src": "assets/grocerymate/34-grocerymate-slide.png",
+              "ratio": "1200/853",
+              "note": "Case deck slide"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Resorsus",
-      "client": "Resorsus International, Munich",
+      "client": "Resorsus International — freelance project, Munich",
       "year": "2024",
       "role": "Brand identity and website design",
       "colour": "#ffb3d1",
       "ink": "#0c2b1e",
       "cover": "assets/resorsus/02-brand-identity.jpg",
-      "summary": "Freelance brand identity project in Munich: logo, colour and type system for a green-commodities and carbon-offset company, carried through into website design.",
+      "summary": "A short freelance project in Munich: a brand identity for Resorsus International, a green-commodities and carbon-offset company. I designed the logo, the colour palette and the typography, then carried the identity into the website design. The case is small, so what is below is the whole of it: one identity board and the website it produced.",
       "did": [
-        "Designed the identity board: logo construction, colour palette and typography",
-        "Applied the identity to the company's web presence"
+        "Designed the identity board: logo and sub-logos, colour palette and Futura typography.",
+        "Applied the identity to the company's website design."
       ],
       "numbers": [],
       "media": [
         {
           "src": "assets/resorsus/01-cover.png",
           "ratio": "1280/960",
-          "note": "Cover"
+          "note": "Resorsus International — cover"
         },
         {
           "src": "assets/resorsus/02-brand-identity.jpg",
           "ratio": "1200/853",
-          "note": "Brand Identity"
+          "note": "Identity board — logo, colours, typography"
         },
         {
           "src": "assets/resorsus/03-website-design.jpg",
           "ratio": "1200/845",
-          "note": "Website Design"
+          "note": "Website design"
         }
       ],
-      "link": ""
+      "link": "",
+      "hero": "assets/resorsus/02-brand-identity.jpg",
+      "sections": [
+        {
+          "title": "Identity board",
+          "items": [
+            {
+              "src": "assets/resorsus/01-cover.png",
+              "ratio": "1280/960",
+              "note": "Resorsus International — cover"
+            },
+            {
+              "src": "assets/resorsus/02-brand-identity.jpg",
+              "ratio": "1200/853",
+              "note": "Identity board — logo, colours, typography"
+            }
+          ]
+        },
+        {
+          "title": "Website design",
+          "items": [
+            {
+              "src": "assets/resorsus/03-website-design.jpg",
+              "ratio": "1200/845",
+              "note": "Website design"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "Hipicon",
-      "client": "Hipicon",
-      "year": "2022",
-      "role": "Social media and e-commerce management",
+      "client": "Hipicon — design marketplace",
+      "year": "2020–2021",
+      "role": "Social Media & Marketing",
       "colour": "#ffc61a",
       "ink": "#3b1216",
       "cover": "assets/hipicon/10-instagram-story-designs.jpg",
-      "summary": "Building a scalable content system for a design marketplace. I planned and executed social content, campaign visuals and product storytelling across Instagram, web, email and blog — including shooting and editing product and behind-the-scenes content.",
+      "summary": "Hipicon sells furniture and design objects from independent designers. I ran its social media and e-commerce content: campaign banners, Instagram posts and stories, mailings and blog layouts — one visual language across every channel.",
       "did": [
-        "Designed seasonal campaign banners aligned with the brand's visual identity",
-        "Produced Instagram post and story formats for independent designers and their products",
-        "Designed mobile mockups, mailing templates and editorial blog layouts"
+        "Designed seasonal campaign banners for promotions and collections, in the brand's visual identity.",
+        "Produced Instagram post and story formats presenting the designers and their products.",
+        "Built high-fidelity mobile mockups and mailing templates with clear hierarchy and product visibility.",
+        "Designed the editorial blog layouts."
       ],
       "numbers": [],
       "media": [
         {
           "src": "assets/hipicon/02-intro.jpg",
           "ratio": "1200/800",
-          "note": "Intro"
+          "note": "Hipicon — campaign visual"
         },
         {
           "src": "assets/hipicon/03-campaign-based-banner-design.jpg",
           "ratio": "1200/1317",
-          "note": "Campaign Based Banner Design"
+          "note": "Campaign banner design"
         },
         {
           "src": "assets/hipicon/04-instagram-post-designs.jpg",
           "ratio": "1200/1200",
-          "note": "Instagram Post Designs"
+          "note": "Instagram post design"
         },
         {
           "src": "assets/hipicon/05-instagram-post-designs.jpg",
           "ratio": "1200/1200",
-          "note": "Instagram Post Designs"
+          "note": "Instagram post design"
         },
         {
           "src": "assets/hipicon/06-instagram-post-designs.jpg",
           "ratio": "1200/1200",
-          "note": "Instagram Post Designs"
+          "note": "Instagram post design"
         },
         {
           "src": "assets/hipicon/07-instagram-post-designs.jpg",
           "ratio": "1200/1200",
-          "note": "Instagram Post Designs"
+          "note": "Instagram post design"
         },
         {
           "src": "assets/hipicon/08-instagram-post-designs.jpg",
           "ratio": "1200/1200",
-          "note": "Instagram Post Designs"
+          "note": "Instagram post design"
         },
         {
           "src": "assets/hipicon/09-instagram-post-designs.jpg",
           "ratio": "1200/1200",
-          "note": "Instagram Post Designs"
+          "note": "Instagram post design"
         },
         {
           "src": "assets/hipicon/10-instagram-story-designs.jpg",
           "ratio": "1080/1920",
-          "note": "Instagram Story Designs"
+          "note": "Instagram story design"
         },
         {
           "src": "assets/hipicon/11-instagram-story-designs.jpg",
           "ratio": "1080/1920",
-          "note": "Instagram Story Designs"
+          "note": "Instagram story design"
         },
         {
           "src": "assets/hipicon/12-instagram-story-designs.jpg",
           "ratio": "1080/1920",
-          "note": "Instagram Story Designs"
+          "note": "Instagram story design"
         },
         {
           "src": "assets/hipicon/13-instagram-story-designs.jpg",
           "ratio": "1080/1920",
-          "note": "Instagram Story Designs"
+          "note": "Instagram story design"
         },
         {
           "src": "assets/hipicon/14-high-fidelity-mockups-mobile-mailing-templ.png",
           "ratio": "888/761",
-          "note": "High Fidelity Mockups Mobile Mailing Templ"
+          "note": "Mobile mockup — mailing template"
         },
         {
           "src": "assets/hipicon/15-high-fidelity-mockups-mobile-mailing-templ.png",
           "ratio": "955/1128",
-          "note": "High Fidelity Mockups Mobile Mailing Templ"
+          "note": "Mobile mockup — mailing template"
         },
         {
           "src": "assets/hipicon/16-mailing-designs-1.jpg",
-          "ratio": "9/16",
-          "note": "Mailing Designs 1"
+          "ratio": "939/7346",
+          "note": "Mailing design"
         },
         {
           "src": "assets/hipicon/17-mailing-designs-1.jpg",
-          "ratio": "9/16",
-          "note": "Mailing Designs 1"
+          "ratio": "640/4311",
+          "note": "Mailing design"
         },
         {
           "src": "assets/hipicon/18-mailing-designs-1.jpg",
-          "ratio": "9/16",
-          "note": "Mailing Designs 1"
+          "ratio": "640/6033",
+          "note": "Mailing design"
         },
         {
           "src": "assets/hipicon/19-mailing-design-2.jpg",
-          "ratio": "9/16",
-          "note": "Mailing Design 2"
+          "ratio": "992/5906",
+          "note": "Mailing design"
         },
         {
           "src": "assets/hipicon/20-mailing-design-2.jpg",
-          "ratio": "9/16",
-          "note": "Mailing Design 2"
+          "ratio": "640/6033",
+          "note": "Mailing design"
         },
         {
           "src": "assets/hipicon/21-mailing-design-2.jpg",
-          "ratio": "9/16",
-          "note": "Mailing Design 2"
+          "ratio": "640/7183",
+          "note": "Mailing design"
         },
         {
           "src": "assets/hipicon/22-blog-design.png",
           "ratio": "1200/812",
-          "note": "Blog Design"
+          "note": "Blog design"
         }
       ],
-      "link": ""
+      "link": "",
+      "hero": "assets/hipicon/03-campaign-based-banner-design.jpg",
+      "sections": [
+        {
+          "title": "Campaign banners",
+          "items": [
+            {
+              "src": "assets/hipicon/02-intro.jpg",
+              "ratio": "1200/800",
+              "note": "Hipicon — campaign visual"
+            },
+            {
+              "src": "assets/hipicon/03-campaign-based-banner-design.jpg",
+              "ratio": "1200/1317",
+              "note": "Campaign banner design"
+            }
+          ],
+          "text": "Seasonal banners for promotions and collections."
+        },
+        {
+          "title": "Instagram posts",
+          "items": [
+            {
+              "src": "assets/hipicon/04-instagram-post-designs.jpg",
+              "ratio": "1200/1200",
+              "note": "Instagram post design"
+            },
+            {
+              "src": "assets/hipicon/05-instagram-post-designs.jpg",
+              "ratio": "1200/1200",
+              "note": "Instagram post design"
+            },
+            {
+              "src": "assets/hipicon/06-instagram-post-designs.jpg",
+              "ratio": "1200/1200",
+              "note": "Instagram post design"
+            },
+            {
+              "src": "assets/hipicon/07-instagram-post-designs.jpg",
+              "ratio": "1200/1200",
+              "note": "Instagram post design"
+            },
+            {
+              "src": "assets/hipicon/08-instagram-post-designs.jpg",
+              "ratio": "1200/1200",
+              "note": "Instagram post design"
+            },
+            {
+              "src": "assets/hipicon/09-instagram-post-designs.jpg",
+              "ratio": "1200/1200",
+              "note": "Instagram post design"
+            }
+          ]
+        },
+        {
+          "title": "Instagram stories",
+          "items": [
+            {
+              "src": "assets/hipicon/10-instagram-story-designs.jpg",
+              "ratio": "1080/1920",
+              "note": "Instagram story design"
+            },
+            {
+              "src": "assets/hipicon/11-instagram-story-designs.jpg",
+              "ratio": "1080/1920",
+              "note": "Instagram story design"
+            },
+            {
+              "src": "assets/hipicon/12-instagram-story-designs.jpg",
+              "ratio": "1080/1920",
+              "note": "Instagram story design"
+            },
+            {
+              "src": "assets/hipicon/13-instagram-story-designs.jpg",
+              "ratio": "1080/1920",
+              "note": "Instagram story design"
+            }
+          ]
+        },
+        {
+          "title": "Mailings & mobile",
+          "items": [
+            {
+              "src": "assets/hipicon/14-high-fidelity-mockups-mobile-mailing-templ.png",
+              "ratio": "888/761",
+              "note": "Mobile mockup — mailing template"
+            },
+            {
+              "src": "assets/hipicon/15-high-fidelity-mockups-mobile-mailing-templ.png",
+              "ratio": "955/1128",
+              "note": "Mobile mockup — mailing template"
+            },
+            {
+              "src": "assets/hipicon/16-mailing-designs-1.jpg",
+              "ratio": "939/7346",
+              "note": "Mailing design"
+            },
+            {
+              "src": "assets/hipicon/17-mailing-designs-1.jpg",
+              "ratio": "640/4311",
+              "note": "Mailing design"
+            },
+            {
+              "src": "assets/hipicon/18-mailing-designs-1.jpg",
+              "ratio": "640/6033",
+              "note": "Mailing design"
+            },
+            {
+              "src": "assets/hipicon/19-mailing-design-2.jpg",
+              "ratio": "992/5906",
+              "note": "Mailing design"
+            },
+            {
+              "src": "assets/hipicon/20-mailing-design-2.jpg",
+              "ratio": "640/6033",
+              "note": "Mailing design"
+            },
+            {
+              "src": "assets/hipicon/21-mailing-design-2.jpg",
+              "ratio": "640/7183",
+              "note": "Mailing design"
+            }
+          ],
+          "text": "High-fidelity mobile layouts and mailing templates: clear hierarchy, visible products, easy navigation."
+        },
+        {
+          "title": "Blog design",
+          "items": [
+            {
+              "src": "assets/hipicon/22-blog-design.png",
+              "ratio": "1200/812",
+              "note": "Blog design"
+            }
+          ]
+        }
+      ]
     }
   ],
   "about": {
-    "title": "My name is Turkish for a fallen leaf.",
-    "portrait": "assets/zerog/03-women-s-day-campaign.jpg",
+    "title": "My name comes from haz almak: taking delight in things.",
+    "portrait": "assets/hazal-photo.jpg",
     "text": [
       "I help technical teams explain what they build — in language their audience understands and trusts. I'm Hazal, a Social Media & Marketing professional based in Frankfurt am Main. My background mixes marketing, content and design, so I can take a campaign from the first brief to the final visual myself — and then read the numbers honestly afterwards.",
       "Three-plus years in B2B social media, marketing and content design. Interested in social media, content, communications, marketing, brand and design roles in the Frankfurt area or remote within Germany. M.A. Innovation Design Management, University of Europe for Applied Sciences, Berlin (2022–2023). B.A. Mimar Sinan Fine Arts University, Istanbul (2017–2022)."
@@ -1010,19 +1645,42 @@ const ends = () => { $('prev').disabled = strip.scrollLeft < 8; $('next').disabl
 
 /* ---- case page ---- */
 function openCase(i) { const p = CONTENT.projects[i], d = $('case'), n = CONTENT.projects.length, nx = CONTENT.projects[(i + 1)%n]; d.style.cssText = `--bg:${p.colour};--ink:${p.ink}`;
-  d.innerHTML = `<article class="case"><div class="bar"><button class="btn" data-close>Close</button></div><h2 id="casetitle" aria-label="${esc(p.name)}"><span class="fit" aria-hidden="true" data-line="${esc(p.name)}"></span></h2>
+  const spanFor = r => r >= 2.2 ? 'full' : r >= 1.25 ? 'wide' : '';
+  const secs = (p.sections && p.sections.length) ? p.sections : [{ title:'Gallery', items:p.media }];
+  let gi = 0;
+  const secsHtml = secs.map(s => `<section class="sec"><h3>${txt(s.title)}</h3>${s.text ? `<p class="sectext">${txt(s.text)}</p>` : ''}<div class="grid">${s.items.map(med => { const r = med.ratio.split('/').map(Number), rr = r[0]/r[1], k = gi++; return `<figure class="${spanFor(rr)}"><button class="shot" data-lb="${k}" style="aspect-ratio:${esc(med.ratio)}" aria-label="Enlarge: ${esc(plain(med.note))}"><img src="${esc(med.src)}" alt="${esc(plain(med.note))}" loading="lazy"></button><figcaption>${txt(med.note)}</figcaption></figure>`; }).join('')}</div></section>`).join('');
+  d.innerHTML = `<article class="case"><div class="bar"><span class="crumb">Project ${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span><button class="btn" data-close>Close ✕</button></div><h2 id="casetitle" aria-label="${esc(p.name)}"><span class="fit" aria-hidden="true" data-line="${esc(p.name)}"></span></h2>
+  ${p.hero ? `<figure class="hero"><img src="${esc(p.hero)}" alt="${esc(p.name)} — key visual"></figure>` : ''}
+  ${p.brand ? `<figure class="brand"><img src="${esc(p.brand.src)}" alt="Lufthansa logo"><figcaption>${txt(p.brand.caption)}</figcaption></figure>` : ''}
   <div class="facts"><dl><div><dt>Client</dt><dd>${txt(p.client)}</dd></div><div><dt>Year</dt><dd>${txt(p.year)}</dd></div><div><dt>Role</dt><dd>${txt(p.role)}</dd></div></dl>
-  <div><p class="sum">${txt(p.summary)}</p><h3>What I did</h3><ul class="did">${p.did.map(x => `<li>${txt(x)}</li>`).join('')}</ul></div></div>
-  ${p.numbers.length ? `<div class="nums">${p.numbers.map(x => `<div><b>${txt(x.value)}</b>${txt(x.label)}</div>`).join('')}</div>` : ''}
-  <div class="shots" tabindex="0" aria-label="Pictures">${p.media.map(m => `<figure class="${m.src ? '' : 'empty'}" style="aspect-ratio:${esc(m.ratio)}">${m.src ? (/\.(mp4|webm)$/i.test(m.src) ? `<video src="${esc(m.src)}" controls playsinline style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${esc(m.src)}" alt="${esc(plain(m.note))}" loading="lazy">`) : `<figcaption>${txt(m.note)}, ${esc(m.ratio.replace('/', ':'))}</figcaption>`}</figure>`).join('')}</div>
+  <div><p class="sum">${txt(p.summary)}</p>${p.numbers.length ? `<div class="chips">${p.numbers.map(x => `<span class="chip"><b>${txt(x.value)}</b><span>${txt(x.label)}</span></span>`).join('')}</div>` : ''}<h3>What I did</h3><ul class="did">${p.did.map(x => `<li>${txt(x)}</li>`).join('')}</ul></div></div>
+  ${secsHtml}
   <div class="after"><button class="btn" data-next>Next: ${esc(nx.name)}</button>${p.link ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Full project</a>` : ''}</div></article>`;
   d.querySelector('[data-close]').onclick = () => d.close(); d.querySelector('[data-next]').onclick = () => openCase((i + 1)%n);
-  if (!d.open) d.showModal(); document.documentElement.style.overflow = 'hidden'; d.scrollTop = 0; fitLine(d.querySelector('.fit'), innerWidth < 700 ? 150 : 330, 60); }
+  d.onclick = e => { if (e.target === d) d.close(); };
+  const flat = secs.flatMap(s => s.items);
+  d.querySelectorAll('[data-lb]').forEach(b => b.onclick = () => openLightbox(flat, +b.dataset.lb, p));
+  if (!d.open) d.showModal(); document.documentElement.style.overflow = 'hidden'; d.scrollTop = 0; fitLine(d.querySelector('.fit'), innerWidth < 700 ? 150 : 330, 60); const cb = d.querySelector('[data-close]'); cb && cb.focus({ preventScroll:true }); }
 $('case').addEventListener('close', () => { document.documentElement.style.overflow = ''; $('case').innerHTML = ''; });
+
+/* ---- lightbox ---- */
+const LB = { items:[], i:0, project:null };
+function openLightbox(items, i, project) { LB.items = items; LB.i = i; LB.project = project; renderLb(); const lb = $('lightbox'); if (!lb.open) lb.showModal(); }
+function renderLb() { const lb = $('lightbox'), m = LB.items[LB.i]; lb.style.cssText = LB.project ? `--bg:${LB.project.colour};--ink:${LB.project.ink}` : '';
+  lb.innerHTML = `<div class="lb"><div class="bar"><span class="crumb">${esc(LB.project ? LB.project.name : '')} — ${LB.i + 1} / ${LB.items.length}</span><button class="btn" data-lbclose>Close ✕</button></div>
+  <figure><img src="${esc(m.src)}" alt="${esc(plain(m.note))}"><figcaption>${txt(m.note)}</figcaption></figure>
+  <div class="lbnav"><button class="btn" data-lbprev>← Prev</button><button class="btn" data-lbnext>Next →</button></div></div>`;
+  lb.querySelector('[data-lbclose]').onclick = () => lb.close();
+  lb.querySelector('[data-lbprev]').onclick = () => { LB.i = (LB.i - 1 + LB.items.length)%LB.items.length; renderLb(); };
+  lb.querySelector('[data-lbnext]').onclick = () => { LB.i = (LB.i + 1)%LB.items.length; renderLb(); };
+  lb.onclick = e => { if (e.target === lb) lb.close(); };
+  const c = lb.querySelector('[data-lbclose]'); c && c.focus({ preventScroll:true }); }
+$('lightbox').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { LB.i = (LB.i + 1)%LB.items.length; renderLb(); } if (e.key === 'ArrowLeft') { LB.i = (LB.i - 1 + LB.items.length)%LB.items.length; renderLb(); } });
+$('lightbox').addEventListener('close', () => { $('lightbox').innerHTML = ''; const c = $('case').querySelector('[data-close]'); if ($('case').open && c) c.focus({ preventScroll:true }); });
 </script>
 <script>
 /* no 3D on this device: draw the leaf flat, so the first screen still has its picture */
-setTimeout(() => { if (PAGE.stage) return; const p = [[0,105],[7,88],[17.5,85],[18.5,71],[31.5,68],[29,55],[26,45.5],[40,60],[50,62.5],[70,80],[70,63],[83,61],[74.5,48.5],[80,40],[64,30],[51.5,20.5],[66,20.5],[89,13],[73.5,2.5],[74.5,-6.5],[55,-11.5],[44,-20],[29,-25],[14,-25],[4.5,-17],[1.6,-10],[1.6,-95]], q = p.map(v => v.join()).concat(p.slice().reverse().map(([x, y]) => [-x, y].join()));
+setTimeout(() => { if (PAGE.stage) return; const ring = document.querySelector('.ring'); if (ring && CONTENT.about.portrait) { ring.style.cssText = 'display:flex;align-items:center;justify-content:center'; ring.innerHTML = `<img src="${CONTENT.about.portrait}" alt="Hazal Sevim" style="display:block;width:min(76%,430px);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 16px #fff7fb,0 0 0 24px rgba(59,18,22,.9),0 24px 60px rgba(59,18,22,.28)">`; } const p = [[0,105],[7,88],[17.5,85],[18.5,71],[31.5,68],[29,55],[26,45.5],[40,60],[50,62.5],[70,80],[70,63],[83,61],[74.5,48.5],[80,40],[64,30],[51.5,20.5],[66,20.5],[89,13],[73.5,2.5],[74.5,-6.5],[55,-11.5],[44,-20],[29,-25],[14,-25],[4.5,-17],[1.6,-10],[1.6,-95]], q = p.map(v => v.join()).concat(p.slice().reverse().map(([x, y]) => [-x, y].join()));
   document.querySelector('#intro .leaf-spot').innerHTML = `<svg viewBox="-105 -110 210 215" style="width:100%;height:100%;rotate:-14deg"><g transform="scale(1 -1)"><polygon points="${q.join(' ')}" fill="#1f8a3d"/><path d="M0-10V95M0-5 66 74M0-5-66 74M0-5 80 11M0-5-80 11" stroke="#9bd66f" stroke-width="2.4" fill="none"/></g></svg>`; }, 7000);
 </script>
 
