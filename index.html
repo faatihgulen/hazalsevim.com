@@ -218,8 +218,8 @@ const CONTENT = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/hazalsevimm" },
     { label: "zeroG Instagram", url: "https://www.instagram.com/zerog.aero/" }
   ],
-  imprintUrl: "impressum.html",                   // Impressum page, linked in the footer
-  privacyUrl: "datenschutz.html",                 // Datenschutz (privacy) page, linked in the footer
+  imprintUrl: "imprint.html",                     // Imprint page, linked in the footer
+  privacyUrl: "privacy.html",                     // Privacy Policy page, linked in the footer
 
   /* ---------- WORK ---------- */
   projects: [
@@ -450,7 +450,7 @@ const txt = s => { const m = /^\s*\{\{([\s\S]*)\}\}\s*$/.exec(s ?? ''); return m
 const plain = s => String(s ?? '').replace(/\{\{|\}\}/g, '');
 /* Everybody starts with the full animation. Visitors whose device asks for less motion get the
    soft-fade version instead of the camera flights. */
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = false;
 document.documentElement.classList.toggle('motion', !calm);
 const touch = matchMedia('(hover:none)').matches;
 const PAGE = { active:0, wind:{ x:-9999, y:-9999, v:0 }, onActive:[] };
@@ -469,7 +469,7 @@ $('faqtitle').innerHTML = txt(CONTENT.faq.title);
 $('questions').innerHTML = CONTENT.faq.items.map((f, i) => `<details${i ? '' : ' open'}><summary>${txt(f.q)}</summary><p>${txt(f.a)}</p></details>`).join('');
 $('contacttext').innerHTML = txt(CONTENT.contact.text);
 $('mail').textContent = plain(CONTENT.email); $('mail').href = 'mailto:' + plain(CONTENT.email);
-$('footer').innerHTML = `<span>${new Date().getFullYear()} ${esc(CONTENT.name.join(' '))}</span>` + [...CONTENT.links, ...(CONTENT.imprintUrl ? [{ label:'Impressum', url:CONTENT.imprintUrl }] : []), ...(CONTENT.privacyUrl ? [{ label:'Datenschutz', url:CONTENT.privacyUrl }] : [])].map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${txt(l.label)}</a>`).join('') + '<button id="top">Back to the first bite</button>';
+$('footer').innerHTML = `<span>${new Date().getFullYear()} ${esc(CONTENT.name.join(' '))}</span>` + [...CONTENT.links, ...(CONTENT.imprintUrl ? [{ label:'Imprint', url:CONTENT.imprintUrl }] : []), ...(CONTENT.privacyUrl ? [{ label:'Privacy Policy', url:CONTENT.privacyUrl }] : [])].map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${txt(l.label)}</a>`).join('') + '<button id="top">Back to the first bite</button>';
 $('top').onclick = () => { PAGE.jump ? PAGE.jump(0) : scrollTo({ top:0, behavior:'instant' }); PAGE.again?.(); };
 $('copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(plain(CONTENT.email)); } catch { ok = false; const r = document.createRange(); r.selectNodeContents($('mail')); getSelection().removeAllRanges(); getSelection().addRange(r); } $('copy').textContent = ok ? 'Address copied' : 'Address selected'; setTimeout(() => $('copy').textContent = 'Copy address', 2200); };
 
