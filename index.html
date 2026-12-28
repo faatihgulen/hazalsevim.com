@@ -177,6 +177,8 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-hei
 .shots{--h:clamp(320px,46vw,560px);display:flex;align-items:center;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(36px,4vw,60px) calc(var(--side)*-1) 0;padding-inline:var(--side);scroll-padding-inline:var(--side)}
 .shots figure{flex:none;width:min(calc(var(--h)*var(--r)),86vw);aspect-ratio:var(--r);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--ink);color:var(--bg);display:grid;place-items:center;position:relative}.shots img{width:100%;height:100%;object-fit:cover;object-position:top}.turn{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(36px,4vw,60px)}.turn+.shots{margin-top:18px}.case .arrows button{width:48px;height:48px}
 .shots figcaption{position:absolute;left:18px;bottom:16px;font-weight:700}.shots .empty::before{content:"";width:34%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 5px currentColor;opacity:.5}
+.csec{margin-top:clamp(48px,6vw,88px)}.csec h3{font:800 clamp(27px,3.2vw,42px)/1.08 var(--show);font-variation-settings:"wdth" 100,"wght" 800;margin:0 0 18px}.csec .ctext{font-size:clamp(18px,1.3vw,21px);line-height:1.58;max-width:40em;margin:0 0 14px}.csec .turn{margin-top:28px}.csec .shots{margin-top:18px}.pcount{font-weight:700;font-size:17px}
+.shots figure.logo{background:#fff;color:var(--ink)}.shots figure.logo img{object-fit:contain;padding:22px}
 .after{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
 @media(max-width:700px){.facts{grid-template-columns:1fr}.shots{--h:min(108vw,440px)}}
 /* large desktops: everything grows with the screen */
@@ -230,16 +232,36 @@ const CONTENT = {
       colour: "#bfd9ff", ink: "#3b1216",
       cover: "assets/zerog/04-what-would-you-tell-your-younger-self-seri.jpg",
       summary: "I manage the full content process at zeroG, the Lufthansa Group's AI-in-aviation company: concept, copywriting, visual direction and campaign planning for a technical enterprise audience. LinkedIn comes first, with Instagram and TikTok formats for younger audiences.",
-      did: [
-        "Led the Women's Day campaign “Human Touch of AI” from concept and script to film direction, copy and visuals",
-        "Created “If I Could Tell My Younger Self”, an interview series for Instagram and TikTok",
-        "Built “Behind the Data”, a LinkedIn series that turns complex data topics into short human stories",
-        "Produced the Employee Spotlight and Flight Benefit series, plus event and campaign flyers",
-        "Covered the Innovator Awards 2026 and worked with Lufthansa Group Careers on a day-in-the-life reel (19,053 views)"
+      sections: [
+        { heading: "Overview",
+          text: ["zeroG is the Lufthansa Group's company for AI in aviation, and I run its social media and marketing content end to end: concept, copywriting, visual direction and campaign planning.", "The audience is a technical, enterprise one, so LinkedIn comes first. Instagram and TikTok carry formats for younger audiences, and the content is planned as series rather than one-off posts, so the channels build recognition over time."],
+          media: ["assets/zerog/02-intro.png"] },
+        { heading: "Human Touch of AI",
+          text: ["For Women's Day I led the campaign “Human Touch of AI” from the first idea to the finished posts: concept, script, film direction, copy and visuals.", "The campaign puts the women of zeroG in front of the camera and lets them, not the technology, carry the story."],
+          media: ["assets/zerog/03-women-s-day-campaign.jpg"] },
+        { heading: "If I Could Tell My Younger Self",
+          text: ["An interview series made for Instagram and TikTok. People at zeroG answer one question: what they would tell their younger self.", "The format is short, personal and easy to repeat, which makes it a steady way to show the people behind the products to a younger audience."],
+          media: ["assets/zerog/04-what-would-you-tell-your-younger-self-seri.jpg", "assets/zerog/05-what-would-you-tell-your-younger-self-seri.jpg", "assets/zerog/06-what-would-you-tell-your-younger-self-seri.jpg"] },
+        { heading: "Behind the Data",
+          text: ["Behind the Data is a LinkedIn series that turns complex data topics into short human stories.", "Each piece starts with the person working on a problem, then explains the data behind it in plain language, so an enterprise audience can follow topics that would otherwise stay inside the team."],
+          media: ["assets/zerog/07-behind-the-data-series.jpg", "assets/zerog/08-behind-the-data-series.jpg", "assets/zerog/09-behind-the-data-series.jpg", "assets/zerog/10-behind-the-data-series.jpg"] },
+        { heading: "Employee Spotlight",
+          text: ["Employee Spotlight introduces the people of zeroG one by one: their role, their path and what they actually do all day.", "It is employer branding in a simple form: real faces, short answers and a design that stays recognisable across the whole series."],
+          media: ["assets/zerog/11-employee-spotlight-series.png", "assets/zerog/12-employee-spotlight-series.jpg", "assets/zerog/13-employee-spotlight-series.png", "assets/zerog/14-employee-spotlight-series.png", "assets/zerog/15-employee-spotlight-series.png"] },
+        { heading: "Flight Benefit",
+          text: ["Flight Benefit is a series about one of the best parts of working in aviation: flying. Colleagues share their trips, and this set follows a journey through Thailand.", "The series shows the benefit instead of describing it, with real trips told by the people who took them."],
+          media: ["assets/zerog/16-flight-benefit-series.jpg", "assets/zerog/17-flight-benefit-series.jpg", "assets/zerog/18-flight-benefit-series.jpg", "assets/zerog/19-flight-benefit-series.jpg", "assets/zerog/20-flight-benefit-series.jpg", "assets/zerog/21-flight-benefit-series.jpg"] },
+        { heading: "Events, awards and flyers",
+          text: ["I cover zeroG's events and awards as they happen, including the Innovator Awards 2026, and I work with Lufthansa Group Careers on people stories such as a day-in-the-life reel, which reached 19,053 views.", "Print still matters inside a large group, so I also design the event and campaign flyers and the product flyers, carrying the same visual language offline."],
+          media: ["assets/zerog/22-flyer-designs.png", "assets/zerog/23-flyer-designs.jpg", "assets/zerog/24-flyer-designs.png", "assets/zerog/25-flyer-designs.jpg"] },
+        { heading: "Results",
+          text: ["The channels have grown their audience by +60% organically, with engagement rates of up to 6%.", "That growth comes from the system behind the posts: series people can recognise, stories about people rather than products, and technical topics explained in language an enterprise audience enjoys reading."],
+          media: [] },
       ],
       numbers: [{ value: "+60%", label: "audience growth"},{ value: "6%", label: "highest engagement rate"}],
       link: "https://www.instagram.com/zerog.aero/", linkLabel: "zeroG on Instagram",
       media: [
+        { src: "assets/zerog/02-intro.png", ratio: "1200/206", note: "Lufthansa Group logo", logo: true, caption: "zeroG is part of the Lufthansa Group" },
         { src: "assets/zerog/03-women-s-day-campaign.jpg", ratio: "1200/953", note: "Women's Day campaign, portraits of six women" },
         { src: "assets/zerog/04-what-would-you-tell-your-younger-self-seri.jpg", ratio: "1080/1920", note: "Interview series “If I Could Tell My Younger Self”" },
         { src: "assets/zerog/05-what-would-you-tell-your-younger-self-seri.jpg", ratio: "1080/1920", note: "Interview series “If I Could Tell My Younger Self”" },
@@ -270,10 +292,19 @@ const CONTENT = {
       colour: "#ff8a4a", ink: "#3b1216",
       cover: "assets/kozde-doner/09-kozde-doner-story-design.jpg",
       summary: "Growing a local food brand through social media storytelling. I developed the strategy and produced all the content: photography, video, editing and copywriting, with weekly Reels and Stories for Instagram and TikTok.",
-      did: [
-        "Built one visual language for food, offers and stories",
-        "Produced daily stories that invite an answer: polls, questions and moments behind the counter",
-        "Shot and edited the photos and videos, and wrote all the copy"
+      sections: [
+        { heading: "Overview",
+          text: ["Közde Döner is a local food brand, and my job was to grow it through social media storytelling. I developed the strategy and produced all of the content myself: photography, video, editing and copywriting.", "The rhythm was weekly Reels and Stories across Instagram and TikTok, built around the food, the offers and the people behind the counter."],
+          media: ["assets/kozde-doner/02-growing-a-local-food-brand-through-social.jpg", "assets/kozde-doner/03-growing-a-local-food-brand-through-social.png"] },
+        { heading: "One visual language for the feed",
+          text: ["The feed posts follow one visual language for dishes, offers and announcements, so the grid reads as one brand even when the subject changes from day to day."],
+          media: ["assets/kozde-doner/04-kozde-doner-post-design.jpg", "assets/kozde-doner/05-kozde-doner-post-design.jpg", "assets/kozde-doner/06-kozde-doner-post-design.jpg", "assets/kozde-doner/07-kozde-doner-post-design.jpg", "assets/kozde-doner/08-kozde-doner-post-design.jpg"] },
+        { heading: "Stories that invite an answer",
+          text: ["The daily stories are made to be answered, not just watched: polls, questions and small moments from behind the counter.", "That steady contact keeps the brand in the daily routine of its followers between their visits."],
+          media: ["assets/kozde-doner/09-kozde-doner-story-design.jpg", "assets/kozde-doner/10-kozde-doner-story-design.jpg", "assets/kozde-doner/11-kozde-doner-story-design.jpg", "assets/kozde-doner/12-kozde-doner-story-design.jpg", "assets/kozde-doner/13-kozde-doner-story-design.jpg", "assets/kozde-doner/14-kozde-doner-story-design.jpg"] },
+        { heading: "Results",
+          text: ["While this system was running, Instagram engagement grew by +45%."],
+          media: [] },
       ],
       numbers: [{ value: "+45%", label: "Instagram engagement"}],
       link: "", linkLabel: "",
@@ -298,10 +329,25 @@ const CONTENT = {
       colour: "#9bd66f", ink: "#0c2b1e",
       cover: "assets/grocerymate/02-grocerymate-app-screen.png",
       summary: "A smart grocery-list app, developed from idea to prototype during my master's. It scans barcodes, recognises what is in the fridge, sorts and shares family lists, plans meals and tracks expiry dates, so less food is thrown away.",
-      did: [
-        "Led the user research and wrote the personas",
-        "Designed the wireframes, the branding and the high-fidelity prototype",
-        "Presented the full case, from research to implementation"
+      sections: [
+        { heading: "Overview",
+          text: ["GroceryMate is a smart grocery-list app that I developed from the first idea to a finished prototype during my master's in Innovation Design Management at the University of Europe for Applied Sciences in Berlin.", "The app scans barcodes, recognises what is in the fridge, sorts and shares family shopping lists, plans meals and tracks expiry dates, so less food ends up being thrown away."],
+          media: ["assets/grocerymate/15-grocerymate-slide.png", "assets/grocerymate/16-grocerymate-slide.png"] },
+        { heading: "Research: problems and people",
+          text: ["I led the user research. The case starts by defining the problems the app has to solve: time constraints, budgeting challenges, a lack of personalisation, inconsistent product availability and the difficulty of planning meals.", "From the target group work I wrote the personas, including Simay, a Berlin student and food lover with dietary requirements, whose habits and frustrations shaped the design decisions. A questionnaire backed up the findings."],
+          media: ["assets/grocerymate/17-grocerymate-slide.png", "assets/grocerymate/18-grocerymate-slide.png", "assets/grocerymate/19-grocerymate-slide.png", "assets/grocerymate/34-grocerymate-slide.png"] },
+        { heading: "What the app offers",
+          text: ["The concept answers those problems with personalised lists built from past purchases and delivered weekly, with smart budgeting features and diverse, health-focused choices.", "The case maps the whole service: the six-step front-end ordering process for the user, and the back-end process behind it, from order handling through to delivery."],
+          media: ["assets/grocerymate/20-grocerymate-slide.png", "assets/grocerymate/21-grocerymate-slide.png", "assets/grocerymate/22-grocerymate-slide.png"] },
+        { heading: "The app screens",
+          text: ["I designed the wireframes, the branding and the high-fidelity prototype. The prototype covers the full journey in 12 screens, from the shared family list to meal planning and expiry tracking."],
+          media: ["assets/grocerymate/14-grocerymate-square.jpg", "assets/grocerymate/02-grocerymate-app-screen.png", "assets/grocerymate/03-grocerymate-app-screen.png", "assets/grocerymate/04-grocerymate-app-screen.png", "assets/grocerymate/05-grocerymate-app-screen.png", "assets/grocerymate/06-grocerymate-app-screen.png", "assets/grocerymate/07-grocerymate-app-screen.png", "assets/grocerymate/08-grocerymate-app-screen.jpg", "assets/grocerymate/09-grocerymate-app-screen.png", "assets/grocerymate/10-grocerymate-app-screen.png", "assets/grocerymate/11-grocerymate-app-screen.png", "assets/grocerymate/12-grocerymate-app-screen.png", "assets/grocerymate/13-grocerymate-app-screen.png"] },
+        { heading: "Testing the idea against the market",
+          text: ["The case also looks outward: a competitive analysis of HelloFresh, Blue Apron, Marley Spoon and Gorillas, and a SWOT analysis of GroceryMate's own position.", "That work kept the concept honest about where a new grocery app can win, and where the established players are strong."],
+          media: ["assets/grocerymate/23-grocerymate-slide.png", "assets/grocerymate/24-grocerymate-slide.png", "assets/grocerymate/25-grocerymate-slide.png", "assets/grocerymate/26-grocerymate-slide.png", "assets/grocerymate/27-grocerymate-slide.png"] },
+        { heading: "Roadmap and presentation",
+          text: ["The final part of the case sets out a roadmap, upcoming feature additions such as recipe integration and real-time inventory updates, and the financial framework behind the idea.", "I presented the full case, from research to implementation, in a 20-slide presentation."],
+          media: ["assets/grocerymate/28-grocerymate-slide.png", "assets/grocerymate/29-grocerymate-slide.png", "assets/grocerymate/30-grocerymate-slide.png", "assets/grocerymate/31-grocerymate-slide.png", "assets/grocerymate/32-grocerymate-slide.png", "assets/grocerymate/33-grocerymate-slide.png"] },
       ],
       numbers: [{ value: "12", label: "app screens in the prototype"},{ value: "20", label: "slides in the case presentation"}],
       link: "", linkLabel: "",
@@ -346,9 +392,13 @@ const CONTENT = {
       colour: "#ffb3d1", ink: "#0c2b1e",
       cover: "assets/resorsus/02-brand-identity.jpg",
       summary: "A freelance brand identity for a company that trades green commodities and carbon offsets: logo, colours and typography, carried through to the website.",
-      did: [
-        "Designed the logo, the colour palette and the type system",
-        "Applied the identity to the company's website"
+      sections: [
+        { heading: "The identity",
+          text: ["Resorsus International, based in Munich, trades green commodities and carbon offsets. As a freelance project I designed the company's brand identity: the logo, the colour palette and the type system."],
+          media: ["assets/resorsus/01-cover.png", "assets/resorsus/02-brand-identity.jpg"] },
+        { heading: "The website",
+          text: ["I applied the same identity to the company's website, so the logo, colours and typography stay consistent where clients meet the brand online."],
+          media: ["assets/resorsus/03-website-design.jpg"] },
       ],
       numbers: [],
       link: "", linkLabel: "",
@@ -363,10 +413,19 @@ const CONTENT = {
       colour: "#ffc61a", ink: "#3b1216",
       cover: "assets/hipicon/10-instagram-story-designs.jpg",
       summary: "A content system for a marketplace of independent designers. I planned and produced social posts, campaign visuals and product stories for Instagram, web, email and blog, including product and behind-the-scenes shoots.",
-      did: [
-        "Designed seasonal campaign banners in the brand's own style",
-        "Produced Instagram posts and stories for independent designers and their products",
-        "Designed mobile mockups, email templates and blog layouts"
+      sections: [
+        { heading: "Overview",
+          text: ["Hipicon is a marketplace for independent designers, and I managed its social media and e-commerce content. I planned and produced social posts, campaign visuals and product stories for Instagram, web, email and blog, including product and behind-the-scenes shoots."],
+          media: ["assets/hipicon/02-intro.jpg"] },
+        { heading: "Campaign banners",
+          text: ["For each season and campaign I designed banners in the brand's own style, so the promotions felt like part of Hipicon rather than stickers placed on top of it."],
+          media: ["assets/hipicon/03-campaign-based-banner-design.jpg"] },
+        { heading: "Instagram posts and stories",
+          text: ["The Instagram content puts the independent designers and their products in the foreground: feed posts that present the pieces, and stories that keep the marketplace present in followers' daily scroll."],
+          media: ["assets/hipicon/04-instagram-post-designs.jpg", "assets/hipicon/05-instagram-post-designs.jpg", "assets/hipicon/06-instagram-post-designs.jpg", "assets/hipicon/07-instagram-post-designs.jpg", "assets/hipicon/08-instagram-post-designs.jpg", "assets/hipicon/09-instagram-post-designs.jpg", "assets/hipicon/10-instagram-story-designs.jpg", "assets/hipicon/11-instagram-story-designs.jpg", "assets/hipicon/12-instagram-story-designs.jpg", "assets/hipicon/13-instagram-story-designs.jpg"] },
+        { heading: "Email, mobile and blog",
+          text: ["The same content system extended to email and blog: I designed mobile mockups, email templates and newsletter layouts, and blog article pages that carry the products and their stories further."],
+          media: ["assets/hipicon/14-high-fidelity-mockups-mobile-mailing-templ.png", "assets/hipicon/15-high-fidelity-mockups-mobile-mailing-templ.png", "assets/hipicon/16-mailing-designs-1.jpg", "assets/hipicon/17-mailing-designs-1.jpg", "assets/hipicon/18-mailing-designs-1.jpg", "assets/hipicon/19-mailing-design-2.jpg", "assets/hipicon/20-mailing-design-2.jpg", "assets/hipicon/21-mailing-design-2.jpg", "assets/hipicon/22-blog-design.png"] },
       ],
       numbers: [],
       link: "", linkLabel: "",
@@ -554,15 +613,17 @@ const ends = () => { $('prev').disabled = strip.scrollLeft < 8; $('next').disabl
 /* ---- case page ---- */
 const ratio = s => { const [a, b] = String(s).split('/').map(Number); return Math.min(3, Math.max(.4, a/(b || 1) || 1)).toFixed(4); };
 function openCase(i) { const p = CONTENT.projects[i], d = $('case'), n = CONTENT.projects.length, nx = CONTENT.projects[(i + 1)%n]; d.style.cssText = `--bg:${p.colour};--ink:${p.ink}`;
+  const fig = m => `<figure class="${m.src ? '' : 'empty'}${m.logo ? ' logo' : ''}" style="--r:${ratio(m.ratio)}">${m.src ? (/\.(mp4|webm)$/i.test(m.src) ? `<video src="${esc(m.src)}" controls playsinline style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${esc(m.src)}" alt="${esc(plain(m.note))}" loading="lazy">`) : `<figcaption>${txt(m.note)}, ${esc(m.ratio.replace('/', ':'))}</figcaption>`}${m.caption ? `<figcaption>${txt(m.caption)}</figcaption>` : ''}</figure>`;
+  const stripHtml = list => list.length ? `<div class="turn"><span class="pcount">Pictures, ${list.length}</span><div class="arrows"><button data-left aria-label="Previous pictures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4 7 12l8 8"/></svg></button><button data-right aria-label="More pictures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 4 8 8-8 8"/></svg></button></div></div><div class="shots" tabindex="0" aria-label="Pictures">${list.map(fig).join('')}</div>` : '';
+  const secHtml = (p.sections || []).map(s => { const list = (s.media || []).map(x => p.media.find(m => m.src === x)).filter(Boolean); return `<section class="csec"><h3>${txt(s.heading)}</h3>${s.text.map(t => `<p class="ctext">${txt(t)}</p>`).join('')}${stripHtml(list)}</section>`; }).join('');
   d.innerHTML = `<article class="case"><div class="bar"><button class="btn" data-close>Close</button></div><h2 id="casetitle" aria-label="${esc(p.name)}"><span class="fit" aria-hidden="true" data-line="${esc(p.name)}"></span></h2>
   <div class="facts"><dl><div><dt>Client</dt><dd>${txt(p.client)}</dd></div><div><dt>Year</dt><dd>${txt(p.year)}</dd></div><div><dt>Role</dt><dd>${txt(p.role)}</dd></div></dl>
-  <div><p class="sum">${txt(p.summary)}</p><h3>What I did</h3><ul class="did">${p.did.map(x => `<li>${txt(x)}</li>`).join('')}</ul></div></div>
+  <div><p class="sum">${txt(p.summary)}</p></div></div>
   ${p.numbers.length ? `<div class="nums">${p.numbers.map(x => `<div><b>${txt(x.value)}</b>${txt(x.label)}</div>`).join('')}</div>` : ''}
-  <div class="turn"><h3 style="margin:0">Pictures, ${p.media.length}</h3><div class="arrows"><button data-left aria-label="Previous pictures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 4 7 12l8 8"/></svg></button><button data-right aria-label="More pictures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
-  <div class="shots" tabindex="0" aria-label="Pictures">${p.media.map(m => `<figure class="${m.src ? '' : 'empty'}" style="--r:${ratio(m.ratio)}">${m.src ? (/\.(mp4|webm)$/i.test(m.src) ? `<video src="${esc(m.src)}" controls playsinline style="width:100%;height:100%;object-fit:cover"></video>` : `<img src="${esc(m.src)}" alt="${esc(plain(m.note))}" loading="lazy">`) : `<figcaption>${txt(m.note)}, ${esc(m.ratio.replace('/', ':'))}</figcaption>`}</figure>`).join('')}</div>
+  ${secHtml}
   <div class="after"><button class="btn" data-next>Next: ${esc(nx.name)}</button>${p.link ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Full project')}</a>` : ''}</div></article>`;
   d.querySelector('[data-close]').onclick = () => d.close(); d.querySelector('[data-next]').onclick = () => openCase((i + 1)%n);
-  const shots = d.querySelector('.shots'), slide = k => shots.scrollBy({ left:k*shots.clientWidth*.7, behavior:calm ? 'auto' : 'smooth' }); d.querySelector('[data-left]').onclick = () => slide(-1); d.querySelector('[data-right]').onclick = () => slide(1);
+  d.querySelectorAll('.csec').forEach(sec => { const sh = sec.querySelector('.shots'); if (!sh) return; const slide = k => sh.scrollBy({ left:k*sh.clientWidth*.7, behavior:calm ? 'auto' : 'smooth' }); sec.querySelector('[data-left]').onclick = () => slide(-1); sec.querySelector('[data-right]').onclick = () => slide(1); });
   if (!d.open) d.showModal(); document.documentElement.style.overflow = 'hidden'; d.scrollTop = 0; fitLine(d.querySelector('.fit'), innerWidth < 700 ? 150 : 330, 60); }
 $('case').addEventListener('close', () => { document.documentElement.style.overflow = ''; $('case').innerHTML = ''; });
 </script>
