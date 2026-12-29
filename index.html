@@ -231,7 +231,7 @@ const CONTENT = {
     {
       name: "zeroG", client: "zeroG – AI in Aviation, Lufthansa Group", year: "Since 2025", role: "Social media and marketing",
       colour: "#bfd9ff", ink: "#3b1216",
-      cover: "assets/zerog/04-what-would-you-tell-your-younger-self-seri.jpg",
+      cover: "assets/zerog/25-crew-management-shoot-bts.jpg",
       summary: "I manage the full content process at zeroG, the Lufthansa Group's AI-in-aviation company: concept, copywriting, visual direction and campaign planning for a technical enterprise audience. LinkedIn comes first, with Instagram and TikTok formats for younger audiences.",
       sections: [
         { heading: "Overview",
@@ -869,8 +869,8 @@ function picture(src, done) { if (!src) return; const im = new Image(); if (/^ht
 const cover = (x, im, w, h) => { const k = Math.max(w/im.width, h/im.height); x.drawImage(im, (w - im.width*k)/2, (h - im.height*k)/2, im.width*k, im.height*k); };
 
 /* ---- phone screen: a feed with one post per project ---- */
-const SW = 560, SH = 1203, FK = 2, feed = document.createElement('canvas'); feed.width = SW*FK; feed.height = SH*FK;   // FK: supersample the screen texture so it stays crisp at devicePixelRatio 2+ (drawn in logical SW×SH units)
-const feedX = feed.getContext('2d'), feedMap = new THREE.CanvasTexture(feed); feedMap.colorSpace = THREE.SRGBColorSpace; feedMap.anisotropy = 16;
+const SW = 560, SH = 1203, FK = 1.5, feed = document.createElement('canvas'); feed.width = SW*FK; feed.height = SH*FK;   // FK: supersample the screen texture so it stays crisp at devicePixelRatio 2+ (drawn in logical SW×SH units)
+const feedX = feed.getContext('2d'), feedMap = new THREE.CanvasTexture(feed); feedMap.colorSpace = THREE.SRGBColorSpace; feedMap.anisotropy = 8;
 const SIGN = [ /* a quiet shape per post, used until a cover picture is set */
   x => { x.beginPath(); x.arc(0, 0, 190, 0, 7); x.lineWidth = 74; x.stroke(); },
   x => { for (let i = 0; i < 4; i++) { x.beginPath(); x.roundRect(-220 + i*115, 210 - [170, 290, 230, 430][i], 84, [170, 290, 230, 430][i], 26); x.fill(); } },
