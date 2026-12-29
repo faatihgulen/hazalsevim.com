@@ -869,8 +869,8 @@ function picture(src, done) { if (!src) return; const im = new Image(); if (/^ht
 const cover = (x, im, w, h) => { const k = Math.max(w/im.width, h/im.height); x.drawImage(im, (w - im.width*k)/2, (h - im.height*k)/2, im.width*k, im.height*k); };
 
 /* ---- phone screen: a feed with one post per project ---- */
-const SW = 560, SH = 1203, feed = document.createElement('canvas'); feed.width = SW; feed.height = SH;
-const feedX = feed.getContext('2d'), feedMap = new THREE.CanvasTexture(feed); feedMap.colorSpace = THREE.SRGBColorSpace; feedMap.anisotropy = 8;
+const SW = 560, SH = 1203, FK = 2, feed = document.createElement('canvas'); feed.width = SW*FK; feed.height = SH*FK;   // FK: supersample the screen texture so it stays crisp at devicePixelRatio 2+ (drawn in logical SW×SH units)
+const feedX = feed.getContext('2d'), feedMap = new THREE.CanvasTexture(feed); feedMap.colorSpace = THREE.SRGBColorSpace; feedMap.anisotropy = 16;
 const SIGN = [ /* a quiet shape per post, used until a cover picture is set */
   x => { x.beginPath(); x.arc(0, 0, 190, 0, 7); x.lineWidth = 74; x.stroke(); },
   x => { for (let i = 0; i < 4; i++) { x.beginPath(); x.roundRect(-220 + i*115, 210 - [170, 290, 230, 430][i], 84, [170, 290, 230, 430][i], 26); x.fill(); } },
@@ -878,8 +878,8 @@ const SIGN = [ /* a quiet shape per post, used until a cover picture is set */
   x => { x.beginPath(); x.roundRect(-34, 60, 68, 200, 34); x.fill(); x.beginPath(); x.roundRect(-125, -240, 250, 380, [125, 125, 34, 34]); x.fill(); },
   x => { x.beginPath(); x.moveTo(-130, -190); x.quadraticCurveTo(-130, -230, -92, -210); x.lineTo(210, -30); x.quadraticCurveTo(240, 0, 210, 30); x.lineTo(-92, 210); x.quadraticCurveTo(-130, 230, -130, 190); x.fill(); } ];
 const ICONS = ['M12 20.5C5 15.5 2.5 12 2.5 8.4 2.5 5.4 4.8 3.5 7.3 3.5c2 0 3.6 1 4.7 2.9 1.1-1.9 2.7-2.9 4.7-2.9 2.5 0 4.8 1.9 4.8 4.9 0 3.6-2.5 7.1-9.5 12.1z', 'M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 5v-5H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M3 11 21 3l-6 18-4-7z'].map(d => new Path2D(d));
-const posts = CONTENT.projects.map((p, i) => { const c = document.createElement('canvas'); c.width = SW; c.height = SH; const x = c.getContext('2d');
-  const paint = im => { x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = p.colour; x.fillRect(0, 0, SW, SH); x.fillStyle = x.strokeStyle = p.ink; const PH = SH - 236;            // PH = height of the picture
+const posts = CONTENT.projects.map((p, i) => { const c = document.createElement('canvas'); c.width = SW*FK; c.height = SH*FK; const x = c.getContext('2d');
+  const paint = im => { x.setTransform(FK, 0, 0, FK, 0, 0); x.fillStyle = p.colour; x.fillRect(0, 0, SW, SH); x.fillStyle = x.strokeStyle = p.ink; const PH = SH - 236;            // PH = height of the picture
     if (im) { x.save(); x.beginPath(); x.rect(0, 0, SW, PH); x.clip(); if (im.width/im.height > .8) { x.fillStyle = '#fff'; x.fillRect(0, 0, SW, PH); const h = SW*im.height/im.width; x.drawImage(im, 0, (PH - h)/2, SW, h); } else { const h = SW*im.height/im.width; x.drawImage(im, 0, Math.min(0, (PH - h)*.35), SW, Math.max(h, PH)); } x.restore(); x.fillStyle = x.strokeStyle = p.ink; }
     else { x.save(); x.translate(SW/2, 455); SIGN[i%SIGN.length](x); x.restore(); }
     x.textBaseline = 'alphabetic'; x.textAlign = 'left'; let f = 128; do x.font = `900 ${f -= 3}px Anybody, "Arial Black", sans-serif`; while (x.measureText(p.name).width > SW - 80 && f > 30); x.fillText(p.name, 38, SH - 128);
@@ -889,7 +889,7 @@ const posts = CONTENT.projects.map((p, i) => { const c = document.createElement(
   paint(); picture(p.cover, im => { paint(im); feedAt = -1; }); return { c, paint }; });
 let feedPos = 0, feedAt = -1;
 function drawFeed(dt) { const goal = PAGE.active; feedPos += (goal - feedPos)*(1 - Math.exp(-dt*7)); if (Math.abs(goal - feedPos) < .002) feedPos = goal; if (feedPos === feedAt) return; feedAt = feedPos;
-  const i = Math.max(0, Math.min(posts.length - 1, Math.floor(feedPos))), f = Math.max(0, feedPos - i); feedX.drawImage(posts[i].c, 0, -f*SH); if (f && posts[i+1]) feedX.drawImage(posts[i+1].c, 0, (1 - f)*SH); feedMap.needsUpdate = true; }
+  const i = Math.max(0, Math.min(posts.length - 1, Math.floor(feedPos))), f = Math.max(0, feedPos - i); feedX.drawImage(posts[i].c, 0, -f*SH*FK); if (f && posts[i+1]) feedX.drawImage(posts[i+1].c, 0, (1 - f)*SH*FK); feedMap.needsUpdate = true; }
 
 /* ---- portrait inside the ring light ---- */
 const face2d = document.createElement('canvas'); face2d.width = face2d.height = 720; const fx = face2d.getContext('2d'), faceMap = new THREE.CanvasTexture(face2d); faceMap.colorSpace = THREE.SRGBColorSpace; faceMap.anisotropy = 8;
